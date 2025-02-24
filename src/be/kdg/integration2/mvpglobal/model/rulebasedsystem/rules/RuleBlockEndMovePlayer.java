@@ -26,4 +26,3 @@ public class RuleBlockEndMovePlayer extends Rule{
         return true;     // returns true if the new move was determined, returns false if only the facts have been modified
     }
 }
-// testing
