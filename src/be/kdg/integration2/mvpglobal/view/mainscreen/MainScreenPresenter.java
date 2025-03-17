@@ -1,6 +1,8 @@
 package be.kdg.integration2.mvpglobal.view.mainscreen;
 
 import be.kdg.integration2.mvpglobal.model.*;
+import be.kdg.integration2.mvpglobal.view.LogIn.LogInScreenView;
+import be.kdg.integration2.mvpglobal.view.LogIn.LoginPresenter;
 import be.kdg.integration2.mvpglobal.view.aboutscreen.*;
 import be.kdg.integration2.mvpglobal.view.infoscreen.*;
 import be.kdg.integration2.mvpglobal.view.settingsscreen.*;
@@ -14,6 +16,8 @@ import javafx.stage.FileChooser;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
+
+import javax.security.auth.login.LoginContext;
 import java.io.File;
 import java.io.IOException;
 import java.net.MalformedURLException;
@@ -206,6 +210,28 @@ public class MainScreenPresenter {
                     }
                 }
                 infoScreenStage.showAndWait();
+        });
+
+        view.getLoginButton().setOnAction(event -> {
+            LogInScreenView loginView = new LogInScreenView(uiSettings);
+            LoginPresenter loginPresenter = new LoginPresenter(model,loginView,uiSettings);
+            Stage loginStage = new Stage();
+            loginStage.initOwner(view.getScene().getWindow());
+            loginStage.initModality(Modality.APPLICATION_MODAL);
+            Scene scene = new Scene (loginView);
+            loginStage.setScene(scene);
+            loginStage.setTitle(uiSettings.getApplicationName()+ " - Login");
+            loginStage.setX(view.getScene().getWindow().getX() + uiSettings.getResX() / 10);
+            loginStage.setY(view.getScene().getWindow().getY() + uiSettings.getResY() / 10);
+            if (uiSettings.styleSheetAvailable()) {
+                loginStage.getScene().getStylesheets().removeAll();
+                try {
+                    loginStage.getIcons().add(new Image(uiSettings.getApplicationIconPath().toUri().toURL().toString()));
+                } catch (MalformedURLException ex) {
+                    // do nothing, if toURL-conversion fails, program can continue
+                }
+            }
+            loginStage.showAndWait();
         });
     }
 

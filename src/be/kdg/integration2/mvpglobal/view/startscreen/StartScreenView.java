@@ -38,7 +38,7 @@ public class StartScreenView extends BorderPane  {
         BorderPane.setMargin(this.timeProgress, new Insets(uiSettings.getInsetsMargin()));
         ImageView centralImage;
         if (Files.exists(uiSettings.getStartScreenImagePath())) {
-           try {
+            try {
                 centralImage = new ImageView(new Image(uiSettings.getStartScreenImagePath().toUri().toURL().toString()));
                 centralImage.setPreserveRatio(true);
                 centralImage.setFitHeight(ImageSize);
@@ -53,6 +53,7 @@ public class StartScreenView extends BorderPane  {
         }
         this.setBottom(progressPane);
     }
+
 
     Label getTimeDisplay () {return (timeDisplay);}
 

@@ -14,6 +14,7 @@ public class MainScreenView extends BorderPane  {
     private MenuItem infoMI;
     private Button testButton;
     private UISettings uiSettings;
+    private MenuItem loginButton;
 
     public MainScreenView(UISettings uiSettings) {
         this.uiSettings = uiSettings;
@@ -29,10 +30,11 @@ public class MainScreenView extends BorderPane  {
         this.aboutMI = new MenuItem("About");
         this.infoMI = new MenuItem("Info");
         this.testButton = new Button ("Test of Rule Based System");
+        this.loginButton = new MenuItem ("Login");
     }
 
     private void layoutNodes() {
-        Menu menuFile = new Menu("File",null,loadMI, saveMI, new SeparatorMenuItem(), settingsMI, new SeparatorMenuItem(),exitMI);
+        Menu menuFile = new Menu("Game",null,loadMI, saveMI, new SeparatorMenuItem(), settingsMI, new SeparatorMenuItem(),exitMI, loginButton);
         Menu menuHelp = new Menu("Help",null, aboutMI, infoMI);
         MenuBar menuBar = new MenuBar(menuFile,menuHelp);
         setTop(menuBar);
@@ -51,5 +53,6 @@ public class MainScreenView extends BorderPane  {
 
     MenuItem getInfoItem() {return infoMI;}
     Button getTestButton () {return testButton;}
+    MenuItem getLoginButton() {return loginButton;}
 
 }
