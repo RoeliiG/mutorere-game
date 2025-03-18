@@ -1,0 +1,19 @@
+                   📜 Rules of Play
+
+    1️⃣ Players take turns moving one piece at a time.
+
+    2️⃣ Legal Moves:
+    	✅ A piece can move to an adjacent empty outer point (clockwise or counterclockwise).
+    	✅ A piece can move to the center (putahi) only if the moved piece is adjacent to an opponent’s piece.
+    	❌ A piece cannot jump over another piece.
+    	❌ A piece cannot move from the center to just any space—only to an adjacent empty outer point.
+
+    3️⃣ Winning Condition:
+    	•	A player loses if they cannot make a legal move.
+    	•	The opponent wins the game.
+
+
+    💡 Optional Extra Clarifications
+    	•	The game starts with each player’s four pieces placed on four adjacent outer points.
+    	•	The center (putahi) starts empty.
+    	•	The game continues until one player is completely blocked from making any legal moves.
