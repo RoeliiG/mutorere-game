@@ -1,6 +1,8 @@
 package be.kdg.integration2.mvpglobal.view.mainscreen;
 
 import be.kdg.integration2.mvpglobal.model.*;
+import be.kdg.integration2.mvpglobal.view.endgamesummary.*;
+import be.kdg.integration2.mvpglobal.view.leaderboard.*;
 import be.kdg.integration2.mvpglobal.view.LogIn.LogInScreenView;
 import be.kdg.integration2.mvpglobal.view.LogIn.LoginPresenter;
 import be.kdg.integration2.mvpglobal.view.aboutscreen.*;
@@ -212,6 +214,19 @@ public class MainScreenPresenter {
                 infoScreenStage.showAndWait();
         });
 
+        view.getEndGameItem().setOnAction(event -> {
+            Stage endGameStage = new Stage();
+            EndGameSummaryView statsView = new EndGameSummaryView(endGameStage);
+            new EndGameSummaryPresenter(statsView);
+        });
+
+        view.getLeaderboardItem().setOnAction(event -> {
+            Stage leaderboardStage = new Stage();
+            LeaderboardView leaderboardView = new LeaderboardView(leaderboardStage);
+            new LeaderboardPresenter(leaderboardView);
+        });
+
+
         view.getLoginButton().setOnAction(event -> {
             LogInScreenView loginView = new LogInScreenView(uiSettings);
             LoginPresenter loginPresenter = new LoginPresenter(model,loginView,uiSettings);
@@ -233,6 +248,7 @@ public class MainScreenPresenter {
             }
             loginStage.showAndWait();
         });
+
     }
 
     public void windowsHandler() {

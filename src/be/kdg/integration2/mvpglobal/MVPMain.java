@@ -9,6 +9,7 @@ import javafx.scene.image.Image;
 import javafx.stage.*;
 import java.net.MalformedURLException;
 import java.nio.file.Files;
+import javafx.scene.control.*;
 
 public class MVPMain extends Application {
 
@@ -30,6 +31,8 @@ public class MVPMain extends Application {
         primaryStage.setHeight(uiSettings.getLowestRes() / 4);
         primaryStage.setWidth(uiSettings.getLowestRes() / 4);
         primaryStage.setTitle(uiSettings.getApplicationName());
+
+
         if (Files.exists(uiSettings.getApplicationIconPath())) {
              try {
                  primaryStage.getIcons().add(new Image(uiSettings.getApplicationIconPath().toUri().toURL().toString()));
@@ -39,6 +42,7 @@ public class MVPMain extends Application {
              }
         } else { // do nothing, if ApplicationIcon is not available, program can continue
         }
+
         StartScreenPresenter presenter = new StartScreenPresenter(model, view, uiSettings);
         presenter.windowsHandler();
         primaryStage.show();
