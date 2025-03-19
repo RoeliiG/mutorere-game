@@ -98,14 +98,25 @@
 
 /* === Title Labels === */
 .title-label {
-    -fx-font-size: 70px;
+    -fx-font-size: 180px;
     -fx-font-weight: bold;
-    -fx-text-fill: #FFCC33;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 10, 0.8, 2, 2),
-    innershadow(gaussian, rgba(255, 193, 7, 0.5), 8, 0.5, 0, 2);
+    -fx-text-fill: linear-gradient(to bottom, #6B4423, #8B4513);
+    -fx-effect:
+            dropshadow(gaussian, rgba(0, 0, 0, 0.7), 10, 0.5, 2, 2),
+            innershadow(gaussian, rgba(255, 215, 0, 0.2), 5, 0.5, 0, 1);
     -fx-padding: 10px;
     -fx-alignment: center;
+    -fx-background-color: transparent;
+    -fx-font-family: 'Cinzel', serif;
+    -fx-text-alignment: center;
+    -fx-font-style: italic;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-repeat: stretch;
+    -fx-background-size: cover;
+    -fx-background-position: center;
 }
+
 
 /* === General Labels === */
 .label {
