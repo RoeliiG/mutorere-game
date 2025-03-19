@@ -5,16 +5,14 @@ import javafx.geometry.Pos;
 import javafx.scene.layout.*;
 import javafx.scene.control.*;
 import javafx.geometry.Insets;
-import javafx.scene.text.Font;
 
 public class SettingsView extends BorderPane  {
 
     private UISettings uiSettings;
-    private ComboBox<String> difficultyComboBox;
-    private  ComboBox<String> whoStartsComboBox;
-    private Button rulesButton;
-    private Button mainMenuButton;
-    private Button exitButton;
+    private MenuItem exitMI;
+    private TextField cssName;
+    private Button cssButton;
+    private Button okButton;
 
     public SettingsView(UISettings uiSettings) {
         this.uiSettings = uiSettings;
@@ -23,63 +21,31 @@ public class SettingsView extends BorderPane  {
     }
 
     private void initialiseNodes() {
-
-        Label titleLabel = new Label("Options");
-        titleLabel.setFont(Font.font("Arial",20));
-
-
-        Label difficultyLabel = new Label("Difficulty");
-        difficultyComboBox = new ComboBox<>();
-        difficultyComboBox.getItems().addAll("Easy", "Medium", "Hard");
-        difficultyComboBox.setValue("Easy");
-
-
-        rulesButton = new Button("Rules");
-        mainMenuButton = new Button("Main Menu");
-        exitButton = new Button("Exit");
+        this.exitMI = new MenuItem("Exit");
+        this.cssButton = new Button("Select File");
+        this.cssName = new TextField();
+        this.cssName.setPrefWidth(uiSettings.getLowestRes() / 3);
+        this.cssName.setText(uiSettings.getStyleSheetPath().toString());
+        this.okButton = new Button("OK");
     }
 
     private void layoutNodes() {
-
-        setTop(new Label("Options"));
-        setAlignment(getTop(), Pos.TOP_CENTER);
-
-        VBox optionsBox = new VBox(10);
-        optionsBox.getChildren().addAll(
-                new Label("Difficulty: "), difficultyComboBox,
-                new Label("Who Starts: "), whoStartsComboBox
-        );
-
-        optionsBox.setAlignment(Pos.CENTER);
-        setCenter(optionsBox);
-        setMargin(optionsBox, new Insets(10));
-
-
-        HBox buttonsBox = new HBox(10);
-        buttonsBox.getChildren().addAll(rulesButton, mainMenuButton, exitButton);
-        buttonsBox.setAlignment(Pos.CENTER);
-        setBottom(buttonsBox);
-        setMargin(buttonsBox, new Insets(10));
+        Menu menuFile = new Menu("File");
+        menuFile.getItems().addAll(exitMI);
+        MenuBar menuBar = new MenuBar(menuFile);
+        setTop(menuBar);
+        HBox cssSettings = new HBox();
+        cssSettings.setSpacing(uiSettings.getLowestRes() / 100);
+        cssSettings.setPadding(new Insets(20));
+        Label cssLabel = new Label("Style Sheet File Name:");
+        cssSettings.getChildren().addAll(cssLabel, cssName, cssButton);
+        this.setCenter(cssSettings);
+        okButton.setAlignment(Pos.BOTTOM_RIGHT);
+        this.setBottom(okButton);
     }
 
-    public ComboBox<String> getDifficultyComboBox() {
-        return difficultyComboBox;
-    }
-
-    public ComboBox<String> getWhoStartsComboBox() {
-        return whoStartsComboBox;
-    }
-
-    public Button getRulesButton() {
-        return rulesButton;
-    }
-
-    public Button getMainMenuButton() {
-        return mainMenuButton;
-    }
-
-    public Button getExitButton() {
-        return exitButton;
-    }
-
+    MenuItem getExitItem() {return exitMI;}
+    Button getCssButton () {return cssButton;}
+    TextField getCssName () {return cssName;}
+    Button getOkButton () {return okButton;}
 }
