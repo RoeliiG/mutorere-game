@@ -2,6 +2,7 @@ package be.kdg.integration2.mvpglobal.view.startscreen;
 
 import be.kdg.integration2.mvpglobal.view.UISettings;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.layout.*;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
@@ -36,21 +37,28 @@ public class StartScreenView extends BorderPane  {
         progressPane.setLeft(this.timeDisplay);
         BorderPane.setMargin(this.timeDisplay, new Insets(uiSettings.getInsetsMargin()));
         BorderPane.setMargin(this.timeProgress, new Insets(uiSettings.getInsetsMargin()));
+        StackPane imageContainer = new StackPane();
+        imageContainer.setAlignment(Pos.CENTER);
+
         ImageView centralImage;
         if (Files.exists(uiSettings.getStartScreenImagePath())) {
             try {
                 centralImage = new ImageView(new Image(uiSettings.getStartScreenImagePath().toUri().toURL().toString()));
                 centralImage.setPreserveRatio(true);
-                centralImage.setFitHeight(ImageSize);
-                centralImage.setFitWidth(ImageSize);
                 centralImage.setSmooth(true);
-                this.setCenter(centralImage);
+
+                // Make it resize dynamically
+                centralImage.fitWidthProperty().bind(this.widthProperty().multiply(0.65));
+                centralImage.fitHeightProperty().bind(this.heightProperty().multiply(0.75));
+
+                imageContainer.getChildren().add(centralImage);
             }
             catch (MalformedURLException ex) {
                 // do nothing, if toURL-conversion fails, program can continue
             }
         } else { // do nothing, if StartScreenImage is not available, program can continue
         }
+        this.setCenter(imageContainer);
         this.setBottom(progressPane);
     }
 

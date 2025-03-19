@@ -6,6 +6,7 @@ import be.kdg.integration2.mvpglobal.view.mainscreen.MainScreenPresenter;
 import be.kdg.integration2.mvpglobal.view.mainscreen.MainScreenView;
 import javafx.event.*;
 import javafx.scene.control.Alert;
+import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import java.net.MalformedURLException;
 
@@ -36,11 +37,11 @@ public class StartScreenPresenter {
             } catch (MalformedURLException ex) {
                 // // do nothing, if toURL-conversion fails, program can continue
             }
-            msView.getScene().getWindow().sizeToScene();
-            msView.getScene().getWindow().setX(uiSettings.getResX()/20);
-            msView.getScene().getWindow().setY(uiSettings.getResY()/20);
-            msView.getScene().getWindow().setHeight(9 * uiSettings.getResY()/10);
-            msView.getScene().getWindow().setWidth(9 * uiSettings.getResX()/10);
+            Stage stage = (Stage) msView.getScene().getWindow();
+            stage.setFullScreenExitHint("");
+            stage.setFullScreen(true);
+
+
             msPresenter.windowsHandler();
         });
     }

@@ -1,6 +1,8 @@
 package be.kdg.integration2.mvpglobal.view.mainscreen;
 
 import be.kdg.integration2.mvpglobal.model.*;
+import be.kdg.integration2.mvpglobal.view.GameScreen.GameScreenPresenter;
+import be.kdg.integration2.mvpglobal.view.GameScreen.GameScreenView;
 import be.kdg.integration2.mvpglobal.view.endgamesummary.*;
 import be.kdg.integration2.mvpglobal.view.leaderboard.*;
 import be.kdg.integration2.mvpglobal.view.LogIn.LogInScreenView;
@@ -220,7 +222,7 @@ public class MainScreenPresenter {
             new EndGameSummaryPresenter(statsView);
         });
 
-        view.getLeaderboardItem().setOnAction(event -> {
+        view.getLeaderboardButton().setOnAction(event -> {
             Stage leaderboardStage = new Stage();
             LeaderboardView leaderboardView = new LeaderboardView(leaderboardStage);
             new LeaderboardPresenter(leaderboardView);
@@ -241,12 +243,33 @@ public class MainScreenPresenter {
             if (uiSettings.styleSheetAvailable()) {
                 loginStage.getScene().getStylesheets().removeAll();
                 try {
-                    loginStage.getIcons().add(new Image(uiSettings.getApplicationIconPath().toUri().toURL().toString()));
+                    loginStage.getScene().getStylesheets().add(uiSettings.getStyleSheetPath().toUri().toURL().toString());
                 } catch (MalformedURLException ex) {
                     // do nothing, if toURL-conversion fails, program can continue
                 }
             }
             loginStage.showAndWait();
+        });
+
+        view.getStartButton().setOnAction(event -> {
+            GameScreenView gameView = new GameScreenView(uiSettings);
+            GameScreenPresenter gamePresenter  = new GameScreenPresenter(model,gameView,uiSettings);
+            Stage gameStage = new Stage();
+            gameStage.initOwner(view.getScene().getWindow());
+            gameStage.initModality(Modality.APPLICATION_MODAL);
+            Scene scene = new Scene(gameView);
+            gameStage.setScene(scene);
+            gameStage.setTitle(uiSettings.getApplicationName()+ " - Start Game");
+            gameStage.setX(view.getScene().getWindow().getX() + uiSettings.getResX() / 10);
+            gameStage.setY(view.getScene().getWindow().getY() + uiSettings.getResY() / 10);
+            if (uiSettings.styleSheetAvailable()) {
+                gameStage.getScene().getStylesheets().removeAll();
+                try{
+                    gameStage.getScene().getStylesheets().add(uiSettings.getStyleSheetPath().toUri().toURL().toString());
+                } catch (MalformedURLException ex) {
+                }
+            }
+            gameStage.showAndWait();
         });
 
     }
