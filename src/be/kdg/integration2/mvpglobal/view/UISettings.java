@@ -15,12 +15,13 @@ public class UISettings {
     private String ApplicationName;
     private String homeDir;
     private String defaultCss = "themes02.css";
-
+    private Path  blackPiece =Paths.get("resources"+FILE_SEPARATOR+"images"+FILE_SEPARATOR+"BlackPiece.png");
+    private Path whitePiece = Paths.get("resources"+FILE_SEPARATOR+"images"+FILE_SEPARATOR+"WhitePiece.png");
     private Path styleSheetPath = Paths.get("resources"+FILE_SEPARATOR+"stylesheets"+FILE_SEPARATOR+"mainTheme.css");
-    private Path AboutImagePath = Paths.get("resources"+FILE_SEPARATOR+"images"+FILE_SEPARATOR+"AboutImage.png");
+    private Path AboutImagePath = Paths.get("resources"+FILE_SEPARATOR+"images"+FILE_SEPARATOR+"StartScreenImage.png");
     private Path applicationIconPath = Paths.get("resources"+FILE_SEPARATOR+"images"+FILE_SEPARATOR+"ApplicationIcon.png");
     private Path startScreenImagePath = Paths.get("resources"+FILE_SEPARATOR+"images"+FILE_SEPARATOR+"StartScreenImage.png");
-    private Path infoTextPath = Paths.get("resources"+FILE_SEPARATOR+"other"+FILE_SEPARATOR+"info.txt");
+    private Path infoTextPath = Paths.get("resources"+FILE_SEPARATOR+"other"+FILE_SEPARATOR+"Rules.txt");
 
     public UISettings() {
         this.resX= (int) Screen.getPrimary().getVisualBounds().getWidth();
@@ -56,5 +57,11 @@ public class UISettings {
 
     public String getApplicationName () {return this.ApplicationName;}
 
+    public Path getBlackPiece() {
+        return blackPiece;
+    }
 
+    public Path getWhitePiece() {
+        return whitePiece;
+    }
 }

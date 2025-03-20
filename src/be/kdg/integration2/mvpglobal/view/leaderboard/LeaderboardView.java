@@ -1,5 +1,6 @@
 package be.kdg.integration2.mvpglobal.view.leaderboard;
 
+import be.kdg.integration2.mvpglobal.view.UISettings;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.Scene;
@@ -11,8 +12,10 @@ import javafx.stage.Stage;
 
 public class LeaderboardView extends VBox {
     private final TableView<PlayerStats> leaderboardTable;
+    private UISettings uiSettings;
 
-    public LeaderboardView(Stage stage) {
+    public LeaderboardView(UISettings uiSettings, Stage stage) {
+        this.uiSettings = uiSettings;
         leaderboardTable = new TableView<>();
 
         TableColumn<PlayerStats, String> nameCol = new TableColumn<>("Player");

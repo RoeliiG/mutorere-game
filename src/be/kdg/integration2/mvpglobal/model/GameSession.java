@@ -16,7 +16,7 @@ public class GameSession {
         //...
 
         // determine move AI:
-        Move move = computer.getMove(this);
+        //Move move = computer.getMove(this);
         // ...
     }
 

@@ -1,6 +1,7 @@
 package be.kdg.integration2.mvpglobal.view.LogIn;
 
 import be.kdg.integration2.mvpglobal.view.UISettings;
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
@@ -8,6 +9,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.effect.Glow;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 
@@ -16,6 +18,7 @@ public class LogInScreenView  extends BorderPane {
     private PasswordField passwordField;
     private Button singupButton;
     private Button loginButton;
+    private Button exitButton;
 
     public LogInScreenView(UISettings uiSettings) {
             intitialiseNodes();
@@ -26,23 +29,32 @@ public class LogInScreenView  extends BorderPane {
         this.usernameField = new TextField();
         this.singupButton = new Button("SignUp");
         this.loginButton = new Button("LogIn");
+        this.exitButton = new Button("Exit");
     }
 
     private void layoutNodes() {
         VBox vbox = new VBox(10);
-        vbox.setStyle("-fx-padding:20;-fx-alignment:center;");
-        Label title = new Label("Mu Torere");
-        title.setStyle("-fx-font-size: 60; -fx-font-weight: bold; -fx-text-fill: #B82200;");
-        title.setEffect(new DropShadow(15, 5, 5, Color.BLACK) {{setInput(new Glow(1.0)); }});
+        vbox.getStyleClass().add("vbox-container"); // Add a style class for the VBox
+
+        Label title = new Label("Welcome!");
+        title.getStyleClass().add("title-label"); // Add a style class for the title
+
         Label usernameLabel = new Label("Username:");
         usernameField = new TextField();
+        usernameField.setMaxWidth(200);
         usernameField.setPromptText("Enter your Username");
+
+
         Label passwordLabel = new Label("Password:");
         passwordField = new PasswordField();
+        passwordField.setMaxWidth(200);
         passwordField.setPromptText("Enter your Password");
-        this.loginButton.setStyle("-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;");
-        this.singupButton.setStyle("-fx-background-color: #008CBA; -fx-text-fill: white; -fx-font-weight: bold;");
-        vbox.getChildren().addAll(title, usernameLabel, usernameField, passwordLabel, passwordField, loginButton, singupButton);
+
+
+
+        vbox.getChildren().addAll(title, usernameLabel, usernameField, passwordLabel, passwordField, loginButton, singupButton, exitButton);
+        vbox.setAlignment(Pos.CENTER);
+        vbox.setSpacing(20);
         this.setCenter(vbox);
     }
 
@@ -60,5 +72,8 @@ public class LogInScreenView  extends BorderPane {
 
     public PasswordField getPasswordField() {
         return passwordField;
+    }
+    public Button getExitButton() {
+        return exitButton;
     }
 }

@@ -126,7 +126,6 @@ public class OptionsScreenView extends BorderPane {
         bottomPane.setLeft(leftBox);
         bottomPane.setRight(rightBox);
 
-        // Place the buttons at the bottom of the BorderPane
         this.setBottom(bottomPane);
 
     }

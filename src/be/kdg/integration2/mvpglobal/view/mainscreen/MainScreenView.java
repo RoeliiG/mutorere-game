@@ -8,17 +8,17 @@ import javafx.scene.control.*;
 import javafx.scene.canvas.Canvas;
 import javafx.geometry.Pos;
 import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
 
 import java.nio.file.Files;
 
 public class MainScreenView extends BorderPane {
 
-    private MenuItem exitMI;
+    private Button exitMI;
     private MenuItem saveMI;
     private MenuItem loadMI;
     private MenuItem settingsMI;
     private MenuItem aboutMI;
-    private MenuItem infoMI;
     private Button testButton;
     private UISettings uiSettings;
     private MenuItem loginButton;
@@ -35,33 +35,29 @@ public class MainScreenView extends BorderPane {
     }
 
     private void initialiseNodes() {
-        this.exitMI = new MenuItem("Exit");
         this.saveMI = new MenuItem("Save");
         this.loadMI = new MenuItem("Load");
         this.settingsMI = new MenuItem("Settings");
         this.aboutMI = new MenuItem("About");
-        this.infoMI = new MenuItem("Info");
         this.testButton = new Button("Test of Rule Based System");
         this.loginButton = new MenuItem("Login");
         this.endGameMI = new MenuItem("End Game Example");
 
-        // Initialize buttons and set their CSS IDs
+        // Initialize buttons
+        this.exitMI = new Button("Exit");
         this.startButton = new Button("Start");
         this.leaderboardButton = new Button("Leaderboard");
         this.rulesButton = new Button("Rules");
         this.exitButton = new Button("Exit");
         this.testButton.setId("testButton");
 
-        startButton.getStyleClass().add("button");
-        leaderboardButton.getStyleClass().add("button");
-        rulesButton.getStyleClass().add("button");
-        exitButton.getStyleClass().add("button");
+
     }
 
     private void layoutNodes() {
         // Create the menu bar
-        Menu menuFile = new Menu("Game", null, loginButton, new SeparatorMenuItem(), settingsMI, endGameMI, new SeparatorMenuItem(), saveMI, exitMI);
-        Menu menuHelp = new Menu("Help", null, aboutMI, infoMI);
+        Menu menuFile = new Menu("Game", null, loginButton ,settingsMI, endGameMI, saveMI);
+        Menu menuHelp = new Menu("Help", null, aboutMI);
         MenuBar menuBar = new MenuBar(menuFile, menuHelp);
         menuFile.getStyleClass().add("label");
         Label title = new Label("Mū Tōrere ");
@@ -86,19 +82,17 @@ public class MainScreenView extends BorderPane {
     }
 
     // Getters for menu items and buttons
-    MenuItem getExitItem() { return exitMI; }
     MenuItem getSaveItem() { return saveMI; }
     MenuItem getLoadItem() { return loadMI; }
     MenuItem getSettingsItem() { return settingsMI; }
     MenuItem getAboutItem() { return aboutMI; }
-    MenuItem getInfoItem() { return infoMI; }
     Button getTestButton() { return testButton; }
     MenuItem getLoginButton() { return loginButton; }
     MenuItem getEndGameItem() { return endGameMI; }
 
     // Getters for the buttons
+    Button getRulesButton() { return rulesButton; }
     Button getStartButton() { return startButton; }
     Button getLeaderboardButton() { return leaderboardButton; }
-    Button getRulesButton() { return rulesButton; }
     Button getExitButton() { return exitButton; }
 }

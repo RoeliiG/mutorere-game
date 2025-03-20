@@ -2,8 +2,12 @@ package be.kdg.integration2.mvpglobal.view.infoscreen;
 
 import be.kdg.integration2.mvpglobal.model.MVPModel;
 import be.kdg.integration2.mvpglobal.view.UISettings;
+import be.kdg.integration2.mvpglobal.view.mainscreen.MainScreenView;
+import com.sun.tools.javac.Main;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
+import javafx.stage.Stage;
+
 import java.io.*;
 
 
@@ -20,6 +24,7 @@ public class InfoScreenPresenter {
         view.getInfoText().setText(ReadInfoFromFile());
         view.getBtnOk().setOnAction(event -> view.getScene().getWindow().hide());
     }
+
 
     private String ReadInfoFromFile() {
         String infoTextInFile ="";
