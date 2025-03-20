@@ -22,12 +22,12 @@ public class GameScreenView extends BorderPane {
     private UISettings uiSettings;
 
     // Board geometry constants
-    private static final double WINDOW_WIDTH = 600;
-    private static final double WINDOW_HEIGHT = 600;
-    private static final double CENTER_X = WINDOW_WIDTH / 2;
-    private static final double CENTER_Y = WINDOW_HEIGHT / 2;
-    private static final double RADIUS = WINDOW_WIDTH * 0.3; // Radius of the board
-    private static final double PIECE_SIZE = WINDOW_WIDTH * 0.04; // Size of the pieces
+    private static final double WINDOW_WIDTH = 1920 ;
+    private static final double WINDOW_HEIGHT = 1080 ;
+    private static final double CENTER_X = WINDOW_WIDTH / 3;
+    private static final double CENTER_Y = WINDOW_HEIGHT / 3;
+    private static final double RADIUS = WINDOW_WIDTH * 0.1; // Radius of the board
+    private static final double PIECE_SIZE = WINDOW_WIDTH * 0.015; // Size of the pieces
 
     // Buttons
     private Button quitButton;

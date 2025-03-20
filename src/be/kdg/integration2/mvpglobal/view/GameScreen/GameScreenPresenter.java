@@ -30,6 +30,9 @@ public class GameScreenPresenter {
             int index = i;
             pieceCircles.get(i).setOnMouseClicked(event -> handlePieceClick(event, index));
         }
+
+        boardView.getQuitButton().setOnAction(event -> boardView.getScene().getWindow().hide());
+
     }
 
     private void handlePieceClick(MouseEvent event, int index) {
