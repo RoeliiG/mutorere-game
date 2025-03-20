@@ -1,6 +1,8 @@
 package be.kdg.integration2.mvpglobal.view.OptionsScreen;
 
+import be.kdg.integration2.mvpglobal.model.Board;
 import be.kdg.integration2.mvpglobal.model.MVPModel;
+import be.kdg.integration2.mvpglobal.model.Move;
 import be.kdg.integration2.mvpglobal.view.GameScreen.GameScreenPresenter;
 import be.kdg.integration2.mvpglobal.view.GameScreen.GameScreenView;
 import be.kdg.integration2.mvpglobal.view.UISettings;
@@ -9,7 +11,6 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.Pane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-
 import java.net.MalformedURLException;
 import java.util.List;
 
@@ -29,16 +30,18 @@ public class OptionsScreenPresenter {
 
     private void eventHandler() {
         view.getBackToMenuButton().setOnAction(e -> {
-            ((Stage) view.getScene().getWindow()).hide();
+           view.getScene().getWindow().hide();
         });
 
         view.getStartGameButton().setOnAction(e -> {
-            GameScreenView gameView = new GameScreenView(uiSettings);
-            GameScreenPresenter presenter = new GameScreenPresenter(model, gameView, uiSettings);
+            Board board = new Board();
+            Move moveHandler = new Move(board);
+            GameScreenView boardView = new GameScreenView(board, uiSettings);
+            GameScreenPresenter presenter = new GameScreenPresenter(board, moveHandler, boardView);
             Stage gameStage = new Stage();
             gameStage.initOwner(view.getScene().getWindow());
             gameStage.initModality(Modality.APPLICATION_MODAL);
-            Scene gameScene = new Scene(gameView);
+            Scene gameScene = new Scene(boardView);
             gameStage.setScene(gameScene);
             gameStage.setTitle(uiSettings.getApplicationName() + " - Game Play");
             gameStage.setFullScreenExitHint("");
@@ -58,6 +61,8 @@ public class OptionsScreenPresenter {
         setupSelection(view.getDifficultyButtons(), true);
         // Piece selection buttons
         setupSelection(view.getPieceButtons(), false);
+        //Turns the button off
+        view.getStartGameButton().setDisable(true);
     }
 
     //Method to select onlu one button
@@ -78,15 +83,20 @@ public class OptionsScreenPresenter {
                     selectedPieceButton = button;
                 }
 
+                // Enable or disable the button based on selections
+                view.getStartGameButton().setDisable(selectedDifficultyButton == null || selectedPieceButton == null);
+
                 // Check if both difficulty and piece buttons are selected
                 if (selectedDifficultyButton != null && selectedPieceButton != null) {
+
                     view.getStartGameButton().setStyle(
-                                    "-fx-font-size: 24px; " + // Larger font size
-                                    "-fx-font-weight: bold; " + // Bold font
+                                    "-fx-font-size: 24px; " +
+                                    "-fx-font-weight: bold; " +
                                     "-fx-background-color:#E59900; " );
                 } else {
-                    view.getStartGameButton().setStyle(""); // Reset if not both are selected
+                    view.getStartGameButton().setStyle("");// Reset if not both are selected
                 }
+
             });
         }
     }

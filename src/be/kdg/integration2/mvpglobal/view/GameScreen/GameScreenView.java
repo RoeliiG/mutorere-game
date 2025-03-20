@@ -1,149 +1,143 @@
 package be.kdg.integration2.mvpglobal.view.GameScreen;
 
+import be.kdg.integration2.mvpglobal.model.Board;
 import be.kdg.integration2.mvpglobal.view.UISettings;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
-import javafx.scene.canvas.Canvas;
-import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
-import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.*;
+import javafx.scene.layout.Priority;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
+import javafx.scene.transform.Rotate;
+import javafx.scene.layout.Pane;
 import java.util.ArrayList;
 import java.util.List;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 
 public class GameScreenView extends BorderPane {
-    private static final double SPOT_RADIUS_RATIO = 0.04;
-    private static final double BOARD_RADIUS_RATIO = 0.18;
-
-    private Canvas canvas;
-    private List<Circle> spots;
-    private List<Line> lines;
-    private Circle selectedPiece = null;
-    private Circle centerPiece;
+    private List<Circle> pieceCircles;
+    private Board board;
     private UISettings uiSettings;
-    private Button statsButton;
-    private Button quitButton;
 
-    public GameScreenView(UISettings uiSettings) {
+    // Board geometry constants
+    private static final double WINDOW_WIDTH = 600;
+    private static final double WINDOW_HEIGHT = 600;
+    private static final double CENTER_X = WINDOW_WIDTH / 2;
+    private static final double CENTER_Y = WINDOW_HEIGHT / 2;
+    private static final double RADIUS = WINDOW_WIDTH * 0.3; // Radius of the board
+    private static final double PIECE_SIZE = WINDOW_WIDTH * 0.04; // Size of the pieces
+
+    // Buttons
+    private Button quitButton;
+    private Button statsButton;
+
+    public GameScreenView(Board board, UISettings uiSettings) {
+        this.board = board;
         this.uiSettings = uiSettings;
         initializeNodes();
         layoutNodes();
         drawBoard();
-
     }
 
     private void initializeNodes() {
-        canvas = new Canvas(600,600);
-        canvas.widthProperty().bind(this.widthProperty());
-        canvas.heightProperty().bind(this.heightProperty());
-        spots = new ArrayList<>();
-        lines = new ArrayList<>();
-        statsButton = new Button("Game Stats");
+        pieceCircles = new ArrayList<>();
         quitButton = new Button("Quit");
-
-        statsButton.setStyle("-fx-padding:4px 8px");
-        quitButton.setStyle("-fx-padding: 4px 8px;");
+        statsButton = new Button("Stats");
     }
 
     private void layoutNodes() {
+        // Create a Pane to hold the board
+        BorderPane bottomPane = new BorderPane();
+        Pane boardPane = new Pane();
+        boardPane.setPrefSize(WINDOW_WIDTH, WINDOW_HEIGHT);
+        boardPane.getTransforms().add(new Rotate(292.5, CENTER_X, CENTER_Y));
 
-        HBox buttonPanel = new HBox(20);
-        buttonPanel.setAlignment(Pos.BOTTOM_LEFT);
-        buttonPanel.getChildren().add(quitButton);
-        buttonPanel.getChildren().add(statsButton);
+        // Add the board to the center of the BorderPane
+        this.setCenter(boardPane);
 
-        this.setBottom(buttonPanel);
-        this.setCenter(canvas);
+        // Create a bottom HBox for the buttons
+        HBox leftBox = new HBox(quitButton);
+        leftBox.setAlignment(Pos.BOTTOM_LEFT);
+        leftBox.setPadding(new Insets(10));
 
-        this.widthProperty().addListener((obs, oldVal, newVal) -> drawBoard());
-        this.heightProperty().addListener((obs, oldVal, newVal) -> drawBoard());
+        HBox rightBox = new HBox(statsButton);
+        rightBox.setAlignment(Pos.BOTTOM_RIGHT);
+        rightBox.setPadding(new Insets(10));
+
+
+        bottomPane.setLeft(leftBox);
+        bottomPane.setRight(rightBox);
+
+        this.setBottom(bottomPane);
     }
 
-
-
-    public void resize(double width, double height) {
-        setWidth(width);
-        setHeight(height);
-        drawBoard();
-    }
-
+    /**
+     * Draws the board, including the lines connecting the pieces and the pieces themselves.
+     */
     public void drawBoard() {
-        GraphicsContext gc = canvas.getGraphicsContext2D();
-        double width = canvas.getWidth();  // Use the canvas' width
-        double height = canvas.getHeight(); // Use the canvas' height
-        double SPOT_RADIUS = width * SPOT_RADIUS_RATIO;
-        double BOARD_RADIUS = width * BOARD_RADIUS_RATIO;
+        Pane boardPane = (Pane) this.getCenter();
+        boardPane.getChildren().clear(); // Clear the board before redrawing
+        pieceCircles.clear();
 
+        // Draw the connecting lines (star-shaped board)
+        drawConnectingLines(boardPane);
 
-        gc.setFill(Color.TRANSPARENT);
-        gc.fillRect(0, 0, width, height);
-        gc.clearRect(0, 0, width, height);
+        // Draw the pieces
+        for (int i = 0; i < board.getBoardState().length; i++) {
+            double angle = Math.toRadians(360 / 8.0 * i); // Calculate the angle for each position
+            double x = (i == 8) ? CENTER_X : CENTER_X + RADIUS * Math.cos(angle); // Center position for index 8
+            double y = (i == 8) ? CENTER_Y : CENTER_Y + RADIUS * Math.sin(angle);
 
-        double centerX = width / 2;
-        double centerY = height / 2;
-        spots = new ArrayList<>();
-        lines = new ArrayList<>();
-
-        for (int i = 0; i < 8; i++) {
-            double angle = Math.toRadians(360 / 8.0 * i);
-            double x1 = centerX + BOARD_RADIUS * Math.cos(angle);
-            double y1 = centerY + BOARD_RADIUS * Math.sin(angle);
-
-            double nextAngle = Math.toRadians(360 / 8.0 * ((i + 1) % 8));
-            double x2 = centerX + BOARD_RADIUS * Math.cos(nextAngle);
-            double y2 = centerY + BOARD_RADIUS * Math.sin(nextAngle);
-
-            lines.add(new Line(x1, y1, x2, y2));
-            Circle piece = new Circle(x1, y1, SPOT_RADIUS, i % 2 == 0 ? Color.BLACK : Color.WHITE);
-            piece.getStyleClass().add("game-piece");
+            Circle piece = new Circle(x, y, PIECE_SIZE);
+            piece.setFill(board.getBoardState()[i].isPresent()
+                    ? (board.getBoardState()[i].get() == Board.Stone.BLACK ? Color.BLACK : Color.WHITE)
+                    : Color.TRANSPARENT);
             piece.setStroke(Color.BLACK);
             piece.setStrokeWidth(2);
-            piece.setOnMouseClicked(this::onPieceClicked);
-            spots.add(piece);
+            pieceCircles.add(piece);
+            boardPane.getChildren().add(piece);
         }
-
-        for (Circle spot : spots) {
-            lines.add(new Line(centerX, centerY, spot.getCenterX(), spot.getCenterY()));
-        }
-
-        gc.setStroke(Color.DARKGRAY);
-        gc.setLineWidth(6);
-        for (Line line : lines) {
-            gc.strokeLine(line.getStartX(), line.getStartY(), line.getEndX(), line.getEndY());
-        }
-
-        for (Circle spot : spots) {
-            gc.setFill(spot.getFill());
-            gc.fillOval(spot.getCenterX() - SPOT_RADIUS, spot.getCenterY() - SPOT_RADIUS, SPOT_RADIUS * 2, SPOT_RADIUS * 2);
-            gc.setStroke(spot.getStroke());
-            gc.setLineWidth(2);
-            gc.strokeOval(spot.getCenterX() - SPOT_RADIUS, spot.getCenterY() - SPOT_RADIUS, SPOT_RADIUS * 2, SPOT_RADIUS * 2);
-        }
-
-        // Center Piece - Only Border
-        centerPiece = new Circle(centerX, centerY, SPOT_RADIUS);
-        centerPiece.getStyleClass().add("center-piece");
-        centerPiece.setFill(Color.TRANSPARENT);
-        centerPiece.setStroke(Color.GRAY);
-        centerPiece.setStrokeWidth(2);
-        centerPiece.setOnMouseClicked(this::onPieceClicked);
-
-        gc.setFill(centerPiece.getFill());
-        gc.fillOval(centerX - SPOT_RADIUS, centerY - SPOT_RADIUS, SPOT_RADIUS * 2, SPOT_RADIUS * 2);
-        gc.setStroke(centerPiece.getStroke());
-        gc.setLineWidth(2);
-        gc.strokeOval(centerX - SPOT_RADIUS, centerY - SPOT_RADIUS, SPOT_RADIUS * 2, SPOT_RADIUS * 2);
     }
 
-    private void onPieceClicked(MouseEvent event) {
-        Circle clickedPiece = (Circle) event.getSource();
-        if (selectedPiece != null) {
-            selectedPiece.getStyleClass().remove("selected-piece");
+    /**
+     * Draws the lines connecting the pieces to form the star-shaped board.
+     */
+    private void drawConnectingLines(Pane boardPane) {
+        for (int i = 0; i < 8; i++) {
+            double angle1 = Math.toRadians(360 / 8.0 * i); // Angle for the current position
+            double angle2 = Math.toRadians(360 / 8.0 * ((i + 1) % 8)); // Angle for the next position
+
+            // Coordinates for the current and next positions
+            double x1 = CENTER_X + RADIUS * Math.cos(angle1);
+            double y1 = CENTER_Y + RADIUS * Math.sin(angle1);
+            double x2 = CENTER_X + RADIUS * Math.cos(angle2);
+            double y2 = CENTER_Y + RADIUS * Math.sin(angle2);
+
+            // Draw a line connecting the current and next positions
+            Line line = new Line(x1, y1, x2, y2);
+            line.setStroke(Color.BLACK);
+            line.setStrokeWidth(2);
+            boardPane.getChildren().add(line);
+
+            // Draw a line from the current position to the center
+            Line centerLine = new Line(x1, y1, CENTER_X, CENTER_Y);
+            centerLine.setStroke(Color.BLACK);
+            centerLine.setStrokeWidth(2);
+            boardPane.getChildren().add(centerLine);
         }
-        clickedPiece.getStyleClass().add("selected-piece");
-        selectedPiece = clickedPiece;
+    }
+
+    public List<Circle> getPieceCircles() {
+        return pieceCircles;
+    }
+
+    public Button getQuitButton() {
+        return quitButton;
+    }
+
+    public Button getStatsButton() {
+        return statsButton;
     }
 }
