@@ -6,22 +6,8 @@
   <component name="ChangeListManager">
     <list default="true" id="18e912aa-e19c-44fa-aa53-126e95fc7ab1" name="Changes" comment="Implementing the Board">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Mu Toere.iml" beforeDir="false" afterPath="$PROJECT_DIR$/Mu Toere.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/images/AboutImage.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/other/Rules.txt" beforeDir="false" afterPath="$PROJECT_DIR$/resources/other/Rules.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/stylesheets/mainTheme.css" beforeDir="false" afterPath="$PROJECT_DIR$/resources/stylesheets/mainTheme.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/MVPMain.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/MVPMain.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/model/ComputerPlayer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/model/ComputerPlayer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/model/GameSession.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/model/GameSession.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/LogIn/LogInScreenView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/LogIn/LogInScreenView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/LogIn/LoginPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/LogIn/LoginPresenter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/OptionsScreen/OptionsScreenView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/OptionsScreen/OptionsScreenView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/UISettings.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/UISettings.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/infoscreen/InfoScreenPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/infoscreen/InfoScreenPresenter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/model/statistics/GameStatisticsDatabase.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/model/statistics/GameStatisticsDatabase.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/leaderboard/LeaderboardView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/leaderboard/LeaderboardView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/mainscreen/MainScreenPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/mainscreen/MainScreenPresenter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/mainscreen/MainScreenView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/mainscreen/MainScreenView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/module-info.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
