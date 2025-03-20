@@ -3,6 +3,7 @@ package be.kdg.integration2.mvpglobal.view.leaderboard;
 import be.kdg.integration2.mvpglobal.view.UISettings;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -44,9 +45,28 @@ public class LeaderboardView extends VBox {
 
         leaderboardTable.getColumns().addAll(rankCol, nameCol, gamesCol, winsCol, lossesCol, winPctCol, avgMovesCol, avgDurationCol);
 
+        // Styling matching the main screen (brownish theme, borders, shadows, gradient look)
+        leaderboardTable.setStyle(
+                "-fx-background-color: transparent;" +  // Make the background transparent to inherit VBox background
+                        "-fx-control-inner-background: #D2A679;" +  // Table background (light brown)
+                        "-fx-table-cell-border-color: #8B5C2C;" +  // Cell border color
+                        "-fx-font-size: 14px;" +
+                        "-fx-selection-bar: #A0522D;" +  // Selection bar color
+                        "-fx-selection-bar-non-focused: #CD853F;" +
+                        "-fx-border-radius: 15;"
+        );
+        leaderboardTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        this.setPadding(new Insets(30));
+        this.setSpacing(20);
+        this.setStyle("-fx-background-color: linear-gradient(#c69c6d, #8b5c2c); " +
+                "-fx-border-color: #5c3a1e; -fx-border-width: 5; -fx-border-radius: 15; " +
+                "-fx-background-radius: 15; -fx-effect: dropshadow(gaussian, #3e2723, 10, 0.5, 0, 0);");
+
         this.getChildren().add(leaderboardTable);
         stage.setTitle("Leaderboard");
-        stage.setScene(new Scene(this, 1000, 500));
+        Scene scene = new Scene(this, 1000, 500);
+
+        stage.setScene(scene);
         stage.show();
     }
 
