@@ -41,10 +41,10 @@ public class AboutScreenView extends BorderPane {
         }
         VBox labelsPane = new VBox();
         labelsPane.getChildren().addAll(new Label("Developed by ACS 101 - Team 6"),
-                                        new Label(""),
+                                        new Label(" "),
                                         new Label("Mu Torere Game"),
                                         new Label(String.format("%c ASC 101", 169)),
-                                        new Label(""),
+                                        new Label(" "),
                                         new Label("A product of collaboration and innovation!"),
                                         new Label("Enjoy!")
                                         );
