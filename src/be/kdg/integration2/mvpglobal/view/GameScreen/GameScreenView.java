@@ -2,6 +2,8 @@ package be.kdg.integration2.mvpglobal.view.GameScreen;
 
 import be.kdg.integration2.mvpglobal.model.Board;
 import be.kdg.integration2.mvpglobal.model.GameSession;
+import be.kdg.integration2.mvpglobal.model.MVPModel;
+import be.kdg.integration2.mvpglobal.model.Move;
 import be.kdg.integration2.mvpglobal.view.UISettings;
 import be.kdg.integration2.mvpglobal.view.endgamesummary.EndGameSummaryView;
 import javafx.animation.KeyFrame;
@@ -28,6 +30,9 @@ public class GameScreenView extends BorderPane {
     private List<Circle> pieceCircles;
     private Board board;
     private UISettings uiSettings;
+    private Move moveHandler;
+    private MVPModel model;
+    private GameScreenView boardView;
 
     // Board geometry constants
     private static final double WINDOW_WIDTH = 1920 ;
@@ -176,7 +181,8 @@ public class GameScreenView extends BorderPane {
             timerLabel.setText("Time: "+ timeRemaining);
             if( timeRemaining <= 0 ) {
                 timer.stop();
-                endGame();
+                GameScreenPresenter presenter = new GameScreenPresenter(board,moveHandler,boardView,model);
+                presenter.showEndGameScreen();
             }
         }));
         timer.setCycleCount(Timeline.INDEFINITE);
@@ -192,14 +198,6 @@ public class GameScreenView extends BorderPane {
         turnLabel.setText(isHumanTurn ? "Your Turn" : "Computers Turn");
     }
 
-    private void endGame() {
-        // Stop the timer
-        timer.stop();
-
-        // Show the endgame screen
-        Stage endGameStage = new Stage();
-        new EndGameSummaryView(endGameStage);
-    }
 
 
     public List<Circle> getPieceCircles() {

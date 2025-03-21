@@ -9,6 +9,7 @@ import be.kdg.integration2.mvpglobal.view.endgamesummary.EndGameSummaryPresenter
 import be.kdg.integration2.mvpglobal.view.endgamesummary.EndGameSummaryView;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Pane;
 import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
 
@@ -18,6 +19,7 @@ public class GameScreenPresenter {
     private Board board;
     private Move moveHandler;
     private MVPModel model;
+    private UISettings uiSettings;
 
     public GameScreenPresenter(Board board, Move moveHandler, GameScreenView boardView, MVPModel model) {
         this.board = board;
@@ -82,23 +84,32 @@ public class GameScreenPresenter {
                             });
                         }
                     },
-                    5000 // 5-second delay for the AI's "thinking" time
+                    2000 // 2-second delay for the AI's "thinking" time
             );
         }
 
     }
 
-    private void showEndGameScreen() {
-        // Determine the winner
-        boolean didHumanWin = (board.getCurrentMove() == Board.Stone.BLACK && model.getGameSession().isHumanPlayer()) ||
-                (board.getCurrentMove() == Board.Stone.WHITE && !model.getGameSession().isHumanPlayer());
+    protected void showEndGameScreen() {
+        Pane boardPane = (Pane) boardView.getCenter();
+        GameOverAnimation gameOverAnimation = new GameOverAnimation();
+        gameOverAnimation.play(boardPane, () -> {
+            boolean didHumanWin = (board.getCurrentMove() == Board.Stone.BLACK && model.getGameSession().isHumanPlayer()) ||
+                    (board.getCurrentMove() == Board.Stone.WHITE && !model.getGameSession().isHumanPlayer());
 
-        // Update player stats
-        model.updatePlayerStats(didHumanWin);
+            model.updatePlayerStats(didHumanWin);
 
-        // Show the endgame screen
-        Stage endGameStage = new Stage();
-        new EndGameSummaryView(endGameStage);
+            Stage endGameStage = new Stage();
+            EndGameSummaryView endGameView = new EndGameSummaryView(uiSettings);
+
+            String winner = didHumanWin ? model.getHumanPlayer().getplayerName() : "AI";
+            endGameView.getWinnerLabel().setText("Winner: " + winner);
+            new  EndGameSummaryPresenter( endGameView,model,endGameStage,uiSettings );
+
+            endGameStage.setFullScreenExitHint("");
+            endGameStage.setFullScreen(true);
+            endGameStage.show();
+        });
     }
 
     private void updateView() {

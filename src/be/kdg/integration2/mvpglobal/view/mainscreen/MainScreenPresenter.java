@@ -221,11 +221,6 @@ public class MainScreenPresenter {
                 infoScreenStage.showAndWait();
         });
 
-        view.getEndGameItem().setOnAction(event -> {
-            Stage endGameStage = new Stage();
-            EndGameSummaryView statsView = new EndGameSummaryView(endGameStage);
-            new EndGameSummaryPresenter(statsView);
-        });
 
         view.getLeaderboardButton().setOnAction(event -> {
             Stage leaderboardStage = new Stage();

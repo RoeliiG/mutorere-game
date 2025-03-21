@@ -22,7 +22,6 @@ public class MainScreenView extends BorderPane {
     private Button testButton;
     private UISettings uiSettings;
     private MenuItem loginButton;
-    private MenuItem endGameMI;
     private Button startButton;
     private Button leaderboardButton;
     private Button rulesButton;
@@ -41,7 +40,6 @@ public class MainScreenView extends BorderPane {
         this.aboutMI = new MenuItem("About");
         this.testButton = new Button("Test of Rule Based System");
         this.loginButton = new MenuItem("Login");
-        this.endGameMI = new MenuItem("End Game Example");
 
         // Initialize buttons
         this.exitMI = new Button("Exit");
@@ -56,7 +54,7 @@ public class MainScreenView extends BorderPane {
 
     private void layoutNodes() {
         // Create the menu bar
-        Menu menuFile = new Menu("Game", null, loginButton ,settingsMI, endGameMI, saveMI);
+        Menu menuFile = new Menu("File", null, loginButton ,settingsMI, saveMI);
         Menu menuHelp = new Menu("Help", null, aboutMI);
         MenuBar menuBar = new MenuBar(menuFile, menuHelp);
         menuFile.getStyleClass().add("label");
@@ -88,7 +86,6 @@ public class MainScreenView extends BorderPane {
     MenuItem getAboutItem() { return aboutMI; }
     Button getTestButton() { return testButton; }
     MenuItem getLoginButton() { return loginButton; }
-    MenuItem getEndGameItem() { return endGameMI; }
 
     // Getters for the buttons
     Button getRulesButton() { return rulesButton; }
