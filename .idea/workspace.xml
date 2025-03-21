@@ -4,14 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="18e912aa-e19c-44fa-aa53-126e95fc7ab1" name="Changes" comment="leaderboard edit">
+    <list default="true" id="18e912aa-e19c-44fa-aa53-126e95fc7ab1" name="Changes" comment="Sprint2">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/GameScreen/GameScreenPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/GameScreen/GameScreenPresenter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/GameScreen/GameScreenView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/GameScreen/GameScreenView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/endgamesummary/EndGameSummaryPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/endgamesummary/EndGameSummaryPresenter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/endgamesummary/EndGameSummaryView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/endgamesummary/EndGameSummaryView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/mainscreen/MainScreenPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/mainscreen/MainScreenPresenter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/mainscreen/MainScreenView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/mainscreen/MainScreenView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/leaderboard/LeaderboardPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/leaderboard/LeaderboardPresenter.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -74,7 +70,7 @@
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Global Libraries",
+    "project.structure.last.edited": "Modules",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2",
     "settings.editor.selected.configurable": "reference.settingsdialog.project.gradle",
@@ -115,8 +111,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-9823dce3aa75-a94e463ab2e7-intellij.indexing.shared.core-IU-243.25659.59" />
-        <option value="bundled-js-predefined-d6986cc7102b-1632447f56bf-JavaScript-IU-243.25659.59" />
+        <option value="bundled-jdk-9823dce3aa75-b114ca120d71-intellij.indexing.shared.core-IU-242.21829.142" />
+        <option value="bundled-js-predefined-d6986cc7102b-7c0b70fcd90d-JavaScript-IU-242.21829.142" />
       </set>
     </attachedChunks>
   </component>
@@ -255,7 +251,8 @@
     <MESSAGE value="Options screen conecting main screen and game play screen" />
     <MESSAGE value="leaderboard edit" />
     <MESSAGE value="Implementing the Board" />
-    <option name="LAST_COMMIT_MESSAGE" value="Implementing the Board" />
+    <MESSAGE value="Sprint2" />
+    <option name="LAST_COMMIT_MESSAGE" value="Sprint2" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

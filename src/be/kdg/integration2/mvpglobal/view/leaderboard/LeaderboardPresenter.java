@@ -15,7 +15,6 @@ public class LeaderboardPresenter {
     }
 
     private void loadLeaderboardData() {
-        // Fetch leaderboard data with updated query
         List<LeaderboardView.PlayerStats> statsList = GameStatisticsDatabase.getLeaderboardData();
         ObservableList<LeaderboardView.PlayerStats> observableList = FXCollections.observableArrayList(statsList);
         view.getLeaderboardTable().setItems(observableList);

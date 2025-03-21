@@ -37,8 +37,10 @@ public class GameScreenPresenter {
             pieceCircles.get(i).setOnMouseClicked(event -> handlePieceClick(event, index));
         }
 
-        boardView.getQuitButton().setOnAction(event -> boardView.getScene().getWindow().hide());
-
+//        boardView.getQuitButton().setOnAction(event -> boardView.getScene().getWindow().hide());
+        boardView.getQuitButton().setOnAction(event -> {
+            showEndGameScreen();
+        });
     }
 
     private void handlePieceClick(MouseEvent event, int index) {
@@ -91,25 +93,21 @@ public class GameScreenPresenter {
     }
 
     protected void showEndGameScreen() {
-        Pane boardPane = (Pane) boardView.getCenter();
-        GameOverAnimation gameOverAnimation = new GameOverAnimation();
-        gameOverAnimation.play(boardPane, () -> {
-            boolean didHumanWin = (board.getCurrentMove() == Board.Stone.BLACK && model.getGameSession().isHumanPlayer()) ||
-                    (board.getCurrentMove() == Board.Stone.WHITE && !model.getGameSession().isHumanPlayer());
+        boolean didHumanWin = (board.getCurrentMove() == Board.Stone.BLACK && model.getGameSession().isHumanPlayer()) ||
+                (board.getCurrentMove() == Board.Stone.WHITE && !model.getGameSession().isHumanPlayer());
 
-            model.updatePlayerStats(didHumanWin);
+        model.updatePlayerStats(didHumanWin);
 
-            Stage endGameStage = new Stage();
-            EndGameSummaryView endGameView = new EndGameSummaryView(uiSettings);
+        Stage endGameStage = new Stage();
+        EndGameSummaryView endGameView = new EndGameSummaryView(uiSettings);
 
-            String winner = didHumanWin ? model.getHumanPlayer().getplayerName() : "AI";
-            endGameView.getWinnerLabel().setText("Winner: " + winner);
-            new  EndGameSummaryPresenter( endGameView,model,endGameStage,uiSettings );
+        String winner = didHumanWin ? model.getHumanPlayer().getplayerName() : "AI";
+        endGameView.getWinnerLabel().setText("Winner: " + winner);
+        new EndGameSummaryPresenter(endGameView, model, endGameStage, uiSettings);
 
-            endGameStage.setFullScreenExitHint("");
-            endGameStage.setFullScreen(true);
-            endGameStage.show();
-        });
+        endGameStage.setFullScreenExitHint("");
+        endGameStage.setFullScreen(true);
+        endGameStage.show();
     }
 
     private void updateView() {
