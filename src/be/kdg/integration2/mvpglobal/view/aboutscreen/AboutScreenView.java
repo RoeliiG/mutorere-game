@@ -40,9 +40,14 @@ public class AboutScreenView extends BorderPane {
         } else { // do nothing, if AboutImage is not available, program can continue
         }
         VBox labelsPane = new VBox();
-        labelsPane.getChildren().addAll(new Label("This application was developed by WDK"),
-                                        new Label(String.format("Free of %c", 169)),
-                                        new Label("Enjoy!"));
+        labelsPane.getChildren().addAll(new Label("Developed by ACS 101 - Team 6"),
+                                        new Label(" "),
+                                        new Label("Mu Torere Game"),
+                                        new Label(String.format("%c ASC 101", 169)),
+                                        new Label(" "),
+                                        new Label("A product of collaboration and innovation!"),
+                                        new Label("Enjoy!")
+                                        );
         centralPane.setBottom(labelsPane);
         setCenter(centralPane);
         setPadding(new Insets(uiSettings.getInsetsMargin()));

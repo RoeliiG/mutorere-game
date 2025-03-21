@@ -86,34 +86,43 @@ public class GameStatisticsDatabase {
         return result.toString();
     }
 
-    // Add leaderboard data fetching method
     public static List<LeaderboardView.PlayerStats> getLeaderboardData() {
         List<LeaderboardView.PlayerStats> leaderboard = new ArrayList<>();
-        String query = "SELECT player.username, COUNT(game.game_id) AS games, " +
+        String query = "SELECT player.username, " +
+                "COUNT(DISTINCT game.game_id) AS games_played, " +
                 "SUM(CASE WHEN game.game_outcome = 'Win' THEN 1 ELSE 0 END) AS wins, " +
                 "SUM(CASE WHEN game.game_outcome = 'Loss' THEN 1 ELSE 0 END) AS losses, " +
-                "ROUND(100.0 * SUM(CASE WHEN game.game_outcome = 'Win' THEN 1 ELSE 0 END) / COUNT(game.game_id), 2) AS win_percentage " +
-                "FROM player LEFT JOIN game ON player.player_id = game.player_id " +
+                "ROUND(100.0 * SUM(CASE WHEN game.game_outcome = 'Win' THEN 1 ELSE 0 END) / COUNT(DISTINCT game.game_id), 2) AS win_percentage, " +
+                "ROUND(AVG(move_count.moves), 2) AS avg_moves, " +
+                "ROUND(AVG(duration_avg.avg_duration), 2) AS avg_duration " +
+                "FROM player " +
+                "LEFT JOIN game ON player.player_id = game.player_id " +
+                "LEFT JOIN (SELECT move.player_id, COUNT(move.move_id) AS moves FROM move GROUP BY move.player_id) AS move_count ON player.player_id = move_count.player_id " +
+                "LEFT JOIN (SELECT move.player_id, AVG(move.duration) AS avg_duration FROM move GROUP BY move.player_id) AS duration_avg ON player.player_id = duration_avg.player_id " +
                 "GROUP BY player.username ORDER BY wins DESC";
 
         try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
              PreparedStatement stmt = conn.prepareStatement(query);
              ResultSet rs = stmt.executeQuery()) {
+            int rankCounter = 1;
             while (rs.next()) {
                 leaderboard.add(new LeaderboardView.PlayerStats(
+                        rankCounter++,                           // RANK - Add this
                         rs.getString("username"),
-                        rs.getInt("games"),
+                        rs.getInt("games_played"),
                         rs.getInt("wins"),
                         rs.getInt("losses"),
-                        rs.getDouble("win_percentage")
+                        rs.getDouble("win_percentage"),
+                        rs.getDouble("avg_moves"),
+                        rs.getDouble("avg_duration")
                 ));
             }
+
         } catch (SQLException e) { e.printStackTrace(); }
 
         return leaderboard;
     }
 
-    // Add move duration data fetching method for the graph
     public static Map<String, Double> getMoveDurationData() {
         Map<String, Double> moveDurations = new HashMap<>();
         String query = "SELECT player.username, AVG(move.duration) AS avg_duration " +

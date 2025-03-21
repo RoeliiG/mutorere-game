@@ -4,10 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="18e912aa-e19c-44fa-aa53-126e95fc7ab1" name="Changes" comment="Implementing the Board">
+    <list default="true" id="18e912aa-e19c-44fa-aa53-126e95fc7ab1" name="Changes" comment="leaderboard edit">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/GameScreen/GameScreenPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/GameScreen/GameScreenPresenter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/GameScreen/GameScreenView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/GameScreen/GameScreenView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/leaderboard/LeaderboardView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/leaderboard/LeaderboardView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/mainscreen/MainScreenPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/mainscreen/MainScreenPresenter.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -134,7 +134,7 @@
       <workItem from="1742325950818" duration="121000" />
       <workItem from="1742326099917" duration="28225000" />
       <workItem from="1742387904437" duration="38371000" />
-      <workItem from="1742474438090" duration="4447000" />
+      <workItem from="1742474438090" duration="594000" />
     </task>
     <task id="LOCAL-00001" summary="test">
       <option name="closed" value="true" />
@@ -216,13 +216,13 @@
       <option name="project" value="LOCAL" />
       <updated>1742444969722</updated>
     </task>
-    <task id="LOCAL-00011" summary="Implementing the Board">
+    <task id="LOCAL‎-00011" summary="leaderboard edit">
       <option name="closed" value="true" />
-      <created>1742475506809</created>
+      <created>1742478683660</created>
       <option name="number" value="00011" />
-      <option name="presentableId" value="LOCAL-00011" />
-      <option name="project" value="LOCAL" />
-      <updated>1742475506809</updated>
+      <option name="presentableId" value="LOCAL‎-00011" />
+      <option name="project" value="LOCAL‎" />
+      <updated>1742478683660</updated>
     </task>
     <option name="localTasksCounter" value="12" />
     <servers />
@@ -249,7 +249,8 @@
     <MESSAGE value="Adding rules in InfoScreen" />
     <MESSAGE value="Options screen conecting main screen and game play screen" />
     <MESSAGE value="Implementing the Board" />
-    <option name="LAST_COMMIT_MESSAGE" value="Implementing the Board" />
+    <MESSAGE value="leaderboard edit" />
+    <option name="LAST_COMMIT_MESSAGE" value="leaderboard edit" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
