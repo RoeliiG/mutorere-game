@@ -22,6 +22,11 @@ public class Board {
         currentMove = Stone.BLACK;
     }
 
+    public boolean isGameOver() {
+        BoardRules rules = new BoardRules(this);
+        return rules.isGameOver();
+    }
+
     public Optional<Stone>[] getBoardState() {
         return locations.toArray(new Optional[0]);
     }
@@ -34,7 +39,8 @@ public class Board {
         currentMove = (currentMove == Stone.BLACK) ? Stone.WHITE : Stone.BLACK;
     }
 
-    protected boolean isEmptySpot(int index) {
+
+    public boolean isEmptySpot(int index) {
         return locations.get(index).isEmpty();
     }
 

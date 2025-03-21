@@ -1,6 +1,7 @@
 package be.kdg.integration2.mvpglobal.model;
 
-public class Player {
+public abstract class Player {
 
+    public abstract String getplayerName();
 
 }

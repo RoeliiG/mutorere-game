@@ -1,6 +1,7 @@
 package be.kdg.integration2.mvpglobal.view.OptionsScreen;
 
 import be.kdg.integration2.mvpglobal.model.Board;
+import be.kdg.integration2.mvpglobal.model.ComputerPlayer;
 import be.kdg.integration2.mvpglobal.model.MVPModel;
 import be.kdg.integration2.mvpglobal.model.Move;
 import be.kdg.integration2.mvpglobal.view.GameScreen.GameScreenPresenter;
@@ -8,7 +9,6 @@ import be.kdg.integration2.mvpglobal.view.GameScreen.GameScreenView;
 import be.kdg.integration2.mvpglobal.view.UISettings;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.layout.Pane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import java.net.MalformedURLException;
@@ -20,6 +20,10 @@ public class OptionsScreenPresenter {
     private UISettings uiSettings;
     private Button selectedDifficultyButton = null;
     private Button selectedPieceButton = null;
+    private ComputerPlayer.Difficulty selectedDifficulty = null;
+    private boolean isHumanBlack = true; // Deafult : Human plays as black
+    private int index;
+
 
     public OptionsScreenPresenter(MVPModel model, OptionsScreenView view, UISettings uiSettings) {
         this.model = model;
@@ -34,16 +38,24 @@ public class OptionsScreenPresenter {
         });
 
         view.getStartGameButton().setOnAction(e -> {
+            //Start new game
+            model.startNewGame(model.getHumanPlayer().getplayerName(), model.getComputerPlayer().getDifficulty());
+
             Board board = new Board();
-            Move moveHandler = new Move(board);
+            Move moveHandler = new Move(board, index);
             GameScreenView boardView = new GameScreenView(board, uiSettings);
-            GameScreenPresenter presenter = new GameScreenPresenter(board, moveHandler, boardView);
+            GameScreenPresenter presenter = new GameScreenPresenter(board, moveHandler, boardView,model);
+
+            //set the initial turn based on the piece
+            model.getGameSession().setHumanTurn(isHumanBlack);
+
             Stage gameStage = new Stage();
             gameStage.initOwner(view.getScene().getWindow());
             gameStage.initModality(Modality.APPLICATION_MODAL);
             Scene gameScene = new Scene(boardView);
             gameStage.setScene(gameScene);
             gameStage.setTitle(uiSettings.getApplicationName() + " - Game Play");
+
             gameStage.setFullScreenExitHint("");
             gameStage.setFullScreen(true);
 
@@ -55,6 +67,7 @@ public class OptionsScreenPresenter {
                 }
             }
             gameStage.showAndWait();
+            gameStage.close();
         });
 
         // Difficulty buttons: Allow only one selection
@@ -79,8 +92,18 @@ public class OptionsScreenPresenter {
                 // Update selected button reference
                 if (isDifficultyGroup) {
                     selectedDifficultyButton = button;
+                    //set the selected diff
+                    if (button == view.getBeginnerButton()){
+                        selectedDifficulty = ComputerPlayer.Difficulty.EASY;
+                    } else if (button == view.getIntermediateButton()){
+                        selectedDifficulty = ComputerPlayer.Difficulty.MEDIUM;
+                    }else if (button == view.getAdvancedButton()){
+                        selectedDifficulty = ComputerPlayer.Difficulty.HARD;
+                    }
                 } else {
                     selectedPieceButton = button;
+                    //Set the piece color for the player
+                    isHumanBlack = (button == view.getBlackPiece());
                 }
 
                 // Enable or disable the button based on selections
@@ -100,9 +123,4 @@ public class OptionsScreenPresenter {
             });
         }
     }
-
-    private void updateView(){
-
-    }
-
 }

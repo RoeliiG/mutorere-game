@@ -4,9 +4,11 @@ import java.util.Optional;
 
 public class Move {
     private Board board;
+    private int index;
 
-    public Move(Board board) {
+    public Move(Board board, int index) {
         this.board = board;
+        this.index = index;
     }
 
     public boolean makeMove(int index) {
@@ -15,8 +17,13 @@ public class Move {
         }
 
         int emptyIndex = findEmptySpot();
+        if (emptyIndex == -1) {
+            return false; // no empty spot
+        }
+
         board.setPiece(emptyIndex, board.getBoardState()[index]);
         board.setPiece(index, Optional.empty());
+
         board.switchTurn();
         return true;
     }
@@ -43,4 +50,10 @@ public class Move {
         }
         return -1;
     }
+
+    public int getIndex() {
+        return index;
+    }
+
+
 }

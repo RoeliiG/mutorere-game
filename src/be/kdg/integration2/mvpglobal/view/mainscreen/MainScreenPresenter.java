@@ -37,6 +37,8 @@ public class MainScreenPresenter {
     private MVPModel model;
     private MainScreenView view;
     private UISettings uiSettings;
+    private HumanPlayer humanPlayer;
+    private ComputerPlayer computerPlayer;
 
     public MainScreenPresenter(MVPModel model, MainScreenView view, UISettings uiSettings) {
         this.model = model;
@@ -51,7 +53,7 @@ public class MainScreenPresenter {
 
     private void EventHandlers() {
         view.getTestButton().setOnAction (event -> {
-            GameSession gameSession = new GameSession();
+            GameSession gameSession = new GameSession(humanPlayer.getplayerName(), computerPlayer.getDifficulty());
             gameSession.play();
         }); // just test code, needs another proper place in your code!!
         view.getSettingsItem().setOnAction(event -> {
@@ -291,6 +293,7 @@ public class MainScreenPresenter {
                 }
             }
             optionsStage.showAndWait();
+            optionsStage.close();
         });
 
     }

@@ -12,7 +12,7 @@ public class BoardRules {
         for (int i = 0; i < board.getBoardState().length; i++) {
             if (board.getBoardState()[i].isPresent() && board.getBoardState()[i].get() == board.getCurrentMove()) {
                 if (isValidMove(i)) {
-                    return false; // There is at least one valid move, so the game is not over
+                    return false; // There is at least one valid move
                 }
             }
         }

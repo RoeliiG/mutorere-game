@@ -1,5 +1,6 @@
 package be.kdg.integration2.mvpglobal.model.statistics;
 
+import be.kdg.integration2.mvpglobal.model.HumanPlayer;
 import be.kdg.integration2.mvpglobal.view.leaderboard.LeaderboardView;
 
 import java.sql.*;
@@ -13,6 +14,19 @@ public class GameStatisticsDatabase {
     private static final String USER = "game";
     private static final String PASSWORD = "7sur7";
 
+    public void savePlayerStats(HumanPlayer player) {
+        String query = "INSERT INTO player_stats (username, wins, losses) VALUES (?, ?, ?) " +
+                "ON CONFLICT (username) DO UPDATE SET wins = EXCLUDED.wins, losses = EXCLUDED.losses";
+        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+             PreparedStatement stmt = conn.prepareStatement(query)) {
+            stmt.setString(1, player.getplayerName());
+            stmt.setInt(2, player.getWins());
+            stmt.setInt(3, player.getLosses());
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
     public static int getLatestGameId() {
         String query = "SELECT game_id FROM game ORDER BY end_time DESC LIMIT 1";
         try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
@@ -139,5 +153,30 @@ public class GameStatisticsDatabase {
         }
 
         return moveDurations;
+    }
+
+
+    public static class PlayerStats {
+        private String username;
+        private int wins;
+        private int losses;
+
+        public PlayerStats(String username, int wins, int losses) {
+            this.username = username;
+            this.wins = wins;
+            this.losses = losses;
+        }
+
+        public String getUsername() {
+            return username;
+        }
+
+        public int getWins() {
+            return wins;
+        }
+
+        public int getLosses() {
+            return losses;
+        }
     }
 }

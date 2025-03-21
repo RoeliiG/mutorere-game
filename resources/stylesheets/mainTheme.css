@@ -27,29 +27,11 @@
 
 /* === Game Pieces === */
 .game-piece {
-    -fx-fill: radial-gradient(center 50% 50%, radius 50%, #e8d7a8, #8b5e3c);
     -fx-stroke: #3e2723;
     -fx-stroke-width: 3px;
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 5, 0.3, 0, 3);
 }
 
-.selected-piece {
-    -fx-stroke: #ffcc00;
-    -fx-stroke-width: 4px;
-    -fx-effect: dropshadow(gaussian, rgba(255, 204, 0, 0.8), 8, 0.5, 0, 0);
-}
-
-.white-piece {
-    -fx-fill: white;
-    -fx-stroke: black;
-    -fx-stroke-width: 3px;
-}
-
-.center-piece {
-    -fx-stroke: #8b5e3c;
-    -fx-stroke-width: 3px;
-    -fx-fill: rgba(0, 0, 0, 0.1);
-}
 
 .line {
     -fx-stroke: #3e2723;
