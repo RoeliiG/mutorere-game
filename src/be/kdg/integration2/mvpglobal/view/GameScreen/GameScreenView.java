@@ -9,6 +9,7 @@ import be.kdg.integration2.mvpglobal.view.endgamesummary.EndGameSummaryView;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.scene.control.*;
+import javafx.scene.effect.ColorAdjust;
 import javafx.scene.effect.Glow;
 import javafx.scene.image.Image;
 import javafx.scene.layout.*;
@@ -106,22 +107,6 @@ public class GameScreenView extends BorderPane {
         topBox.setAlignment(Pos.TOP_LEFT);
         this.setTop(topBox);
 
-
-
-
-//        Image backgroundImage = new Image(uiSettings.getBackgroundImagePath().toUri().toString());
-//
-//        BackgroundImage bgImage = new BackgroundImage(
-//                backgroundImage,
-//                BackgroundRepeat.NO_REPEAT,
-//                BackgroundRepeat.NO_REPEAT,
-//                BackgroundPosition.CENTER,
-//                new BackgroundSize(1, 1, true, true, false, false)
-//        );
-//        Background background = new Background(bgImage);
-//        this.setBackground(background);
-
-
     }
 
     /**
@@ -196,6 +181,22 @@ public class GameScreenView extends BorderPane {
         }
     }
 
+    public void highlightPieces(List<Integer> validMoveIndices) {
+        // First reset all glow effects
+        for (Circle piece : pieceCircles) {
+            piece.setEffect(null);
+        }
+
+        // Apply glow to valid pieces
+        for (int index : validMoveIndices) {
+            if (index >= 0 && index < pieceCircles.size()) {
+                Glow glow = new Glow(0.8);
+                glow.setInput(new ColorAdjust(0, 0.8, 0.8, 0));
+                pieceCircles.get(index).setEffect(glow);
+            }
+        }
+    }
+
 
     private void startTimer(){
         timer = new Timeline( new KeyFrame(Duration.seconds(1), e -> {
@@ -217,8 +218,8 @@ public class GameScreenView extends BorderPane {
     }
 
     public void updateTurnIndicator(boolean isHumanTurn) {
-        turnLabel.setText(isHumanTurn ? "Your Turn" : "Computers Turn");
-    }
+        turnLabel.setText(isHumanTurn ? "Your Turn" : "AI Thinking...");
+        turnLabel.setTextFill(isHumanTurn ? Color.GREEN : Color.RED);    }
 
 
 

@@ -38,10 +38,17 @@ public class OptionsScreenPresenter {
         });
 
         view.getStartGameButton().setOnAction(e -> {
-            //Start new game
-            model.startNewGame(model.getHumanPlayer().getplayerName(), model.getComputerPlayer().getDifficulty());
+            // Pass the color selection to startNewGame
+            model.startNewGame(model.getHumanPlayer().getplayerName(),
+                    selectedDifficulty,
+                    isHumanBlack
+            );
 
             Board board = new Board();
+            if (!isHumanBlack) {
+                board.initializeGameWithHumanAsWhite();
+            }
+
             Move moveHandler = new Move(board, index);
             GameScreenView boardView = new GameScreenView(board, uiSettings);
             GameScreenPresenter presenter = new GameScreenPresenter(board, moveHandler, boardView,model);

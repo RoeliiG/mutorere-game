@@ -4,15 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="18e912aa-e19c-44fa-aa53-126e95fc7ab1" name="Changes" comment="stats screen + small changes">
+    <list default="true" id="18e912aa-e19c-44fa-aa53-126e95fc7ab1" name="Changes" comment="first move restriction &amp; fix screen closing">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Mu Toere.iml" beforeDir="false" afterPath="$PROJECT_DIR$/Mu Toere.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/stylesheets/mainTheme.css" beforeDir="false" afterPath="$PROJECT_DIR$/resources/stylesheets/mainTheme.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/model/Board.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/model/Board.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/model/ComputerPlayer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/model/ComputerPlayer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/model/GameSession.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/model/GameSession.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/model/MVPModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/model/MVPModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/model/Move.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/model/Move.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/GameScreen/GameScreenPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/GameScreen/GameScreenPresenter.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/GameScreen/GameScreenView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/GameScreen/GameScreenView.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/OptionsScreen/OptionsScreenPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/OptionsScreen/OptionsScreenPresenter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/UISettings.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/UISettings.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/mainscreen/MainScreenPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/mainscreen/MainScreenPresenter.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -159,7 +160,7 @@
       <workItem from="1743808539727" duration="6614000" />
       <workItem from="1743872332087" duration="808000" />
       <workItem from="1744715749791" duration="14000" />
-      <workItem from="1744820835033" duration="1465000" />
+      <workItem from="1744820835033" duration="8251000" />
     </task>
     <task id="LOCAL-00001" summary="test">
       <option name="closed" value="true" />
@@ -249,7 +250,15 @@
       <option name="project" value="LOCAL‎" />
       <updated>1742478683660</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="first move restriction &amp; fix screen closing">
+      <option name="closed" value="true" />
+      <created>1744822399736</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1744822399736</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -275,7 +284,8 @@
     <MESSAGE value="Options screen conecting main screen and game play screen" />
     <MESSAGE value="leaderboard edit" />
     <MESSAGE value="Implementing the Board" />
-    <option name="LAST_COMMIT_MESSAGE" value="Implementing the Board" />
+    <MESSAGE value="first move restriction &amp; fix screen closing" />
+    <option name="LAST_COMMIT_MESSAGE" value="first move restriction &amp; fix screen closing" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

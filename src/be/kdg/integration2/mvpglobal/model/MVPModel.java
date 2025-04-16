@@ -13,8 +13,18 @@ public class MVPModel {
         this.database = new GameStatisticsDatabase();
         this.humanPlayer = new HumanPlayer("Guest");
         this.computerPlayer = new ComputerPlayer(ComputerPlayer.Difficulty.MEDIUM);
-        this.gameSession = new GameSession(humanPlayer.getplayerName(), computerPlayer.getDifficulty());
-         // complete the code here
+        // Default to human as black (true) for the initial game session
+        this.gameSession = new GameSession(
+                humanPlayer.getplayerName(),
+                computerPlayer.getDifficulty(),
+                true /// Default isHumanBlack value
+        );
+    }
+
+    public void startNewGame(String playerName, ComputerPlayer.Difficulty difficulty, boolean isHumanBlack) {
+        this.humanPlayer = new HumanPlayer(playerName);
+        this.computerPlayer = new ComputerPlayer(difficulty);
+        this.gameSession = new GameSession(playerName, difficulty, isHumanBlack);
     }
 
 
@@ -46,10 +56,6 @@ public class MVPModel {
         return database;
     }
 
-    public void startNewGame(String playerName, ComputerPlayer.Difficulty difficulty) {
-        this.humanPlayer = new HumanPlayer(playerName);
-        this.computerPlayer = new ComputerPlayer(difficulty);
-        this.gameSession = new GameSession(playerName, difficulty);
-    }
+
 
 }

@@ -36,6 +36,7 @@ public class ComputerPlayer extends Player {
     /// /        engine.applyRules(board, move);
     /// /        return move;
 //    }
+
     public Move getMove(Board board) {
         switch (difficulty) {
             case EASY:
@@ -50,9 +51,8 @@ public class ComputerPlayer extends Player {
     }
 
     private Move makeEasyMove(Board board) {
-        // random valid move
         int index = getRandomValidMove(board);
-        return new Move(board, index);
+        return index != -1 ? new Move (board,index) : null;
     }
 
     private Move makeMediumMove(Board board) {
@@ -61,7 +61,7 @@ public class ComputerPlayer extends Player {
         if (index == -1) {
             index = getRandomValidMove(board);
         }
-        return new Move(board, index);
+        return index != -1 ? new Move(board, index) : null;
     }
 
     private Move makeHardMove(Board board) {
@@ -72,44 +72,42 @@ public class ComputerPlayer extends Player {
         if (index == -1) {
             index = getRandomValidMove(board);
         }
-        return new Move(board, index);
+        return index != -1 ? new Move(board, index) : null;
     }
 
     private int getRandomValidMove(Board board) {
-        //Find a random move
         List<Integer> validMoves = new ArrayList<>();
         for (int i = 0; i < board.getBoardState().length; i++) {
-            if (board.getBoardState()[i].isPresent() && board.getBoardState()[1].get() == board.getCurrentMove()) {
-                if (board.isEmptySpot(8) || board.isEmptySpot((i + 1) % 8) || board.isEmptySpot((i - 1 + 8) % 8)) {
+            if (board.getBoardState()[i].isPresent() &&
+                    board.getBoardState()[i].get() == board.getCurrentMove()) {
+                if (isValidMove(board, i)) {
                     validMoves.add(i);
                 }
             }
         }
-        if (validMoves.isEmpty()) {
-            return validMoves.get(random.nextInt(validMoves.size()));
-        }
-        return -1; //no valid moves
+        return validMoves.isEmpty() ? -1 : validMoves.get(random.nextInt(validMoves.size()));
     }
 
 
     private int getBlockingMove(Board board) {
-        // Try to block the player's move
-        for (int i = 0; i < board.getBoardState().length; i++) {
-            if (board.getBoardState()[i].isPresent() && board.getBoardState()[i].get() != board.getCurrentMove()) {
-                if (board.isEmptySpot(8) || board.isEmptySpot((i + 1) % 8) || board.isEmptySpot((i - 1 + 8) % 8)) {
-                    return i;
-                }
-            }
-        }
-        return -1; //no blocking move found
+       Board.Stone opponentStone = board.getCurrentMove() == Board.Stone.BLACK ? Board.Stone.WHITE : Board.Stone.BLACK;
+
+       for (int i = 0; i < board.getBoardState().length; i++) {
+           if (board.getBoardState()[i].isPresent() && board.getBoardState()[i].get() == opponentStone) {
+               if ( isValidMove(board,i)){
+                   return i;
+               }
+           }
+       }
+       return -1;
     }
 
 
     private int getWinningMove(Board board) {
-        // Try to make a winning move
         for (int i = 0; i < board.getBoardState().length; i++) {
-            if (board.getBoardState()[i].isPresent() && board.getBoardState()[i].get() == board.getCurrentMove()) {
-                if (board.isEmptySpot(8) || board.isEmptySpot((i + 1) % 8) || board.isEmptySpot((i - 1 + 8) % 8)) {
+            if (board.getBoardState()[i].isPresent() &&
+                    board.getBoardState()[i].get() == board.getCurrentMove()) {
+                if (isValidMove(board, i)) {
                     return i;
                 }
             }
@@ -118,7 +116,6 @@ public class ComputerPlayer extends Player {
     }
 
     private boolean isValidMove(Board board, int index) {
-        // Check if the move is valid
         Optional<Board.Stone> stone = board.getBoardState()[index];
         if (stone.isPresent() && stone.get() == board.getCurrentMove()) {
             if (index == 8) {

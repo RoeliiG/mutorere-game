@@ -21,9 +21,11 @@ public class Move {
             return false; // no empty spot
         }
 
+        // Perform the move
         board.setPiece(emptyIndex, board.getBoardState()[index]);
         board.setPiece(index, Optional.empty());
 
+        // Switch turns
         board.switchTurn();
         return true;
     }

@@ -6,13 +6,16 @@ public class GameSession {
     private HumanPlayer humanPlayer;
     private  Board board;
     private boolean isHumanPlayer;
+    private Board.Stone humanStoneColor;
 
-    public GameSession (String humanPlayerName,ComputerPlayer.Difficulty difficulty) {
+    public GameSession (String humanPlayerName,
+                        ComputerPlayer.Difficulty difficulty,
+                        boolean isHumanBlack) {
         this.board = new Board();
         this.humanPlayer = new HumanPlayer(humanPlayerName);
         this.computerPlayer = new ComputerPlayer(difficulty);
-        this.isHumanPlayer = true; // Human starts first by deafult
-
+        this.humanStoneColor = isHumanBlack ? Board.Stone.BLACK : Board.Stone.WHITE;
+        this.isHumanPlayer = isHumanBlack;
     }
 
     public void play(){
@@ -32,20 +35,32 @@ public class GameSession {
     }
 
     private void endGame(){
-        if (board.getCurrentMove()== Board.Stone.BLACK){
+        boolean isHumanBlack = (board.getCurrentMove() == Board.Stone.BLACK && isHumanPlayer ||
+                (board.getCurrentMove() == Board.Stone.WHITE && !isHumanPlayer));
+        if (isHumanBlack){
             humanPlayer.incrementWins();
         }else {
             humanPlayer.incrementLosses();
         }
     }
 
-    public boolean isHumanPlayer() {
-        return isHumanPlayer;
+    public boolean isHumanTurn() {
+        return isHumanPlayer && (board.getCurrentMove() == humanStoneColor);
     }
+
 
     public void setHumanTurn(boolean isHumanTurn){
         this.isHumanPlayer = isHumanTurn;
     }
 
     public Board getBoard () {return board;}
+
+    public Board.Stone getHumanStoneColor() {
+        return humanStoneColor;
+    }
+
+    public boolean isHumanPlayer() {
+        return isHumanPlayer;
+    }
+
 }

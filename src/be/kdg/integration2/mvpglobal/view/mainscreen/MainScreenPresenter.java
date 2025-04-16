@@ -1,11 +1,8 @@
 package be.kdg.integration2.mvpglobal.view.mainscreen;
 
 import be.kdg.integration2.mvpglobal.model.*;
-import be.kdg.integration2.mvpglobal.view.GameScreen.GameScreenPresenter;
-import be.kdg.integration2.mvpglobal.view.GameScreen.GameScreenView;
 import be.kdg.integration2.mvpglobal.view.OptionsScreen.OptionsScreenPresenter;
 import be.kdg.integration2.mvpglobal.view.OptionsScreen.OptionsScreenView;
-import be.kdg.integration2.mvpglobal.view.endgamesummary.*;
 import be.kdg.integration2.mvpglobal.view.leaderboard.*;
 import be.kdg.integration2.mvpglobal.view.LogIn.LogInScreenView;
 import be.kdg.integration2.mvpglobal.view.LogIn.LoginPresenter;
@@ -21,9 +18,6 @@ import javafx.scene.image.Image;
 import javafx.stage.FileChooser;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import javafx.stage.WindowEvent;
-
-import javax.security.auth.login.LoginContext;
 import java.io.File;
 import java.io.IOException;
 import java.net.MalformedURLException;
@@ -53,7 +47,7 @@ public class MainScreenPresenter {
 
     private void EventHandlers() {
         view.getTestButton().setOnAction (event -> {
-            GameSession gameSession = new GameSession(humanPlayer.getplayerName(), computerPlayer.getDifficulty());
+            GameSession gameSession = new GameSession(humanPlayer.getplayerName(), computerPlayer.getDifficulty(), true);
             gameSession.play();
         }); // just test code, needs another proper place in your code!!
         view.getSettingsItem().setOnAction(event -> {

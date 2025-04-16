@@ -15,11 +15,24 @@ public class Board {
 
     protected void initializeGame() {
         locations = new ArrayList<>(List.of(
-                Optional.of(Stone.BLACK), Optional.of(Stone.BLACK), Optional.of(Stone.BLACK), Optional.of(Stone.BLACK),
-                Optional.of(Stone.WHITE), Optional.of(Stone.WHITE), Optional.of(Stone.WHITE), Optional.of(Stone.WHITE),
+                Optional.of(Stone.WHITE), Optional.of(Stone.WHITE),
+                Optional.of(Stone.WHITE), Optional.of(Stone.WHITE),
+                Optional.of(Stone.BLACK), Optional.of(Stone.BLACK),
+                Optional.of(Stone.BLACK), Optional.of(Stone.BLACK),
                 Optional.empty()
         ));
         currentMove = Stone.BLACK;
+    }
+
+    public void initializeGameWithHumanAsWhite() {
+        locations = new ArrayList<>(List.of(
+                Optional.of(Stone.WHITE), Optional.of(Stone.WHITE),
+                Optional.of(Stone.WHITE), Optional.of(Stone.WHITE),
+                Optional.of(Stone.BLACK), Optional.of(Stone.BLACK),
+                Optional.of(Stone.BLACK), Optional.of(Stone.BLACK),
+                Optional.empty()
+        ));
+        currentMove = Stone.BLACK; // Black always starts first
     }
 
     public boolean isGameOver() {

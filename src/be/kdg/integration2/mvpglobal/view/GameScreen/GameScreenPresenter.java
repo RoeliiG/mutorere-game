@@ -11,8 +11,8 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
 
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
+
 public class GameScreenPresenter {
     private GameScreenView boardView;
     private Board board;
@@ -40,7 +40,7 @@ public class GameScreenPresenter {
 
         boardView.getQuitButton().setOnAction(event -> {
             showEndGameScreen();
-
+            boardView.getScene().getWindow().hide();
         });
     }
 
@@ -59,45 +59,120 @@ public class GameScreenPresenter {
 
 
     private void handlePieceClick(MouseEvent event, int index) {
-       if(!model.getGameSession().isHumanPlayer()) return;
-       // System.out.println(index);
+        if (!model.getGameSession().isHumanTurn()) return;
+        // System.out.println(index);
 
         if (isFirstMove && isInstantWinPosition(index)) {
             showInvalidMoveAlert();
             return;
         }
 
+        //Check if the clicked piece belongs to human player
+        Optional<Board.Stone> clickedStone = board.getBoardState()[index];
+        Board.Stone humanColor = model.getGameSession().getHumanStoneColor();
+
+        if (clickedStone.isPresent() && clickedStone.get() == humanColor) {
+            //Create fresh move handler for each move
+            Move moveHandler = new Move(board, index);
+            if (isFirstMove)
+                isFirstMove = false;
+
+            if (moveHandler.makeMove(index)) {
+                boardView.resetTimer();
+                updateView();
+                highlightValidMoves();
+
+                if (board.isGameOver()) {
+                    boardView.getScene().getWindow().hide();
+                    showEndGameScreen();
+                } else {
+                    //Switch to AI turn
+                    model.getGameSession().setHumanTurn(false);
+                    boardView.updateTurnIndicator(false);
+                    if (isFirstMove)
+                        isFirstMove = false;
+
+                    //Add delay to AI turn "thinking time"
+                    new java.util.Timer().schedule(
+                            new java.util.TimerTask() {
+                                @Override
+                                public void run() {
+                                    javafx.application.Platform.runLater(() -> {
+                                        handleAITurn();
+                                    });
+                                }
+                            },
+                            2000  // 2 second delay
+                    );
+                }
+            }
+        }
     }
 
-    private void handleAITurn() {
+    private void handleAITurn () {
         // Get the AI's move
         Move aiMove = model.getComputerPlayer().getMove(board);
-        if (aiMove != null) {
-            // Simulate a delay for the AI's "thinking" time
-            new java.util.Timer().schedule(
-                    new java.util.TimerTask() {
-                        @Override
-                        public void run() {
-                            javafx.application.Platform.runLater(() -> {
-                                aiMove.makeMove(aiMove.getIndex()); // Make the AI's move
-                                boardView.drawBoard();
-                                boardView.resetTimer(); // Reset the timer after the AI's move
-                                model.getGameSession().setHumanTurn(true); //switch to humans turn
-                                boardView.updateTurnIndicator(model.getGameSession().isHumanPlayer());
-                                updateView();
+        if (aiMove != null && aiMove.makeMove(aiMove.getIndex())) {
+            boardView.resetTimer();
+            updateView();
 
-                                // Check if the game is over after the AI's move
-                                if (board.isGameOver()) {
-                                    showEndGameScreen();
-                                }
-                            });
-                        }
-                    },
-                    2000 // 2-second delay for the AI's "thinking" time
-            );
+            if(board.isGameOver()){
+                showEndGameScreen();
+                boardView.getScene().getWindow().hide();
+            }else {
+                //Switch back to human turn
+                model.getGameSession().setHumanTurn(true);
+                boardView.updateTurnIndicator(true);
+                highlightValidMoves();
+            }
+        }else {
+            //If AI has no valid moves but the game isnt over
+            if (!board.isGameOver()){
+                model.getGameSession().setHumanTurn(true);
+                boardView.updateTurnIndicator(true);
+                highlightValidMoves();
+            }
+        }
+    }
+
+    private void highlightValidMoves() {
+        if (model.getGameSession().isHumanTurn()) {
+            List<Integer> validIndices = new ArrayList<>();
+            Board.Stone humanColor = model.getGameSession().getHumanStoneColor();
+
+            for (int i = 0; i < board.getBoardState().length; i++) {
+                Optional<Board.Stone> stone = board.getBoardState()[i];
+                if (stone.isPresent() && stone.get() == humanColor && isValidMove(i)) {
+                    validIndices.add(i);
+                }
+            }
+
+            boardView.highlightPieces(validIndices);
+
+        }else {
+            // Clear highlights during AI's turn
+
+            boardView.highlightPieces(Collections.emptyList());
+        }
+    }
+
+    private boolean isValidMove(int index) {
+        // Human can only move their own pieces
+        Optional<Board.Stone> stone = board.getBoardState()[index];
+        if (!stone.isPresent() || stone.get() != model.getGameSession().getHumanStoneColor()) {
+            return false;
         }
 
+        // Check adjacency rules
+        if (index == 8) {
+            return true; // Can always move to center
+        }
+
+        int prev = (index - 1 + 8) % 8;
+        int next = (index + 1) % 8;
+        return board.isEmptySpot(8) || board.isEmptySpot(prev) || board.isEmptySpot(next);
     }
+
 
     protected void showEndGameScreen() {
         boolean didHumanWin = (board.getCurrentMove() == Board.Stone.BLACK && model.getGameSession().isHumanPlayer()) ||
@@ -119,6 +194,16 @@ public class GameScreenPresenter {
 
     private void updateView() {
         boardView.drawBoard();
-        eventHandler();  // Reattach event handlers after redraw
+        highlightValidMoves();
+        attachPieceHandlers();
+    }
+
+    private void attachPieceHandlers() {
+        List<Circle> pieceCircles = boardView.getPieceCircles();
+        for( int i =0 ; i < pieceCircles.size() ; i++ ) {
+            int index = i;
+            pieceCircles.get(index).setOnMouseClicked(event -> handlePieceClick(event, index));
+        }
     }
 }
+
