@@ -3,16 +3,15 @@ package be.kdg.integration2.mvpglobal.view.GameScreen;
 import be.kdg.integration2.mvpglobal.model.Board;
 import be.kdg.integration2.mvpglobal.model.MVPModel;
 import be.kdg.integration2.mvpglobal.model.Move;
-import be.kdg.integration2.mvpglobal.view.LogIn.LogInScreenView;
 import be.kdg.integration2.mvpglobal.view.UISettings;
 import be.kdg.integration2.mvpglobal.view.endgamesummary.EndGameSummaryPresenter;
 import be.kdg.integration2.mvpglobal.view.endgamesummary.EndGameSummaryView;
-import javafx.scene.canvas.Canvas;
+import javafx.scene.control.Alert;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.Pane;
 import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
 
+import java.util.Arrays;
 import java.util.List;
 public class GameScreenPresenter {
     private GameScreenView boardView;
@@ -20,6 +19,8 @@ public class GameScreenPresenter {
     private Move moveHandler;
     private MVPModel model;
     private UISettings uiSettings;
+
+    private boolean isFirstMove = true;
 
     public GameScreenPresenter(Board board, Move moveHandler, GameScreenView boardView, MVPModel model) {
         this.board = board;
@@ -37,29 +38,35 @@ public class GameScreenPresenter {
             pieceCircles.get(i).setOnMouseClicked(event -> handlePieceClick(event, index));
         }
 
-//        boardView.getQuitButton().setOnAction(event -> boardView.getScene().getWindow().hide());
         boardView.getQuitButton().setOnAction(event -> {
             showEndGameScreen();
+
         });
     }
 
-    private void handlePieceClick(MouseEvent event, int index) {
-        // Ensure the player can only move their own pieces
-        if (model.getGameSession().isHumanPlayer() && board.getBoardState()[index].isPresent() && board.getBoardState()[index].get() == board.getCurrentMove()) {
+    private boolean isInstantWinPosition(int index) {
+        int[] blockedPositions = {1, 2, 5, 6}; // positions that trigger instant win
+        return Arrays.stream(blockedPositions).anyMatch(pos -> pos == index); //check if the index matches the values
+    }
 
-            if (moveHandler.makeMove(index)) {
-                boardView.resetTimer(); // Reset the timer after a move
-                model.getGameSession().setHumanTurn(false);//switch to AI
-                boardView.updateTurnIndicator(model.getGameSession().isHumanPlayer()); // Update the turn indicator
-                updateView();
-                //Check if the game is over after the player's move
-                if (board.isGameOver()) {
-                    showEndGameScreen();
-                } else {
-                    handleAITurn(); //let ai make the move
-                }
-            }
+    private void showInvalidMoveAlert() {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle("Invalid Move");
+        alert.setHeaderText("First Move Restriction");
+        alert.setContentText("You cannot move middle pieces as your first move. Please select another piece.");
+        alert.showAndWait();
+    }
+
+
+    private void handlePieceClick(MouseEvent event, int index) {
+       if(!model.getGameSession().isHumanPlayer()) return;
+       // System.out.println(index);
+
+        if (isFirstMove && isInstantWinPosition(index)) {
+            showInvalidMoveAlert();
+            return;
         }
+
     }
 
     private void handleAITurn() {

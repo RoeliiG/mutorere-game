@@ -6,6 +6,7 @@
     -fx-border-style: solid;
     -fx-padding: 20px;
 }
+
 .progress-bar {
     -fx-accent: #00aaff; /* Blue progress color */
 }
@@ -37,6 +38,8 @@
     -fx-stroke: #3e2723;
     -fx-stroke-width: 3px;
 }
+
+
 
 /* === Scalable Elements === */
 .scalable {

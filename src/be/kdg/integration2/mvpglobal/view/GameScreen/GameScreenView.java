@@ -8,19 +8,18 @@ import be.kdg.integration2.mvpglobal.view.UISettings;
 import be.kdg.integration2.mvpglobal.view.endgamesummary.EndGameSummaryView;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
 import javafx.scene.effect.Glow;
-import javafx.scene.layout.Priority;
+import javafx.scene.image.Image;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
 import javafx.scene.transform.Rotate;
-import javafx.scene.layout.Pane;
+
 import java.util.ArrayList;
 import java.util.List;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
+
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.stage.Stage;
@@ -43,12 +42,15 @@ public class GameScreenView extends BorderPane {
     private static final double PIECE_SIZE = WINDOW_WIDTH * 0.017; // Size of the pieces
 
     // Buttons
-    private Button quitButton;
-    private Button statsButton;
+    private MenuItem quitButton;
+    private MenuItem statsButton;
     private Label timerLabel;
     private Label turnLabel;
     private Timeline timer;
     private int timeRemaining = 90; // timer per turn
+    private MenuButton settingsButton;
+    private MenuItem rulesItem;
+    private MenuItem mainMenuItem;
 
     public GameScreenView(Board board, UISettings uiSettings) {
         this.board = board;
@@ -61,45 +63,65 @@ public class GameScreenView extends BorderPane {
 
     private void initializeNodes() {
         pieceCircles = new ArrayList<>();
-        quitButton = new Button("Quit");
-        statsButton = new Button("Stats");
+        quitButton = new MenuItem("Quit");
+        statsButton = new MenuItem("Stats");
+        rulesItem = new MenuItem("Rules");
+        mainMenuItem = new MenuItem("Main Menu");
         timerLabel = new Label("Time: 90");
         turnLabel = new Label("Your Turn");
         timerLabel.setStyle("-fx-font-size: 20; -fx-text-fill: white;");
         turnLabel.setStyle("-fx-font-size: 20; -fx-text-fill: white;");
+
     }
 
 
     private void layoutNodes() {
-        // Create a Pane to hold the board
-        BorderPane bottomPane = new BorderPane();
+        // Board Pane (to avoid UI elements blocking interaction)
         Pane boardPane = new Pane();
         boardPane.setPrefSize(WINDOW_WIDTH, WINDOW_HEIGHT);
         boardPane.getTransforms().add(new Rotate(292.5, CENTER_X, CENTER_Y));
-
-        // Add the board to the center of the BorderPane
         this.setCenter(boardPane);
 
-        // Top box for timer
-        HBox topBox = new HBox(20,timerLabel,turnLabel);
-        topBox.setAlignment(Pos.TOP_LEFT);
-        topBox.setPadding(new Insets(10));
-        this.setTop(topBox);
-
-        // bottom HBox for the buttons
-        HBox leftBox = new HBox(quitButton);
-        leftBox.setAlignment(Pos.BOTTOM_LEFT);
+        // Left side (Timer + Turn Label)
+        VBox leftBox = new VBox(10, timerLabel, turnLabel);
+        leftBox.setAlignment(Pos.TOP_LEFT);
         leftBox.setPadding(new Insets(10));
 
-        HBox rightBox = new HBox(statsButton);
-        rightBox.setAlignment(Pos.BOTTOM_RIGHT);
+        Menu settings = new Menu("☰",null,quitButton,statsButton,mainMenuItem, rulesItem);
+        MenuBar menuBar = new MenuBar(settings);
+
+        // Right side (Settings Button)
+        HBox rightBox = new HBox(menuBar);
+        rightBox.setAlignment(Pos.TOP_RIGHT);
         rightBox.setPadding(new Insets(10));
 
 
-        bottomPane.setLeft(leftBox);
-        bottomPane.setRight(rightBox);
+        // Ensure layout does NOT block piece clicks
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS); // Pushes elements without blocking clicks
 
-        this.setBottom(bottomPane);
+        // Top UI Layout
+        HBox topBox = new HBox(leftBox, spacer, rightBox);
+        topBox.setPadding(new Insets(10));
+        topBox.setAlignment(Pos.TOP_LEFT);
+        this.setTop(topBox);
+
+
+
+
+//        Image backgroundImage = new Image(uiSettings.getBackgroundImagePath().toUri().toString());
+//
+//        BackgroundImage bgImage = new BackgroundImage(
+//                backgroundImage,
+//                BackgroundRepeat.NO_REPEAT,
+//                BackgroundRepeat.NO_REPEAT,
+//                BackgroundPosition.CENTER,
+//                new BackgroundSize(1, 1, true, true, false, false)
+//        );
+//        Background background = new Background(bgImage);
+//        this.setBackground(background);
+
+
     }
 
     /**
@@ -204,11 +226,11 @@ public class GameScreenView extends BorderPane {
         return pieceCircles;
     }
 
-    public Button getQuitButton() {
+    public MenuItem getQuitButton() {
         return quitButton;
     }
 
-    public Button getStatsButton() {
+    public MenuItem getStatsButton() {
         return statsButton;
     }
 }

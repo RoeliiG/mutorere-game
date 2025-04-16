@@ -66,8 +66,8 @@ public class OptionsScreenPresenter {
                 } catch (MalformedURLException ex) {
                 }
             }
-            gameStage.showAndWait();
-            gameStage.close();
+            view.getScene().getWindow().hide();
+            gameStage.show();
         });
 
         // Difficulty buttons: Allow only one selection

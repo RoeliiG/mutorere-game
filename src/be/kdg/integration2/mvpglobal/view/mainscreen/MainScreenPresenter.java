@@ -287,8 +287,8 @@ public class MainScreenPresenter {
                 } catch (MalformedURLException ex) {
                 }
             }
-            optionsStage.showAndWait();
-            optionsStage.close();
+            view.getScene().getWindow().hide();
+            optionsStage.show();
         });
 
     }

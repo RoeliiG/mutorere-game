@@ -1,7 +1,5 @@
 package be.kdg.integration2.mvpglobal.model;
 
-import be.kdg.integration2.mvpglobal.model.rulebasedsystem.InferenceEngine;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;

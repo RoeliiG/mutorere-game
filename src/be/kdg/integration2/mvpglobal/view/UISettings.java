@@ -64,4 +64,5 @@ public class UISettings {
     public Path getWhitePiece() {
         return whitePiece;
     }
+
 }
