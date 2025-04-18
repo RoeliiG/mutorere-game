@@ -5,17 +5,22 @@ public class GameSession {
     private ComputerPlayer computerPlayer;
     private HumanPlayer humanPlayer;
     private  Board board;
+
     private boolean isHumanPlayer;
     private Board.Stone humanStoneColor;
+    private boolean isFirstMove = true;
+
 
     public GameSession (String humanPlayerName,
                         ComputerPlayer.Difficulty difficulty,
                         boolean isHumanBlack) {
         this.board = new Board();
         this.humanPlayer = new HumanPlayer(humanPlayerName);
-        this.computerPlayer = new ComputerPlayer(difficulty);
+        this.computerPlayer = new ComputerPlayer(difficulty,this);
         this.humanStoneColor = isHumanBlack ? Board.Stone.BLACK : Board.Stone.WHITE;
-        this.isHumanPlayer = isHumanBlack;
+
+        // Initialize board with correct starting player
+        board.initializeForPlayer(isHumanBlack);
     }
 
     public void play(){
@@ -24,11 +29,11 @@ public class GameSession {
                 //Human's turn
             } else{
                 //Ai's turn
-                Move aiMove= computerPlayer.getMove(board);
+                Move aiMove= computerPlayer.getMove(board,isFirstMove);
                 if (aiMove != null){
                     aiMove.makeMove(aiMove.getIndex());
                 }
-                    setHumanTurn(true); //back to humans turn
+                   // setHumanTurn(true); //back to humans turn
             }
         }
         endGame();
@@ -45,12 +50,20 @@ public class GameSession {
     }
 
     public boolean isHumanTurn() {
-        return isHumanPlayer && (board.getCurrentMove() == humanStoneColor);
+        return board.getCurrentMove() == humanStoneColor;
     }
 
 
     public void setHumanTurn(boolean isHumanTurn){
-        this.isHumanPlayer = isHumanTurn;
+        //this.isHumanPlayer = isHumanTurn;
+    }
+
+    public boolean isFirstMove() {
+        return isFirstMove;
+    }
+
+    public void setFirstMove(boolean isFirstMove) {
+        this.isFirstMove = isFirstMove;
     }
 
     public Board getBoard () {return board;}

@@ -10,7 +10,6 @@ import javafx.scene.control.Alert;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
-
 import java.util.*;
 
 public class GameScreenPresenter {
@@ -20,7 +19,8 @@ public class GameScreenPresenter {
     private MVPModel model;
     private UISettings uiSettings;
 
-    private boolean isFirstMove = true;
+    private boolean isRestrictedMove = true;
+    private int totalMoves = 0;
 
     public GameScreenPresenter(Board board, Move moveHandler, GameScreenView boardView, MVPModel model) {
         this.board = board;
@@ -42,6 +42,22 @@ public class GameScreenPresenter {
             showEndGameScreen();
             boardView.getScene().getWindow().hide();
         });
+
+
+        // If it's AI's turn first, trigger their move
+        if (!model.getGameSession().isHumanTurn()) {
+            new java.util.Timer().schedule(
+                    new java.util.TimerTask() {
+                        @Override
+                        public void run() {
+                            javafx.application.Platform.runLater(() -> {
+                                handleAITurn();
+                            });
+                        }
+                    },
+                    500  //"thinking time"
+            );
+        }
     }
 
     private boolean isInstantWinPosition(int index) {
@@ -49,22 +65,34 @@ public class GameScreenPresenter {
         return Arrays.stream(blockedPositions).anyMatch(pos -> pos == index); //check if the index matches the values
     }
 
+
     private void showInvalidMoveAlert() {
         Alert alert = new Alert(Alert.AlertType.WARNING);
         alert.setTitle("Invalid Move");
-        alert.setHeaderText("First Move Restriction");
-        alert.setContentText("You cannot move middle pieces as your first move. Please select another piece.");
+        alert.setHeaderText("Invalid Move Restriction");
+        alert.setContentText("You cannot move this piece in this turn. Please select another piece.");
         alert.showAndWait();
     }
 
 
     private void handlePieceClick(MouseEvent event, int index) {
         if (!model.getGameSession().isHumanTurn()) return;
-        // System.out.println(index);
+        //System.out.println(index);
 
-        if (isFirstMove && isInstantWinPosition(index)) {
+        if (isRestrictedMove &&
+                model.getGameSession().getHumanStoneColor() == Board.Stone.BLACK &&
+                isInstantWinPosition(index)) {
             showInvalidMoveAlert();
             return;
+        }
+        // Check for turn 4 restrictions
+        if (boardView.getTotalMoves() == 3) { // 0-based, so 3 means 4th turn
+            Board.Stone humanColor = model.getGameSession().getHumanStoneColor();
+            if ((humanColor == Board.Stone.BLACK && (index == 1 || index == 2 || index == 5 || index == 6)) ||
+                    (humanColor == Board.Stone.WHITE && (index == 1 || index == 2 || index == 5 || index == 6))) {
+                showInvalidMoveAlert();
+                return;
+            }
         }
 
         //Check if the clicked piece belongs to human player
@@ -74,10 +102,11 @@ public class GameScreenPresenter {
         if (clickedStone.isPresent() && clickedStone.get() == humanColor) {
             //Create fresh move handler for each move
             Move moveHandler = new Move(board, index);
-            if (isFirstMove)
-                isFirstMove = false;
+            if (isRestrictedMove)
+                isRestrictedMove = false;
 
             if (moveHandler.makeMove(index)) {
+                totalMoves++;
                 boardView.resetTimer();
                 updateView();
                 highlightValidMoves();
@@ -89,8 +118,8 @@ public class GameScreenPresenter {
                     //Switch to AI turn
                     model.getGameSession().setHumanTurn(false);
                     boardView.updateTurnIndicator(false);
-                    if (isFirstMove)
-                        isFirstMove = false;
+                    if (isRestrictedMove)
+                        isRestrictedMove = false;
 
                     //Add delay to AI turn "thinking time"
                     new java.util.Timer().schedule(
@@ -102,17 +131,29 @@ public class GameScreenPresenter {
                                     });
                                 }
                             },
-                            2000  // 2 second delay
+                            500  // 2 second delay
                     );
                 }
             }
         }
+
     }
 
     private void handleAITurn () {
         // Get the AI's move
-        Move aiMove = model.getComputerPlayer().getMove(board);
+
+        boolean applyRestrictions = isRestrictedMove && board.getCurrentMove() == Board.Stone.BLACK;
+
+        // Add turn 4 restriction for AI
+        if (boardView.getTotalMoves() == 3 && board.getCurrentMove() == Board.Stone.WHITE) {
+            applyRestrictions = true; // Apply restrictions on 4th turn when AI is WHITE
+        }
+
+        Move aiMove = model.getComputerPlayer().getMove(board, applyRestrictions);
+
         if (aiMove != null && aiMove.makeMove(aiMove.getIndex())) {
+            if (isRestrictedMove) isRestrictedMove = false;
+            totalMoves++;
             boardView.resetTimer();
             updateView();
 
@@ -121,17 +162,18 @@ public class GameScreenPresenter {
                 boardView.getScene().getWindow().hide();
             }else {
                 //Switch back to human turn
-                model.getGameSession().setHumanTurn(true);
-                boardView.updateTurnIndicator(true);
+                boardView.updateTurnIndicator(model.getGameSession().isHumanTurn());
                 highlightValidMoves();
             }
         }else {
             //If AI has no valid moves but the game isnt over
             if (!board.isGameOver()){
-                model.getGameSession().setHumanTurn(true);
-                boardView.updateTurnIndicator(true);
+              //  model.getGameSession().setHumanTurn(true);
+                boardView.updateTurnIndicator(model.getGameSession().isHumanTurn());
                 highlightValidMoves();
             }
+
+
         }
     }
 

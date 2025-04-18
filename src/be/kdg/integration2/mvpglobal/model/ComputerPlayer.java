@@ -1,19 +1,18 @@
 package be.kdg.integration2.mvpglobal.model;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.Random;
+import java.util.*;
 
 public class ComputerPlayer extends Player {
     private Difficulty difficulty;
     private Random random;
+    private GameSession gameSession;
 
 
-    public ComputerPlayer(Difficulty difficulty) {
+    public ComputerPlayer(Difficulty difficulty, GameSession gameSession) {
         super();
         this.difficulty = difficulty;
         this.random = new Random();
+        this.gameSession = gameSession;
     }
 
 
@@ -37,55 +36,68 @@ public class ComputerPlayer extends Player {
     /// /        return move;
 //    }
 
-    public Move getMove(Board board) {
+    public Move getMove(Board board,  boolean applyFirstMoveRestrictions) {
         switch (difficulty) {
             case EASY:
-                return makeEasyMove(board);
+                return makeEasyMove(board, applyFirstMoveRestrictions);
             case MEDIUM:
-                return makeMediumMove(board);
+                return makeMediumMove(board, applyFirstMoveRestrictions);
             case HARD:
-                return makeHardMove(board);
+                return makeHardMove(board,  applyFirstMoveRestrictions);
             default:
-                return makeEasyMove(board);
+                return makeEasyMove(board,  applyFirstMoveRestrictions);
         }
     }
 
-    private Move makeEasyMove(Board board) {
-        int index = getRandomValidMove(board);
+    private Move makeEasyMove(Board board, boolean applyRestrictions) {
+        int index = getRandomValidMove(board, applyRestrictions);
         return index != -1 ? new Move (board,index) : null;
     }
 
-    private Move makeMediumMove(Board board) {
+    private Move makeMediumMove(Board board,  boolean applyRestrictions) {
         //Try to block the player or make random move
         int index = getBlockingMove(board);
         if (index == -1) {
-            index = getRandomValidMove(board);
+            index = getRandomValidMove(board, applyRestrictions);
         }
         return index != -1 ? new Move(board, index) : null;
     }
 
-    private Move makeHardMove(Board board) {
+    private Move makeHardMove(Board board, boolean applyRestrictions) {
         int index = getWinningMove(board);
         if (index == -1) {
             index = getBlockingMove(board);
         }
         if (index == -1) {
-            index = getRandomValidMove(board);
+            index = getRandomValidMove(board, applyRestrictions);
         }
         return index != -1 ? new Move(board, index) : null;
     }
 
-    private int getRandomValidMove(Board board) {
+    private int getRandomValidMove(Board board, boolean applyRestrictions) {
         List<Integer> validMoves = new ArrayList<>();
+
         for (int i = 0; i < board.getBoardState().length; i++) {
             if (board.getBoardState()[i].isPresent() &&
                     board.getBoardState()[i].get() == board.getCurrentMove()) {
+
+                // Skip restricted positions if this is first move as BLACK
+                if (applyRestrictions && isRestrictedPosition(i)) {
+                    continue;
+                }
+
                 if (isValidMove(board, i)) {
                     validMoves.add(i);
                 }
             }
         }
         return validMoves.isEmpty() ? -1 : validMoves.get(random.nextInt(validMoves.size()));
+    }
+
+    // Check if position is restricted (1, 2, 5, 6)
+    private boolean isRestrictedPosition(int index) {
+        int[] restrictedPositions = {1, 2, 5, 6};
+        return Arrays.stream(restrictedPositions).anyMatch(pos -> pos == index);
     }
 
 
@@ -116,7 +128,7 @@ public class ComputerPlayer extends Player {
     }
 
     private boolean isValidMove(Board board, int index) {
-        Optional<Board.Stone> stone = board.getBoardState()[index];
+            Optional<Board.Stone> stone = board.getBoardState()[index];
         if (stone.isPresent() && stone.get() == board.getCurrentMove()) {
             if (index == 8) {
                 return true; // Can always move to the center if it's empty

@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="18e912aa-e19c-44fa-aa53-126e95fc7ab1" name="Changes" comment="first move restriction &amp; fix screen closing">
+    <list default="true" id="18e912aa-e19c-44fa-aa53-126e95fc7ab1" name="Changes" comment="fixed AI, playable game">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/model/Board.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/model/Board.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/model/ComputerPlayer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/model/ComputerPlayer.java" afterDir="false" />
@@ -14,7 +14,6 @@
       <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/GameScreen/GameScreenPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/GameScreen/GameScreenPresenter.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/GameScreen/GameScreenView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/GameScreen/GameScreenView.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/OptionsScreen/OptionsScreenPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/OptionsScreen/OptionsScreenPresenter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/mainscreen/MainScreenPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/mainscreen/MainScreenPresenter.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -30,6 +29,11 @@
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="GitLabMergeRequestFiltersHistory">{
@@ -67,7 +71,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "database.data.extractors.current.export.id": "Comma-separated (CSV)_id",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "AI-White",
     "ignore.virus.scanning.warn.message": "true",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/Roel/Desktop/roellatest",
@@ -160,7 +164,8 @@
       <workItem from="1743808539727" duration="6614000" />
       <workItem from="1743872332087" duration="808000" />
       <workItem from="1744715749791" duration="14000" />
-      <workItem from="1744820835033" duration="8251000" />
+      <workItem from="1744820835033" duration="18274000" />
+      <workItem from="1744932050548" duration="8376000" />
     </task>
     <task id="LOCAL-00001" summary="test">
       <option name="closed" value="true" />
@@ -258,7 +263,15 @@
       <option name="project" value="LOCAL" />
       <updated>1744822399736</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="fixed AI, playable game">
+      <option name="closed" value="true" />
+      <created>1744845371565</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1744845371565</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -285,7 +298,8 @@
     <MESSAGE value="leaderboard edit" />
     <MESSAGE value="Implementing the Board" />
     <MESSAGE value="first move restriction &amp; fix screen closing" />
-    <option name="LAST_COMMIT_MESSAGE" value="first move restriction &amp; fix screen closing" />
+    <MESSAGE value="fixed AI, playable game" />
+    <option name="LAST_COMMIT_MESSAGE" value="fixed AI, playable game" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

@@ -34,6 +34,8 @@ public class GameScreenView extends BorderPane {
     private MVPModel model;
     private GameScreenView boardView;
 
+
+
     // Board geometry constants
     private static final double WINDOW_WIDTH = 1920 ;
     private static final double WINDOW_HEIGHT = 1080 ;
@@ -52,6 +54,10 @@ public class GameScreenView extends BorderPane {
     private MenuButton settingsButton;
     private MenuItem rulesItem;
     private MenuItem mainMenuItem;
+    private Label moveCounterLabel;
+    private int moveCount = 0;
+    private int totalMoves = 0;
+
 
     public GameScreenView(Board board, UISettings uiSettings) {
         this.board = board;
@@ -72,6 +78,8 @@ public class GameScreenView extends BorderPane {
         turnLabel = new Label("Your Turn");
         timerLabel.setStyle("-fx-font-size: 20; -fx-text-fill: white;");
         turnLabel.setStyle("-fx-font-size: 20; -fx-text-fill: white;");
+        moveCounterLabel = new Label("Moves: 0");
+        moveCounterLabel.setStyle("-fx-font-size: 20; -fx-text-fill: white;");
 
     }
 
@@ -80,7 +88,7 @@ public class GameScreenView extends BorderPane {
         // Board Pane (to avoid UI elements blocking interaction)
         Pane boardPane = new Pane();
         boardPane.setPrefSize(WINDOW_WIDTH, WINDOW_HEIGHT);
-        boardPane.getTransforms().add(new Rotate(292.5, CENTER_X, CENTER_Y));
+        boardPane.getTransforms().add(new Rotate(112.5, CENTER_X, CENTER_Y));
         this.setCenter(boardPane);
 
         // Left side (Timer + Turn Label)
@@ -106,6 +114,11 @@ public class GameScreenView extends BorderPane {
         topBox.setPadding(new Insets(10));
         topBox.setAlignment(Pos.TOP_LEFT);
         this.setTop(topBox);
+
+        VBox bottomRightBox = new VBox(moveCounterLabel);
+        bottomRightBox.setAlignment(Pos.BOTTOM_RIGHT);
+        bottomRightBox.setPadding(new Insets(10));
+        this.setBottom(bottomRightBox);
 
     }
 
@@ -219,9 +232,16 @@ public class GameScreenView extends BorderPane {
 
     public void updateTurnIndicator(boolean isHumanTurn) {
         turnLabel.setText(isHumanTurn ? "Your Turn" : "AI Thinking...");
-        turnLabel.setTextFill(isHumanTurn ? Color.GREEN : Color.RED);    }
+        turnLabel.setTextFill(isHumanTurn ? Color.GREEN : Color.RED);
+        totalMoves++;
+        updateMoveCounter(totalMoves);
+    }
 
 
+    public void updateMoveCounter(int count) {
+        moveCount = count;
+        moveCounterLabel.setText("Moves: " + moveCount);
+    }
 
     public List<Circle> getPieceCircles() {
         return pieceCircles;
@@ -233,5 +253,9 @@ public class GameScreenView extends BorderPane {
 
     public MenuItem getStatsButton() {
         return statsButton;
+    }
+
+    public int getTotalMoves() {
+        return totalMoves;
     }
 }

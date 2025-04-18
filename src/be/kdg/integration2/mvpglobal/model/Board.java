@@ -13,7 +13,7 @@ public class Board {
         initializeGame();
     }
 
-    protected void initializeGame() {
+    public void initializeGame() {
         locations = new ArrayList<>(List.of(
                 Optional.of(Stone.WHITE), Optional.of(Stone.WHITE),
                 Optional.of(Stone.WHITE), Optional.of(Stone.WHITE),
@@ -21,18 +21,26 @@ public class Board {
                 Optional.of(Stone.BLACK), Optional.of(Stone.BLACK),
                 Optional.empty()
         ));
-        currentMove = Stone.BLACK;
     }
 
     public void initializeGameWithHumanAsWhite() {
         locations = new ArrayList<>(List.of(
-                Optional.of(Stone.WHITE), Optional.of(Stone.WHITE),
-                Optional.of(Stone.WHITE), Optional.of(Stone.WHITE),
+                Optional.of(Stone.BLACK), Optional.of(Stone.BLACK), // AI pieces (positions 0-3)
                 Optional.of(Stone.BLACK), Optional.of(Stone.BLACK),
-                Optional.of(Stone.BLACK), Optional.of(Stone.BLACK),
-                Optional.empty()
+                Optional.of(Stone.WHITE), Optional.of(Stone.WHITE), // Human pieces (positions 4-7)
+                Optional.of(Stone.WHITE), Optional.of(Stone.WHITE),
+                Optional.empty()  // Center position (8)
         ));
-        currentMove = Stone.BLACK; // Black always starts first
+    }
+
+    public void initializeForPlayer(boolean isHumanBlack) {
+        if (isHumanBlack) {
+            initializeGame(); // Human is BLACK, starts first
+            currentMove = Stone.BLACK;
+        } else {
+            initializeGameWithHumanAsWhite();
+            currentMove = Stone.BLACK; // AI (BLACK) starts first
+        }
     }
 
     public boolean isGameOver() {

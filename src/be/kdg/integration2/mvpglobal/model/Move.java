@@ -30,7 +30,7 @@ public class Move {
         return true;
     }
 
-    private boolean isValidMove(int index) {
+    public boolean isValidMove(int index) {
         Optional<Board.Stone> stone = board.getBoardState()[index];
         if (stone.isPresent() && stone.get() == board.getCurrentMove()) {
             if (index == 8) {

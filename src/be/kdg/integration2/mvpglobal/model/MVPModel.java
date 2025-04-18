@@ -12,7 +12,7 @@ public class MVPModel {
     public MVPModel() {
         this.database = new GameStatisticsDatabase();
         this.humanPlayer = new HumanPlayer("Guest");
-        this.computerPlayer = new ComputerPlayer(ComputerPlayer.Difficulty.MEDIUM);
+        this.computerPlayer = new ComputerPlayer(ComputerPlayer.Difficulty.MEDIUM,gameSession);
         // Default to human as black (true) for the initial game session
         this.gameSession = new GameSession(
                 humanPlayer.getplayerName(),
@@ -23,7 +23,7 @@ public class MVPModel {
 
     public void startNewGame(String playerName, ComputerPlayer.Difficulty difficulty, boolean isHumanBlack) {
         this.humanPlayer = new HumanPlayer(playerName);
-        this.computerPlayer = new ComputerPlayer(difficulty);
+        this.computerPlayer = new ComputerPlayer(difficulty, gameSession);
         this.gameSession = new GameSession(playerName, difficulty, isHumanBlack);
     }
 
