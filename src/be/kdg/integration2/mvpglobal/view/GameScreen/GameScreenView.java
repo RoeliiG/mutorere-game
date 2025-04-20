@@ -58,6 +58,9 @@ public class GameScreenView extends BorderPane {
     private int moveCount = 0;
     private int totalMoves = 0;
 
+    private Pane boardPane;
+
+
 
     public GameScreenView(Board board, UISettings uiSettings) {
         this.board = board;
@@ -86,7 +89,7 @@ public class GameScreenView extends BorderPane {
 
     private void layoutNodes() {
         // Board Pane (to avoid UI elements blocking interaction)
-        Pane boardPane = new Pane();
+        boardPane = new Pane();
         boardPane.setPrefSize(WINDOW_WIDTH, WINDOW_HEIGHT);
         boardPane.getTransforms().add(new Rotate(112.5, CENTER_X, CENTER_Y));
         this.setCenter(boardPane);
@@ -119,6 +122,7 @@ public class GameScreenView extends BorderPane {
         bottomRightBox.setAlignment(Pos.BOTTOM_RIGHT);
         bottomRightBox.setPadding(new Insets(10));
         this.setBottom(bottomRightBox);
+
 
     }
 
@@ -217,7 +221,7 @@ public class GameScreenView extends BorderPane {
             timerLabel.setText("Time: "+ timeRemaining);
             if( timeRemaining <= 0 ) {
                 timer.stop();
-                GameScreenPresenter presenter = new GameScreenPresenter(board,moveHandler,boardView,model);
+                GameScreenPresenter presenter = new GameScreenPresenter(board,moveHandler,boardView,model,uiSettings);
                 presenter.showEndGameScreen();
             }
         }));
@@ -255,7 +259,14 @@ public class GameScreenView extends BorderPane {
         return statsButton;
     }
 
+    public MenuItem getRulesButton() {
+        return rulesItem;
+    }
+
     public int getTotalMoves() {
         return totalMoves;
+    }
+    public Pane getBoardPane() {
+        return boardPane;
     }
 }

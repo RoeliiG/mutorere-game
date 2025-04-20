@@ -7,6 +7,8 @@ import be.kdg.integration2.mvpglobal.model.Move;
 import be.kdg.integration2.mvpglobal.view.GameScreen.GameScreenPresenter;
 import be.kdg.integration2.mvpglobal.view.GameScreen.GameScreenView;
 import be.kdg.integration2.mvpglobal.view.UISettings;
+import be.kdg.integration2.mvpglobal.view.mainscreen.MainScreenPresenter;
+import be.kdg.integration2.mvpglobal.view.mainscreen.MainScreenView;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.stage.Modality;
@@ -33,8 +35,24 @@ public class OptionsScreenPresenter {
     }
 
     private void eventHandler() {
-        view.getBackToMenuButton().setOnAction(e -> {
-           view.getScene().getWindow().hide();
+        view.getBackToMenu().setOnAction(e-> {
+            Stage currentStage = (Stage) view.getScene().getWindow();
+
+            MainScreenView mainView = new MainScreenView(uiSettings);
+            new MainScreenPresenter(model, mainView, uiSettings);
+
+            currentStage.setScene(new Scene(mainView));
+            currentStage.setTitle(uiSettings.getApplicationName()+ " - Main Menu");
+            currentStage.setFullScreenExitHint("");
+            currentStage.setFullScreen(true);
+
+            if (uiSettings.styleSheetAvailable()) {
+                try {
+                    mainView.getStylesheets().add(uiSettings.getStyleSheetPath().toUri().toURL().toString());
+                } catch (MalformedURLException ex) {
+
+                }
+            }
         });
 
         view.getStartGameButton().setOnAction(e -> {
@@ -47,10 +65,7 @@ public class OptionsScreenPresenter {
             Board board = model.getGameSession().getBoard();
             Move moveHandler = new Move(board, index);
             GameScreenView boardView = new GameScreenView(board, uiSettings);
-            GameScreenPresenter presenter = new GameScreenPresenter(board, new Move(board, 0), boardView,model);
-
-            //set the initial turn based on the piece
-          // model.getGameSession().setHumanTurn(isHumanBlack);
+            GameScreenPresenter presenter = new GameScreenPresenter(board, new Move(board, 0), boardView,model,uiSettings);
 
             Stage gameStage = new Stage();
             gameStage.initOwner(view.getScene().getWindow());

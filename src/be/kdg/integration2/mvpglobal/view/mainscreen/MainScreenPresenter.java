@@ -182,6 +182,7 @@ public class MainScreenPresenter {
                 }
                 aboutScreenStage.showAndWait();
         });
+
         view.getRulesButton().setOnAction(event -> {
                 InfoScreenView infoScreenView = new InfoScreenView(uiSettings);
                 InfoScreenPresenter infoScreenPresenter = new InfoScreenPresenter(model, infoScreenView, uiSettings);
@@ -281,6 +282,7 @@ public class MainScreenPresenter {
                 } catch (MalformedURLException ex) {
                 }
             }
+
             view.getScene().getWindow().hide();
             optionsStage.show();
         });

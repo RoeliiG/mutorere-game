@@ -1,15 +1,9 @@
 package be.kdg.integration2.mvpglobal.view.mainscreen;
 
 import be.kdg.integration2.mvpglobal.view.UISettings;
-import javafx.scene.effect.DropShadow;
-import javafx.scene.effect.Glow;
 import javafx.scene.layout.*;
 import javafx.scene.control.*;
-import javafx.scene.canvas.Canvas;
 import javafx.geometry.Pos;
-import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
-
 import java.nio.file.Files;
 
 public class MainScreenView extends BorderPane {
@@ -64,14 +58,12 @@ public class MainScreenView extends BorderPane {
 
 
         // Create a button panel
-        VBox buttonPanel = new VBox(20); // 10 is the spacing between buttons
+        VBox buttonPanel = new VBox(20);
         buttonPanel.getChildren().addAll(title,startButton, leaderboardButton, rulesButton, exitButton);
-        buttonPanel.setAlignment(Pos.CENTER); // Center the buttons vertically
+        buttonPanel.setAlignment(Pos.CENTER);
 
-        // Add the button panel to the center of the BorderPane
         setCenter(buttonPanel);
 
-        // Add the test button to the bottom
         setBottom(testButton);
 
         if (Files.exists(uiSettings.getStyleSheetPath())) {

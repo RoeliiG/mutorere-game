@@ -3,8 +3,14 @@ package be.kdg.integration2.mvpglobal.view.endgamesummary;
 import be.kdg.integration2.mvpglobal.model.MVPModel;
 import be.kdg.integration2.mvpglobal.model.statistics.GameStatisticsDatabase;
 import be.kdg.integration2.mvpglobal.view.UISettings;
+import be.kdg.integration2.mvpglobal.view.mainscreen.MainScreenPresenter;
+import be.kdg.integration2.mvpglobal.view.mainscreen.MainScreenView;
 import javafx.scene.Scene;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
+
+import java.awt.event.ActionEvent;
+import java.net.MalformedURLException;
 
 
 public class EndGameSummaryPresenter {
@@ -14,25 +20,17 @@ public class EndGameSummaryPresenter {
     private Stage stage;
 
 
-    public EndGameSummaryPresenter(EndGameSummaryView view, MVPModel model, Stage stage,UISettings uiSettings) {
+    public EndGameSummaryPresenter(EndGameSummaryView view, MVPModel model,UISettings uiSettings) {
         this.view = view;
         this.model = model;
+
         this.uiSettings = uiSettings;
-        this.stage = stage;
-        setupStage();
         loadGameSummary();
-        setupGraphButton();
-
+        eventHandler();
+        EndGameSummaryAnimator.animateSummary(view.getWinnerLabel(), view.getStatsBox());
 
     }
-    private void setupStage() {
-        Scene scene = new Scene(view, 500, 300);
-        stage.setTitle("End Game Summary");
-        stage.setScene(scene);
-        stage.setFullScreen(true);
-        stage.setFullScreenExitHint("");
-        stage.show();
-    }
+
 
 
     private void loadGameSummary() {
@@ -53,10 +51,49 @@ public class EndGameSummaryPresenter {
     }
 
 
-    private void setupGraphButton() {
+    private void eventHandler() {
         view.getViewGraphButton().setOnAction(e -> {
             Stage graphStage = new Stage();
-            new MoveDurationGraphView(graphStage);  // Open the graph screen
+            MoveDurationGraphView graphView = new MoveDurationGraphView(graphStage);
+            Scene scene = new Scene(graphView);
+            graphStage.initOwner(view.getScene().getWindow());
+            graphStage.initModality(Modality.APPLICATION_MODAL);
+            graphStage.setScene(scene);
+            graphStage.setTitle(uiSettings.getApplicationName()+ " - Graph");
+            graphStage.setFullScreenExitHint("");
+            graphStage.setFullScreen(true);
+
+            if (uiSettings.styleSheetAvailable()) {
+                graphStage.getScene().getStylesheets().removeAll();
+                try{
+                    graphStage.getScene().getStylesheets().add(uiSettings.getStyleSheetPath().toUri().toURL().toString());
+                } catch (MalformedURLException ex) {
+                }
+            }
+            view.getScene().getWindow().hide();
+            graphStage.showAndWait();
+
+        });
+
+
+        view.getBackToMenu().setOnAction(e-> {
+            Stage currentStage = (Stage) view.getScene().getWindow();
+
+            MainScreenView mainView = new MainScreenView(uiSettings);
+            new MainScreenPresenter(model, mainView, uiSettings);
+
+            currentStage.setScene(new Scene(mainView));
+            currentStage.setTitle(uiSettings.getApplicationName()+ " - Main Menu");
+            currentStage.setFullScreenExitHint("");
+            currentStage.setFullScreen(true);
+
+            if (uiSettings.styleSheetAvailable()) {
+                try {
+                    mainView.getStylesheets().add(uiSettings.getStyleSheetPath().toUri().toURL().toString());
+                } catch (MalformedURLException ex) {
+
+                }
+            }
         });
     }
 

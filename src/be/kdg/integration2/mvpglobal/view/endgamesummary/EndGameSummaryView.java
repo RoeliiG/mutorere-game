@@ -7,6 +7,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
@@ -22,6 +23,9 @@ public class EndGameSummaryView extends BorderPane {
     private UISettings uiSettings;
     private Stage stage;
     private StackPane stackPane;
+    private Button backToMenu;
+    private VBox statsBox;
+
 
     public EndGameSummaryView( UISettings uiSettings) {
         this.uiSettings = uiSettings;
@@ -36,69 +40,55 @@ public class EndGameSummaryView extends BorderPane {
         movesLabel = new Label("Total Moves per Player: ");
         avgDurationLabel = new Label("Average Duration per Turn: ");
         viewGraphButton = new Button("View Move Duration Graph");
-
+        backToMenu = new Button("Back to Menu");
     }
 
     private void layoutNodes() {
-        // Set the background and border for the entire screen (BorderPane)
-        this.setStyle(
-                "-fx-background-color: linear-gradient(to bottom, #c4a484, #a3754a); " +
-                        "-fx-border-color: #6d4c41; " +
-                        "-fx-border-width: 10px; " +
-                        "-fx-border-style: solid; " +
-                        "-fx-padding: 20px;"
-        );
 
-        // Create VBox for the stats labels
-        VBox statsVBox = new VBox();
-        statsVBox.setSpacing(20);
-        statsVBox.setPadding(new Insets(10, 10, 10, 10));
+        winnerLabel.setAlignment(Pos.CENTER);
+        BorderPane.setAlignment(winnerLabel, Pos.CENTER);
+        this.setTop(winnerLabel);
+        BorderPane.setMargin(winnerLabel, new Insets(30, 0, 10, 0));
 
-        // Create a Line separator
         Line separatorLine = new Line();
         separatorLine.setStartX(0);
-        separatorLine.setEndX(300); // Adjust as needed to suit your layout
+        separatorLine.setEndX(300);
         separatorLine.setStrokeWidth(2);
-        separatorLine.setStroke(Color.WHITE); // Color of the line
+        separatorLine.setStroke(Color.WHITE);
 
-        // Add labels and separator to VBox
-        statsVBox.getChildren().addAll(winnerLabel, playTimeLabel, movesLabel, avgDurationLabel, separatorLine);
+        Line separatorLine2 = new Line();
+        separatorLine2.setStartX(0);
+        separatorLine2.setEndX(300);
+        separatorLine2.setStrokeWidth(2);
+        separatorLine2.setStroke(Color.WHITE);
 
-        // Style labels manually
-        for (Label label : new Label[]{winnerLabel, playTimeLabel, movesLabel, avgDurationLabel}) {
-            label.setStyle(
-                    "-fx-font-size:32px;" +
-                            "-fx-text-fill: white;" +
-                            "-fx-font-weight: bold;"
-            );
-        }
+        statsBox = new VBox(15);
+        statsBox.getChildren().addAll(playTimeLabel,separatorLine, movesLabel, separatorLine2, avgDurationLabel);
+        statsBox.setAlignment(Pos.CENTER);
+        statsBox.setPadding(new Insets(30));
+        statsBox.setStyle("-fx-background-color: rgba(255,255,255,0.1); " +
+                "-fx-border-color: white; " +
+                "-fx-border-radius: 10; " +
+                "-fx-background-radius: 10;");
 
-        // Create a StackPane to center the VBox (this will ensure the VBox is centered on the screen)
-        StackPane centerPane = new StackPane(statsVBox);
-        StackPane.setAlignment(statsVBox, Pos.CENTER);  // This ensures it is centered both horizontally and vertically
-
-        // Style the button manually
-        viewGraphButton.setStyle(
-                "-fx-font-size: 18px;" +
-                        "-fx-font-weight: bold;" +
-                        "-fx-padding: 12px 30px;" +
-                        "-fx-background-radius: 8px;" +
-                        "-fx-border-radius: 8px;" +
-                        "-fx-text-fill: #3e2723;" +
-                        "-fx-background-color: linear-gradient(to bottom, #a3754a, #8b5e3c);" +
-                        "-fx-border-color: #6d4c41;" +
-                        "-fx-border-width: 2px;" +
-                        "-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.4), 5, 0.4, 0, 2);"
-        );
-
-        // Align the button at the bottom center
-        BorderPane.setAlignment(viewGraphButton, Pos.CENTER);
-
-        // Set the VBox (with centered labels) in the center of the BorderPane
+        StackPane centerPane = new StackPane(statsBox);
+        centerPane.setPadding(new Insets(20));
+        centerPane.setAlignment(Pos.CENTER);
         this.setCenter(centerPane);
 
-        // Set the viewGraphButton at the bottom of the BorderPane
-        this.setBottom(viewGraphButton);
+        HBox leftBox = new HBox(backToMenu);
+        leftBox.setAlignment(Pos.BOTTOM_LEFT);
+        leftBox.setPadding(new Insets(10));
+
+        HBox rightBox = new HBox(viewGraphButton);
+        rightBox.setAlignment(Pos.BOTTOM_RIGHT);
+        rightBox.setPadding(new Insets(10));
+
+        BorderPane bottomPane = new BorderPane();
+        bottomPane.setLeft(leftBox);
+        bottomPane.setRight(rightBox);
+
+        this.setBottom(bottomPane);
     }
 
 
@@ -110,5 +100,10 @@ public class EndGameSummaryView extends BorderPane {
     public Label getMovesLabel() { return movesLabel; }
     public Label getAvgDurationLabel() { return avgDurationLabel; }
     public Button getViewGraphButton() { return viewGraphButton; }
+
+    public VBox getStatsBox() {
+        return statsBox;
+    }
+    public Button getBackToMenu() { return backToMenu; }
 
 }

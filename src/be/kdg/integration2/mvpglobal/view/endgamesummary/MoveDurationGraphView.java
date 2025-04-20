@@ -34,8 +34,6 @@ public class MoveDurationGraphView extends VBox {
         barChart.getData().add(series);
 
         this.getChildren().add(barChart);
-        stage.setTitle("Move Duration Graph");
-        stage.setScene(new Scene(this, 600, 400));
-        stage.show();
+
     }
 }

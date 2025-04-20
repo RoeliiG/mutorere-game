@@ -5,4 +5,5 @@ open module Appname {
     requires javafx.base;
     requires java.sql;
     requires jdk.compiler;
+    requires java.desktop;
 }

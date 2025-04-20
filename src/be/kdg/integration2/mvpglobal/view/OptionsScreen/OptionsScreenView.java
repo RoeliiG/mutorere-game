@@ -150,7 +150,7 @@ public class OptionsScreenView extends BorderPane {
         return advancedButton;
     }
 
-    public Button getBackToMenuButton() {
+    public Button getBackToMenu() {
         return backButton;
     }
 
