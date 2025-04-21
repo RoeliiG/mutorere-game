@@ -14,15 +14,15 @@ import java.io.*;
 public class InfoScreenPresenter {
 
     private MVPModel model;
-    private InfoScreenView view;
+    private InfoScreenView ruleView;
     private UISettings uiSettings;
 
     public InfoScreenPresenter(MVPModel model, InfoScreenView view, UISettings uiSettings) {
         this.model = model;
-        this.view = view;
+        this.ruleView = view;
         this.uiSettings = uiSettings;
         view.getInfoText().setText(ReadInfoFromFile());
-        view.getBtnOk().setOnAction(event -> view.getScene().getWindow().hide());
+        view.getBtnOk().setOnAction(event -> ruleView.getScene().getWindow().hide());
     }
 
 

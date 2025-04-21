@@ -31,14 +31,24 @@
     -fx-stroke: #3e2723;
     -fx-stroke-width: 3px;
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 5, 0.3, 0, 3);
+    -fx-transition:all 0.3s ease;
+    -fx-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+
+}
+.game-piece:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0), 5, 0.5, 0, 2);
+}
+.game-piece:pressed {
+    -fx-scale-x: 0.95;
+    -fx-scale-y: 0.95;
 }
 
-
-.line {
-    -fx-stroke: #3e2723;
-    -fx-stroke-width: 3px;
+.valid-move {
+    -fx-stroke: #f8cc00;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 5, 0.3, 0, 3),
+    innershadow(gaussian, #f8cc00, 10, 0.5, 0, 0);
+    -fx-animation-timing-function: ease-in-out;
 }
-
 
 
 /* === Scalable Elements === */
@@ -172,3 +182,5 @@
     -fx-padding: 10px;
     -fx-alignment: center;
 }
+
+

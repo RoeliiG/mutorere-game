@@ -27,13 +27,15 @@ public class GameSession {
         while(!board.isGameOver()){
             if (isHumanPlayer){
                 //Human's turn
+
             } else{
                 //Ai's turn
                 Move aiMove= computerPlayer.getMove(board,isFirstMove);
                 if (aiMove != null){
                     aiMove.makeMove(aiMove.getIndex());
+
                 }
-                   // setHumanTurn(true); //back to humans turn
+                   setHumanTurn(true); //back to humans turn
             }
         }
         endGame();

@@ -1,29 +1,24 @@
 package be.kdg.integration2.mvpglobal.view.GameScreen;
 
 import be.kdg.integration2.mvpglobal.model.Board;
-import be.kdg.integration2.mvpglobal.model.GameSession;
 import be.kdg.integration2.mvpglobal.model.MVPModel;
 import be.kdg.integration2.mvpglobal.model.Move;
 import be.kdg.integration2.mvpglobal.view.UISettings;
-import be.kdg.integration2.mvpglobal.view.endgamesummary.EndGameSummaryView;
 import javafx.animation.KeyFrame;
+import javafx.animation.KeyValue;
+import javafx.animation.PauseTransition;
 import javafx.animation.Timeline;
 import javafx.scene.control.*;
-import javafx.scene.effect.ColorAdjust;
-import javafx.scene.effect.Glow;
-import javafx.scene.image.Image;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
 import javafx.scene.transform.Rotate;
-
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
-
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.stage.Stage;
 import javafx.util.Duration;
 
 public class GameScreenView extends BorderPane {
@@ -131,31 +126,29 @@ public class GameScreenView extends BorderPane {
      */
     public void drawBoard() {
         Pane boardPane = (Pane) this.getCenter();
-        boardPane.getChildren().clear(); // Clear the board before redrawing
+        boardPane.getChildren().clear();
         pieceCircles.clear();
 
-        // Draw the connecting lines (star-shaped board)
+        // Draw connecting lines first
         drawConnectingLines(boardPane);
 
-        // Draw the pieces
+        // Draw pieces
         for (int i = 0; i < board.getBoardState().length; i++) {
-            double angle = Math.toRadians(360 / 8.0 * i); // Calculate the angle for each position
-            double x = (i == 8) ? CENTER_X : CENTER_X + RADIUS * Math.cos(angle); // Center position for index 8
+            double angle = Math.toRadians(360 / 8.0 * i);
+            double x = (i == 8) ? CENTER_X : CENTER_X + RADIUS * Math.cos(angle);
             double y = (i == 8) ? CENTER_Y : CENTER_Y + RADIUS * Math.sin(angle);
 
             Circle piece = new Circle(x, y, PIECE_SIZE);
             piece.setFill(board.getBoardState()[i].isPresent()
                     ? (board.getBoardState()[i].get() == Board.Stone.BLACK ? Color.BLACK : Color.WHITE)
                     : Color.TRANSPARENT);
-            piece.setStroke(Color.BLACK);
-            piece.setStrokeWidth(2);
             piece.getStyleClass().add("game-piece");
-            piece.setOnMouseEntered(e -> piece.setEffect(new Glow(1.0)));
-            piece.setOnMouseExited(e -> piece.setEffect(null));
+
+
             pieceCircles.add(piece);
             boardPane.getChildren().add(piece);
         }
-        highlightValidMoves();
+
     }
 
     /**
@@ -176,44 +169,40 @@ public class GameScreenView extends BorderPane {
             Line line = new Line(x1, y1, x2, y2);
             line.setStroke(Color.BLACK);
             line.setStrokeWidth(4);
-            line.getStyleClass().add("line");
             boardPane.getChildren().add(line);
 
             // Draw a line from the current position to the center
             Line centerLine = new Line(x1, y1, CENTER_X, CENTER_Y);
             centerLine.setStroke(Color.BLACK);
             centerLine.setStrokeWidth(4);
-            line.getStyleClass().add("line");
             boardPane.getChildren().add(centerLine);
         }
     }
 
-    private void highlightValidMoves() {
-        for (int i = 0; i < board.getBoardState().length; i++) {
-            if( board.getBoardState()[i].isPresent()&& board.getBoardState()[i].get() == board.getCurrentMove() ) {
-                if( board.isEmptySpot(8) || board.isEmptySpot((i+1)%8) || board.isEmptySpot((i - 1 + 8) % 8) ) {
-                    pieceCircles.get(i).setEffect(new Glow(1.0)); //Highlight valid moves
-                }
-            }
-        }
-    }
-
-    public void highlightPieces(List<Integer> validMoveIndices) {
-        // First reset all glow effects
+    public void highlightMovablePieces(List<Integer> movableIndices) {
+        // Clear previous highlights
         for (Circle piece : pieceCircles) {
-            piece.setEffect(null);
+            piece.getStyleClass().remove("valid-move");
         }
 
-        // Apply glow to valid pieces
-        for (int index : validMoveIndices) {
+        // Highlight valid moves
+        for (int index : movableIndices) {
             if (index >= 0 && index < pieceCircles.size()) {
-                Glow glow = new Glow(0.8);
-                glow.setInput(new ColorAdjust(0, 0.8, 0.8, 0));
-                pieceCircles.get(index).setEffect(glow);
+                Circle piece = pieceCircles.get(index);
+                piece.getStyleClass().add("valid-move");
+
+
+                //Small animation of the highlight
+                Timeline pulse = new Timeline(
+                        new KeyFrame(Duration.ZERO, new KeyValue(piece.strokeWidthProperty(), 4)),
+                        new KeyFrame(Duration.seconds(0.5), new KeyValue(piece.strokeWidthProperty(), 6)),
+                        new KeyFrame(Duration.seconds(1), new KeyValue(piece.strokeWidthProperty(), 4))
+                );
+                pulse.setCycleCount(Timeline.INDEFINITE);
+                pulse.play();
             }
         }
     }
-
 
     private void startTimer(){
         timer = new Timeline( new KeyFrame(Duration.seconds(1), e -> {

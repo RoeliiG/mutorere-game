@@ -87,6 +87,7 @@ public class GameScreenPresenter {
             infoScreenStage.showAndWait();
         });
 
+        highlightValidMoves();
 
         // If it's AI's turn first, trigger their move
         if (!model.getGameSession().isHumanTurn()) {
@@ -99,7 +100,7 @@ public class GameScreenPresenter {
                             });
                         }
                     },
-                    500  //"thinking time"
+                    1000  //"thinking time"
             );
         }
     }
@@ -123,6 +124,7 @@ public class GameScreenPresenter {
         if (!model.getGameSession().isHumanTurn()) return;
         //System.out.println(index);
 
+        //Move restriction for black
         if (isRestrictedMove &&
                 model.getGameSession().getHumanStoneColor() == Board.Stone.BLACK &&
                 isInstantWinPosition(index)) {
@@ -130,7 +132,7 @@ public class GameScreenPresenter {
             return;
         }
         // Check for turn 4 restrictions
-        if (boardView.getTotalMoves() == 3) { // 0-based, so 3 means 4th turn
+        if (boardView.getTotalMoves() == 3) {
             Board.Stone humanColor = model.getGameSession().getHumanStoneColor();
             if ((humanColor == Board.Stone.BLACK && (index == 1 || index == 2 || index == 5 || index == 6)) ||
                     (humanColor == Board.Stone.WHITE && (index == 1 || index == 2 || index == 5 || index == 6))) {
@@ -153,7 +155,6 @@ public class GameScreenPresenter {
                 totalMoves++;
                 boardView.resetTimer();
                 updateView();
-                highlightValidMoves();
 
                 if (board.isGameOver()) {
                     boardView.getScene().getWindow().hide();
@@ -175,7 +176,7 @@ public class GameScreenPresenter {
                                     });
                                 }
                             },
-                            500  // 2 second delay
+                            1000  // 2 second delay
                     );
                 }
             }
@@ -184,7 +185,6 @@ public class GameScreenPresenter {
     }
 
     private void handleAITurn () {
-        // Get the AI's move
 
         boolean applyRestrictions = isRestrictedMove && board.getCurrentMove() == Board.Stone.BLACK;
 
@@ -207,14 +207,14 @@ public class GameScreenPresenter {
             }else {
                 //Switch back to human turn
                 boardView.updateTurnIndicator(model.getGameSession().isHumanTurn());
-                highlightValidMoves();
+
             }
         }else {
             //If AI has no valid moves but the game isnt over
             if (!board.isGameOver()){
                 //  model.getGameSession().setHumanTurn(true);
                 boardView.updateTurnIndicator(model.getGameSession().isHumanTurn());
-                highlightValidMoves();
+
             }
 
 
@@ -222,42 +222,47 @@ public class GameScreenPresenter {
     }
 
     private void highlightValidMoves() {
-        if (model.getGameSession().isHumanTurn()) {
-            List<Integer> validIndices = new ArrayList<>();
-            Board.Stone humanColor = model.getGameSession().getHumanStoneColor();
+        List<Integer> validMoves = new ArrayList<>();
+        boolean isHumanTurn = model.getGameSession().isHumanTurn();
+        boolean isFirstMove = model.getGameSession().isFirstMove();
 
-            for (int i = 0; i < board.getBoardState().length; i++) {
-                Optional<Board.Stone> stone = board.getBoardState()[i];
-                if (stone.isPresent() && stone.get() == humanColor && isValidMove(i)) {
-                    validIndices.add(i);
+
+        for (int i = 0; i < board.getBoardState().length; i++) {
+            Optional<Board.Stone> stone = board.getBoardState()[i];
+
+            if (stone.isPresent() && stone.get() == board.getCurrentMove()) {
+                // Check if move is valid
+                if (new Move(board, i).isValidMove(i)) {
+                    boolean isRestricted = false;
+                    // First move restriction only for BLACK
+                    if (isFirstMove && board.getCurrentMove() == Board.Stone.BLACK) {
+                        isRestricted = isInstantWinPosition(i);
+                    }
+                    // Fourth turn restriction for both colors
+
+                    else if (boardView.getTotalMoves() == 3 && board.getCurrentMove() == Board.Stone.WHITE ) {
+                            isRestricted = isInstantWinPosition(i);
+                    }
+
+                    if (!isRestricted) {
+                        validMoves.add(i);
+                    }
+
                 }
             }
-
-            boardView.highlightPieces(validIndices);
-
-        }else {
-            // Clear highlights during AI's turn
-
-            boardView.highlightPieces(Collections.emptyList());
         }
+        if (boardView.getTotalMoves() == 3) {
+            int[] restrictedPositions = {1, 2, 5, 6};
+            for (int index : restrictedPositions) {
+                if (validMoves.contains(index)) {
+                    validMoves.remove((Integer)index);
+                }
+            }
+        }
+
+        boardView.highlightMovablePieces(validMoves);
     }
 
-    private boolean isValidMove(int index) {
-        // Human can only move their own pieces
-        Optional<Board.Stone> stone = board.getBoardState()[index];
-        if (!stone.isPresent() || stone.get() != model.getGameSession().getHumanStoneColor()) {
-            return false;
-        }
-
-        // Check adjacency rules
-        if (index == 8) {
-            return true; // Can always move to center
-        }
-
-        int prev = (index - 1 + 8) % 8;
-        int next = (index + 1) % 8;
-        return board.isEmptySpot(8) || board.isEmptySpot(prev) || board.isEmptySpot(next);
-    }
 
 
     protected void showEndGameScreen() {
@@ -271,7 +276,7 @@ public class GameScreenPresenter {
                 public void run() {
                     javafx.application.Platform.runLater(() -> {
                         boolean didHumanWin = (board.getCurrentMove() == Board.Stone.BLACK && model.getGameSession().isHumanPlayer()) ||
-                                (board.getCurrentMove() == Board.Stone.WHITE && !model.getGameSession().isHumanPlayer());
+                                (board.getCurrentMove() == Board.Stone.WHITE && !model.getGameSession().isHumanPlayer()) ;
 
                         model.updatePlayerStats(didHumanWin);
 
@@ -300,7 +305,7 @@ public class GameScreenPresenter {
                         endGameStage.showAndWait();
                     });
                 }
-            }, 3000); // Delay for 3 seconds after animation
+            }, 2000); // Delay for 2 seconds after animation
         });
     }
 
@@ -309,6 +314,7 @@ public class GameScreenPresenter {
         boardView.drawBoard();
         highlightValidMoves();
         attachPieceHandlers();
+
     }
 
     private void attachPieceHandlers() {
