@@ -4,13 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="18e912aa-e19c-44fa-aa53-126e95fc7ab1" name="Changes" comment="added animation to EndGameScreen">
+    <list default="true" id="18e912aa-e19c-44fa-aa53-126e95fc7ab1" name="Changes" comment="highlighting moves">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/stylesheets/mainTheme.css" beforeDir="false" afterPath="$PROJECT_DIR$/resources/stylesheets/mainTheme.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/model/GameSession.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/model/GameSession.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/GameScreen/GameScreenPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/GameScreen/GameScreenPresenter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/GameScreen/GameScreenView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/GameScreen/GameScreenView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Mu Toere.iml" beforeDir="false" afterPath="$PROJECT_DIR$/Mu Toere.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/model/HumanPlayer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/model/HumanPlayer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/model/statistics/GameStatisticsDatabase.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/model/statistics/GameStatisticsDatabase.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/LogIn/LoginPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/LogIn/LoginPresenter.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/infoscreen/InfoScreenPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/infoscreen/InfoScreenPresenter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/leaderboard/LeaderboardPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/leaderboard/LeaderboardPresenter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/leaderboard/LeaderboardView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/leaderboard/LeaderboardView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/mainscreen/MainScreenPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration2/mvpglobal/view/mainscreen/MainScreenPresenter.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -57,39 +60,39 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.MVPMain.executor&quot;: &quot;Run&quot;,
-    &quot;Downloaded.Files.Path.Enabled&quot;: &quot;true&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Repository.Attach.Annotations&quot;: &quot;false&quot;,
-    &quot;Repository.Attach.JavaDocs&quot;: &quot;true&quot;,
-    &quot;Repository.Attach.Sources&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;database.data.extractors.current.export.id&quot;: &quot;Comma-separated (CSV)_id&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/Roel/Desktop/roellatest&quot;,
-    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Global Libraries&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;File.Encoding&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.MVPMain.executor": "Run",
+    "Downloaded.Files.Path.Enabled": "true",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Repository.Attach.Annotations": "false",
+    "Repository.Attach.JavaDocs": "true",
+    "Repository.Attach.Sources": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "database.data.extractors.current.export.id": "SQL Inserts",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/KDG/ACS101-T6-Game/postgresql-42.7.5.jar",
+    "list.type.of.created.stylesheet": "CSS",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Libraries",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "File.Encoding",
+    "vue.rearranger.settings.migration": "true"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;DatabaseDriversLRU&quot;: [
-      &quot;postgresql&quot;
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "postgresql"
     ]
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\KDG\ACS101-T6-Game\resources\images" />
@@ -165,7 +168,11 @@
       <workItem from="1744932050548" duration="8376000" />
       <workItem from="1745065203207" duration="95000" />
       <workItem from="1745095836314" duration="12208000" />
-      <workItem from="1745180419337" duration="14005000" />
+      <workItem from="1745180419337" duration="14269000" />
+      <workItem from="1745267321755" duration="912000" />
+      <workItem from="1745309701122" duration="966000" />
+      <workItem from="1745571190769" duration="170000" />
+      <workItem from="1745689049844" duration="3917000" />
     </task>
     <task id="LOCAL-00001" summary="test">
       <option name="closed" value="true" />
@@ -279,7 +286,15 @@
       <option name="project" value="LOCAL" />
       <updated>1745108098236</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="highlighting moves">
+      <option name="closed" value="true" />
+      <created>1745194769379</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1745194769379</updated>
+    </task>
+    <option name="localTasksCounter" value="16" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -308,7 +323,8 @@
     <MESSAGE value="first move restriction &amp; fix screen closing" />
     <MESSAGE value="fixed AI, playable game" />
     <MESSAGE value="added animation to EndGameScreen" />
-    <option name="LAST_COMMIT_MESSAGE" value="added animation to EndGameScreen" />
+    <MESSAGE value="highlighting moves" />
+    <option name="LAST_COMMIT_MESSAGE" value="highlighting moves" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

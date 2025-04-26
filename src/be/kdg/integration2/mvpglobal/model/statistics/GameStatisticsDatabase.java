@@ -15,7 +15,7 @@ public class GameStatisticsDatabase {
     private static final String PASSWORD = "7sur7";
 
     public void savePlayerStats(HumanPlayer player) {
-        String query = "INSERT INTO player_stats (username, wins, losses) VALUES (?, ?, ?) " +
+        String query = "INSERT INTO player (username, wins, losses) VALUES (?, ?, ?) " +
                 "ON CONFLICT (username) DO UPDATE SET wins = EXCLUDED.wins, losses = EXCLUDED.losses";
         try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
              PreparedStatement stmt = conn.prepareStatement(query)) {
@@ -27,6 +27,41 @@ public class GameStatisticsDatabase {
             e.printStackTrace();
         }
     }
+
+    public static void addPlayer(String username, String password){
+        String query = "INSERT INTO player (username, password) VALUES (?, ?)";
+        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+             PreparedStatement stmt = conn.prepareStatement(query)) {
+
+            stmt.setString(1, username);
+            stmt.setString(2, password);
+            stmt.executeUpdate();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static boolean LogPlayerIn(String username, String password) {
+        String query = "SELECT 1 FROM player WHERE username = ? AND password = ?";
+
+        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+             PreparedStatement stmt = conn.prepareStatement(query)) {
+
+            // Set parameters
+            stmt.setString(1, username);
+            stmt.setString(2, password);
+
+            // Execute query and check if any rows were returned
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next(); // Returns true if credentials match, false otherwise
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
     public static int getLatestGameId() {
         String query = "SELECT game_id FROM game ORDER BY end_time DESC LIMIT 1";
         try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
@@ -106,9 +141,11 @@ public class GameStatisticsDatabase {
                 "COUNT(DISTINCT game.game_id) AS games_played, " +
                 "SUM(CASE WHEN game.game_outcome = 'Win' THEN 1 ELSE 0 END) AS wins, " +
                 "SUM(CASE WHEN game.game_outcome = 'Loss' THEN 1 ELSE 0 END) AS losses, " +
-                "ROUND(100.0 * SUM(CASE WHEN game.game_outcome = 'Win' THEN 1 ELSE 0 END) / COUNT(DISTINCT game.game_id), 2) AS win_percentage, " +
-                "ROUND(AVG(move_count.moves), 2) AS avg_moves, " +
-                "ROUND(AVG(duration_avg.avg_duration), 2) AS avg_duration " +
+                "CASE WHEN COUNT(DISTINCT game.game_id) = 0 THEN 0 " +
+                "ELSE ROUND(100.0 * SUM(CASE WHEN game.game_outcome = 'Win' THEN 1 ELSE 0 END) / COUNT(DISTINCT game.game_id), 2) " +
+                "END AS win_percentage, " +
+                "COALESCE(ROUND(AVG(move_count.moves), 2), 0) AS avg_moves, " +
+                "COALESCE(ROUND(AVG(duration_avg.avg_duration), 2), 0) AS avg_duration " +
                 "FROM player " +
                 "LEFT JOIN game ON player.player_id = game.player_id " +
                 "LEFT JOIN (SELECT move.player_id, COUNT(move.move_id) AS moves FROM move GROUP BY move.player_id) AS move_count ON player.player_id = move_count.player_id " +
@@ -121,7 +158,7 @@ public class GameStatisticsDatabase {
             int rankCounter = 1;
             while (rs.next()) {
                 leaderboard.add(new LeaderboardView.PlayerStats(
-                        rankCounter++,                           // RANK - Add this
+                        rankCounter++,
                         rs.getString("username"),
                         rs.getInt("games_played"),
                         rs.getInt("wins"),
@@ -131,9 +168,9 @@ public class GameStatisticsDatabase {
                         rs.getDouble("avg_duration")
                 ));
             }
-
-        } catch (SQLException e) { e.printStackTrace(); }
-
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return leaderboard;
     }
 

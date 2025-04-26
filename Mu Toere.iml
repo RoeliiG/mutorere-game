@@ -80,7 +80,7 @@
         <SOURCES />
       </library>
     </orderEntry>
-    <orderEntry type="library" name="postgresql-42.7.5" level="project" />
     <orderEntry type="library" name="javafx" level="application" />
+    <orderEntry type="library" name="postgresql-42.7.5" level="project" />
   </component>
 </module>

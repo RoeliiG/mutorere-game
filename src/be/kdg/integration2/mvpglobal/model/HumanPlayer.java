@@ -1,7 +1,6 @@
 package be.kdg.integration2.mvpglobal.model;
 
-public class HumanPlayer extends Player{
-
+public class HumanPlayer extends Player {
     private String username;
     private int wins;
     private int losses;
@@ -12,7 +11,10 @@ public class HumanPlayer extends Player{
         this.losses = 0;
     }
 
-
+    // Changed from static to instance method
+    public void setUsername(String username) {
+        this.username = username;
+    }
 
     public int getWins() {
         return wins;

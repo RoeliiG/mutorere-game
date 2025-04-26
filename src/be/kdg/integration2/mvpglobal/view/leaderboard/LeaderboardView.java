@@ -44,7 +44,6 @@ public class LeaderboardView extends VBox {
         avgDurationCol.setCellValueFactory(new PropertyValueFactory<>("averageDuration"));
 
         leaderboardTable.getColumns().addAll(rankCol, nameCol, gamesCol, winsCol, lossesCol, winPctCol, avgMovesCol, avgDurationCol);
-
         // Styling matching the main screen (brownish theme, borders, shadows, gradient look)
         leaderboardTable.setStyle(
                 "-fx-background-color: transparent;" +  // Make the background transparent to inherit VBox background

@@ -260,7 +260,7 @@ public class MainScreenPresenter {
                 }
             }
 
-            loginStage.showAndWait();
+            loginStage.show();
         });
 
         view.getStartButton().setOnAction(event -> {

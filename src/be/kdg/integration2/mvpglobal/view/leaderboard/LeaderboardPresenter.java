@@ -8,6 +8,7 @@ import java.util.List;
 
 public class LeaderboardPresenter {
     private final LeaderboardView view;
+    private GameStatisticsDatabase database;
 
     public LeaderboardPresenter(LeaderboardView view) {
         this.view = view;
@@ -18,5 +19,7 @@ public class LeaderboardPresenter {
         List<LeaderboardView.PlayerStats> statsList = GameStatisticsDatabase.getLeaderboardData();
         ObservableList<LeaderboardView.PlayerStats> observableList = FXCollections.observableArrayList(statsList);
         view.getLeaderboardTable().setItems(observableList);
+//        view.getLeaderboardTable().getItems().addAll(statsList);
+//        System.out.println(statsList.toString());
     }
 }

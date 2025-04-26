@@ -22,7 +22,7 @@ public class InfoScreenPresenter {
         this.ruleView = view;
         this.uiSettings = uiSettings;
         view.getInfoText().setText(ReadInfoFromFile());
-        view.getBtnOk().setOnAction(event -> ruleView.getScene().getWindow().hide());
+        view.getBtnOk().setOnAction(event -> this.ruleView.getScene().getWindow().hide());
     }
 
 
