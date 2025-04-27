@@ -10,6 +10,8 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.awt.event.ActionEvent;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.net.MalformedURLException;
 
 
@@ -36,17 +38,18 @@ public class EndGameSummaryPresenter {
     private void loadGameSummary() {
         // Dynamically fetch the latest game ID
         int latestGameId = GameStatisticsDatabase.getLatestGameId();
+        System.out.println(latestGameId);
 
         String winner = GameStatisticsDatabase.getGameWinner(latestGameId);
         view.getWinnerLabel().setText("Winner: " + winner);
 
-        String playTime = GameStatisticsDatabase.getTotalPlayTime(latestGameId);
+        String playTime = GameStatisticsDatabase.getTrimmedPlayTime(latestGameId);
         view.getPlayTimeLabel().setText("Total Play Time: " + playTime);
 
         String moves = GameStatisticsDatabase.getTotalMovesPerPlayer(latestGameId);
         view.getMovesLabel().setText("Total Moves per Player: " + moves);
 
-        String avgDuration = GameStatisticsDatabase.getAverageDurationPerPlayer(latestGameId);
+        String avgDuration = GameStatisticsDatabase.getTrimmedAverageDurationPerPlayer(latestGameId);
         view.getAvgDurationLabel().setText("Average Duration per Turn: " + avgDuration);
     }
 
@@ -54,7 +57,7 @@ public class EndGameSummaryPresenter {
     private void eventHandler() {
         view.getViewGraphButton().setOnAction(e -> {
             Stage graphStage = new Stage();
-            MoveDurationGraphView graphView = new MoveDurationGraphView(graphStage);
+            MoveDurationGraphView graphView = new MoveDurationGraphView();
             Scene scene = new Scene(graphView);
             graphStage.initOwner(view.getScene().getWindow());
             graphStage.initModality(Modality.APPLICATION_MODAL);

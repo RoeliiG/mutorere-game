@@ -3,6 +3,7 @@ package be.kdg.integration2.mvpglobal.view.GameScreen;
 import be.kdg.integration2.mvpglobal.model.Board;
 import be.kdg.integration2.mvpglobal.model.MVPModel;
 import be.kdg.integration2.mvpglobal.model.Move;
+import be.kdg.integration2.mvpglobal.model.statistics.GameStatisticsDatabase;
 import be.kdg.integration2.mvpglobal.view.UISettings;
 import be.kdg.integration2.mvpglobal.view.endgamesummary.EndGameSummaryPresenter;
 import be.kdg.integration2.mvpglobal.view.endgamesummary.EndGameSummaryView;
@@ -123,7 +124,6 @@ public class GameScreenPresenter {
     private void handlePieceClick(MouseEvent event, int index) {
         if (!model.getGameSession().isHumanTurn()) return;
         //System.out.println(index);
-
         //Move restriction for black
         if (isRestrictedMove &&
                 model.getGameSession().getHumanStoneColor() == Board.Stone.BLACK &&
@@ -152,7 +152,8 @@ public class GameScreenPresenter {
                 isRestrictedMove = false;
 
             if (moveHandler.makeMove(index)) {
-                totalMoves++;
+                GameStatisticsDatabase.addMove(model.getHumanPlayer(),boardView.getTimeRemaining());
+                boardView.increaseMoves();
                 boardView.resetTimer();
                 updateView();
 
@@ -197,7 +198,6 @@ public class GameScreenPresenter {
 
         if (aiMove != null && aiMove.makeMove(aiMove.getIndex())) {
             if (isRestrictedMove) isRestrictedMove = false;
-            totalMoves++;
             boardView.resetTimer();
             updateView();
 
@@ -263,6 +263,11 @@ public class GameScreenPresenter {
         boardView.highlightMovablePieces(validMoves);
     }
 
+    public boolean didHumanWin(){
+        return (board.getCurrentMove() == Board.Stone.BLACK && model.getGameSession().isHumanPlayer()) ||
+                (board.getCurrentMove() == Board.Stone.WHITE && !model.getGameSession().isHumanPlayer()) ;
+    }
+
 
 
     protected void showEndGameScreen() {
@@ -275,16 +280,13 @@ public class GameScreenPresenter {
                 @Override
                 public void run() {
                     javafx.application.Platform.runLater(() -> {
-                        boolean didHumanWin = (board.getCurrentMove() == Board.Stone.BLACK && model.getGameSession().isHumanPlayer()) ||
-                                (board.getCurrentMove() == Board.Stone.WHITE && !model.getGameSession().isHumanPlayer()) ;
-
-                        model.updatePlayerStats(didHumanWin);
+                        model.updatePlayerStats(didHumanWin());
 
                         Stage endGameStage = new Stage();
                         EndGameSummaryView endGameView = new EndGameSummaryView(uiSettings);
                         EndGameSummaryPresenter presenter = new EndGameSummaryPresenter(endGameView, model, uiSettings);
 
-                        String winner = didHumanWin ? model.getHumanPlayer().getplayerName() : "AI";
+                        String winner = didHumanWin() ? model.getHumanPlayer().getplayerName() : "AI";
                         endGameView.getWinnerLabel().setText("Winner: " + winner);
 
                         Scene scene = new Scene(endGameView);

@@ -20,6 +20,7 @@ public class MainScreenView extends BorderPane {
     private Button leaderboardButton;
     private Button rulesButton;
     private Button exitButton;
+    private Label name;
 
     public MainScreenView(UISettings uiSettings) {
         this.uiSettings = uiSettings;
@@ -43,7 +44,7 @@ public class MainScreenView extends BorderPane {
         this.exitButton = new Button("Exit");
         this.testButton.setId("testButton");
 
-
+        this.name = new Label("Current user: Guest");
     }
 
     private void layoutNodes() {
@@ -62,9 +63,11 @@ public class MainScreenView extends BorderPane {
         buttonPanel.getChildren().addAll(title,startButton, leaderboardButton, rulesButton, exitButton);
         buttonPanel.setAlignment(Pos.CENTER);
 
-        setCenter(buttonPanel);
-
-        setBottom(testButton);
+        this.setCenter(buttonPanel);
+        BorderPane bottomPane = new BorderPane();
+        bottomPane.setLeft(testButton);
+        bottomPane.setRight(name);
+        this.setBottom(bottomPane);
 
         if (Files.exists(uiSettings.getStyleSheetPath())) {
             this.getStylesheets().add(uiSettings.getStyleSheetPath().toUri().toString());
@@ -84,4 +87,8 @@ public class MainScreenView extends BorderPane {
     Button getStartButton() { return startButton; }
     Button getLeaderboardButton() { return leaderboardButton; }
     Button getExitButton() { return exitButton; }
+    Label getNameLabel() { return name; }
+    public void setName(String name) {
+        getNameLabel().setText(name);
+    }
 }

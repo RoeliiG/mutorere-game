@@ -223,11 +223,18 @@ public class GameScreenView extends BorderPane {
         timerLabel.setText("Time: " + timeRemaining);
     }
 
+    public int getTimeRemaining(){
+        return timeRemaining;
+    }
+
     public void updateTurnIndicator(boolean isHumanTurn) {
         turnLabel.setText(isHumanTurn ? "Your Turn" : "AI Thinking...");
         turnLabel.setTextFill(isHumanTurn ? Color.GREEN : Color.RED);
-        totalMoves++;
         updateMoveCounter(totalMoves);
+    }
+
+    public void increaseMoves(){
+        totalMoves++;
     }
 
 

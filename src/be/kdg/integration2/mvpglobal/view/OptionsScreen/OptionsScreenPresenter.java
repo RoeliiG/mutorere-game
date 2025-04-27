@@ -4,6 +4,7 @@ import be.kdg.integration2.mvpglobal.model.Board;
 import be.kdg.integration2.mvpglobal.model.ComputerPlayer;
 import be.kdg.integration2.mvpglobal.model.MVPModel;
 import be.kdg.integration2.mvpglobal.model.Move;
+import be.kdg.integration2.mvpglobal.model.statistics.GameStatisticsDatabase;
 import be.kdg.integration2.mvpglobal.view.GameScreen.GameScreenPresenter;
 import be.kdg.integration2.mvpglobal.view.GameScreen.GameScreenView;
 import be.kdg.integration2.mvpglobal.view.UISettings;
@@ -14,6 +15,8 @@ import javafx.scene.control.Button;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import java.net.MalformedURLException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 public class OptionsScreenPresenter {
@@ -25,6 +28,8 @@ public class OptionsScreenPresenter {
     private ComputerPlayer.Difficulty selectedDifficulty = null;
     private boolean isHumanBlack = true; // Deafult : Human plays as black
     private int index;
+    private static String start_time;
+
 
 
     public OptionsScreenPresenter(MVPModel model, OptionsScreenView view, UISettings uiSettings) {
@@ -33,6 +38,11 @@ public class OptionsScreenPresenter {
         this.uiSettings = uiSettings;
         eventHandler();
     }
+
+    public static String getCurrentTimestamp() {
+        return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSSSSS"));
+    }
+
 
     private void eventHandler() {
         view.getBackToMenu().setOnAction(e-> {
@@ -57,6 +67,9 @@ public class OptionsScreenPresenter {
 
         view.getStartGameButton().setOnAction(e -> {
             // Pass the color selection to startNewGame
+            start_time = getCurrentTimestamp();
+            GameStatisticsDatabase.startGame(model.getHumanPlayer());
+
             model.startNewGame(model.getHumanPlayer().getplayerName(),
                     selectedDifficulty,
                     isHumanBlack
@@ -94,6 +107,10 @@ public class OptionsScreenPresenter {
         setupSelection(view.getPieceButtons(), false);
         //Turns the button off
         view.getStartGameButton().setDisable(true);
+    }
+
+    public static String getStartTime() {
+        return start_time;
     }
 
     //Method to select onlu one button

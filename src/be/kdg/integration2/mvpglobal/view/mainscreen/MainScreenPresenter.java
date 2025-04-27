@@ -10,6 +10,8 @@ import be.kdg.integration2.mvpglobal.view.aboutscreen.*;
 import be.kdg.integration2.mvpglobal.view.infoscreen.*;
 import be.kdg.integration2.mvpglobal.view.settingsscreen.*;
 import be.kdg.integration2.mvpglobal.view.UISettings;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.event.*;
 import javafx.scene.*;
 import javafx.scene.control.Alert;
@@ -18,6 +20,8 @@ import javafx.scene.image.Image;
 import javafx.stage.FileChooser;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.util.Duration;
+
 import java.io.File;
 import java.io.IOException;
 import java.net.MalformedURLException;
@@ -42,7 +46,15 @@ public class MainScreenPresenter {
         EventHandlers();
     }
 
+    public static void startTimer(Runnable onComplete) {
+        Timeline timeline = new Timeline(
+                new KeyFrame(Duration.seconds(1), e -> onComplete.run())
+        );
+        timeline.play();
+    }
+
     private void updateView() {
+        view.setName("Current Player: "+model.getHumanPlayer().getplayerName());
      }
 
     private void EventHandlers() {
@@ -50,6 +62,16 @@ public class MainScreenPresenter {
             GameSession gameSession = new GameSession(humanPlayer.getplayerName(), computerPlayer.getDifficulty(), true);
             gameSession.play();
         }); // just test code, needs another proper place in your code!!
+
+        startTimer(() -> {
+            if(model.getHumanPlayer().getplayerName()=="Guest")
+            showLoginScreen();
+        });
+
+        EventManager.setOnTrigger(event -> {
+            updateView();
+        });
+
         view.getSettingsItem().setOnAction(event -> {
                 SettingsView settingsView = new SettingsView(uiSettings);
                 SettingsPresenter presenter = new SettingsPresenter(this.model, settingsView, uiSettings);
@@ -264,27 +286,31 @@ public class MainScreenPresenter {
         });
 
         view.getStartButton().setOnAction(event -> {
-            OptionsScreenView optionView = new OptionsScreenView(uiSettings);
-            OptionsScreenPresenter presenter = new OptionsScreenPresenter(model,optionView,uiSettings);
-            Stage optionsStage = new Stage();
-            optionsStage.initOwner(view.getScene().getWindow());
-            optionsStage.initModality(Modality.APPLICATION_MODAL);
-            Scene scene =new Scene(optionView);
-            optionsStage.setScene(scene);
-            optionsStage.setTitle(uiSettings.getApplicationName()+ " - Options");
-            optionsStage.setFullScreenExitHint("");
-            optionsStage.setFullScreen(true);
+            if(model.getHumanPlayer().getplayerName()=="Guest"){
+                showGuestAlert();
+            } else {
+                OptionsScreenView optionView = new OptionsScreenView(uiSettings);
+                OptionsScreenPresenter presenter = new OptionsScreenPresenter(model, optionView, uiSettings);
+                Stage optionsStage = new Stage();
+                optionsStage.initOwner(view.getScene().getWindow());
+                optionsStage.initModality(Modality.APPLICATION_MODAL);
+                Scene scene = new Scene(optionView);
+                optionsStage.setScene(scene);
+                optionsStage.setTitle(uiSettings.getApplicationName() + " - Options");
+                optionsStage.setFullScreenExitHint("");
+                optionsStage.setFullScreen(true);
 
-            if (uiSettings.styleSheetAvailable()) {
-                optionsStage.getScene().getStylesheets().removeAll();
-                try{
-                    optionsStage.getScene().getStylesheets().add(uiSettings.getStyleSheetPath().toUri().toURL().toString());
-                } catch (MalformedURLException ex) {
+                if (uiSettings.styleSheetAvailable()) {
+                    optionsStage.getScene().getStylesheets().removeAll();
+                    try {
+                        optionsStage.getScene().getStylesheets().add(uiSettings.getStyleSheetPath().toUri().toURL().toString());
+                    } catch (MalformedURLException ex) {
+                    }
                 }
-            }
 
-            view.getScene().getWindow().hide();
-            optionsStage.show();
+                view.getScene().getWindow().hide();
+                optionsStage.show();
+            }
         });
 
     }
@@ -308,5 +334,38 @@ public class MainScreenPresenter {
         } else {
             view.getScene().getWindow().hide();
         }
+    }
+
+    private void showGuestAlert(){
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.initOwner(view.getScene().getWindow());
+        alert.setTitle("Error");
+        alert.setHeaderText(null);
+        alert.setContentText("You have to login to play!");
+        alert.showAndWait();
+    }
+
+    private void showLoginScreen(){
+        LogInScreenView loginView = new LogInScreenView(uiSettings);
+        LoginPresenter loginPresenter = new LoginPresenter(model,loginView,uiSettings);
+        Stage loginStage = new Stage();
+        loginStage.initOwner(view.getScene().getWindow());
+        loginStage.initModality(Modality.APPLICATION_MODAL);
+        Scene scene = new Scene (loginView);
+        loginStage.setScene(scene);
+        loginStage.setTitle(uiSettings.getApplicationName()+ " - Login");
+        loginView.getScene().getWindow().setHeight(uiSettings.getResY() / 1);
+        loginView.getScene().getWindow().setWidth(uiSettings.getResX() / 2);
+
+        if (uiSettings.styleSheetAvailable()) {
+            loginStage.getScene().getStylesheets().removeAll();
+            try {
+                loginStage.getScene().getStylesheets().add(uiSettings.getStyleSheetPath().toUri().toURL().toString());
+            } catch (MalformedURLException ex) {
+                // do nothing, if toURL-conversion fails, program can continue
+            }
+        }
+
+        loginStage.show();
     }
 }

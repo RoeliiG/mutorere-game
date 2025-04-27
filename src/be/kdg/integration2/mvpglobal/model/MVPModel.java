@@ -19,6 +19,7 @@ public class MVPModel {
                 computerPlayer.getDifficulty(),
                 true /// Default isHumanBlack value
         );
+        GameStatisticsDatabase.createTables();
     }
 
     public void startNewGame(String playerName, ComputerPlayer.Difficulty difficulty, boolean isHumanBlack) {
@@ -34,10 +35,10 @@ public class MVPModel {
         } else {
             humanPlayer.incrementLosses();
         }
-        saveGameStatistics(); // Save updated stats to the database
+        saveGameStatistics(didHumanWin); // Save updated stats to the database
     }
-    private void saveGameStatistics() {
-        database.savePlayerStats(humanPlayer);
+    private void saveGameStatistics(boolean didHumanWin) {
+        GameStatisticsDatabase.endGame(didHumanWin);
     }
 
     public GameSession getGameSession() {
