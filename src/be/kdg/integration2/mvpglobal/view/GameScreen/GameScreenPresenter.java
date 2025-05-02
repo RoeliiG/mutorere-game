@@ -20,7 +20,9 @@ import javafx.stage.Stage;
 import java.net.MalformedURLException;
 import java.nio.file.Files;
 import java.util.*;
-
+/**
+ * Presenter for the game screen that manages game logic and user interactions
+ */
 public class GameScreenPresenter {
     private GameScreenView boardView;
     private Board board;
@@ -28,8 +30,8 @@ public class GameScreenPresenter {
     private MVPModel model;
     private UISettings uiSettings;
 
-    private boolean isRestrictedMove = true;
-    private int totalMoves = 0;
+    private boolean isRestrictedMove = true;  // Tracks if special move restrictions apply
+    private int totalMoves = 0; // Counts total moves in the game
 
     public GameScreenPresenter(Board board, Move moveHandler, GameScreenView boardView, MVPModel model,UISettings uiSettings) {
         this.board = board;
@@ -105,6 +107,12 @@ public class GameScreenPresenter {
         }
     }
 
+
+    /**
+     * Determines if a position triggers an instant win
+     * @param index Position index to check
+     * @return True if position triggers instant win
+     */
     private boolean isInstantWinPosition(int index) {
         int[] blockedPositions = {1, 2, 5, 6}; // positions that trigger instant win
         return Arrays.stream(blockedPositions).anyMatch(pos -> pos == index); //check if the index matches the values

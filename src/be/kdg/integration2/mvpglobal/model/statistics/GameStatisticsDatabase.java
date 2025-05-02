@@ -10,6 +10,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Handles all database operations for game statistics including:
+ * - Game session tracking
+ * - Player management
+ * - Move recording
+ * - Statistics retrieval
+ */
+
 public class GameStatisticsDatabase {
     private static final String URL = "jdbc:postgresql://10.134.178.6:5432/game";
     private static final String USER = "game";
@@ -136,6 +144,11 @@ public class GameStatisticsDatabase {
         }
     }
 
+    /**
+     * Calculates XP earned based on game outcome
+     * @param didHumanWin Whether the human player won
+     * @return XP amount (100 for win, 25 for loss)
+     */
     protected static int xpamount(boolean didHumanWin){
         int xp=0;
         if(didHumanWin){

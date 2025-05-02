@@ -2,6 +2,11 @@ package be.kdg.integration2.mvpglobal.model;
 
 import be.kdg.integration2.mvpglobal.model.statistics.GameStatisticsDatabase;
 
+
+/**
+ * Main model class serving as the central point for game management.
+ * Coordinates between players, game sessions, and statistics tracking.
+ */
 public class MVPModel {
 
     private GameSession gameSession;
@@ -9,6 +14,11 @@ public class MVPModel {
     private HumanPlayer humanPlayer;
     private GameStatisticsDatabase database;
 
+
+    /**
+     * Constructs a new MVPModel with default settings.
+     * Initializes database and creates default players.
+     */
     public MVPModel() {
         this.database = new GameStatisticsDatabase();
         this.humanPlayer = new HumanPlayer("Guest");
@@ -22,6 +32,13 @@ public class MVPModel {
         GameStatisticsDatabase.createTables();
     }
 
+
+    /**
+     * Starts a new game session with specified parameters.
+     * @param playerName human player's name
+     * @param difficulty AI difficulty level
+     * @param isHumanBlack true if human plays as BLACK
+     */
     public void startNewGame(String playerName, ComputerPlayer.Difficulty difficulty, boolean isHumanBlack) {
         this.humanPlayer = new HumanPlayer(playerName);
         this.computerPlayer = new ComputerPlayer(difficulty, gameSession);

@@ -16,7 +16,9 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.net.MalformedURLException;
 
-
+/**
+ * Presenter for the end game summary screen that displays game results and statistics
+ */
 public class EndGameSummaryPresenter {
     private EndGameSummaryView view;
     private MVPModel model;
@@ -36,11 +38,12 @@ public class EndGameSummaryPresenter {
     }
 
 
-
+    /**
+     * Loads game statistics from the database and updates the view
+     */
     private void loadGameSummary() {
         // Dynamically fetch the latest game ID
         int latestGameId = GameStatisticsDatabase.getLatestGameId();
-        System.out.println(latestGameId);
 
         String winner = GameStatisticsDatabase.getGameWinner(latestGameId);
         view.getWinnerLabel().setText("Winner: " + winner);

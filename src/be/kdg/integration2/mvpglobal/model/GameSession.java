@@ -1,5 +1,9 @@
 package be.kdg.integration2.mvpglobal.model;
 
+/**
+ * Manages a complete game session between human and computer players.
+ * Controls game flow, turn management, and win/loss tracking.
+ */
 public class GameSession {
 
     private ComputerPlayer computerPlayer;
@@ -12,6 +16,12 @@ public class GameSession {
     private boolean isFirstMove = true;
 
 
+    /**
+     * Creates a new game session with specified parameters.
+     * @param humanPlayerName name to display for human player
+     * @param difficulty computer difficulty level
+     * @param isHumanStoneBlack true if human plays as BLACK stones
+     */
     public GameSession (String humanPlayerName,
                         ComputerPlayer.Difficulty difficulty,
                         boolean isHumanStoneBlack) {

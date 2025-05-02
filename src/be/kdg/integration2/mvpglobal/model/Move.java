@@ -2,15 +2,30 @@ package be.kdg.integration2.mvpglobal.model;
 
 import java.util.Optional;
 
+/**
+ * Represents a potential game move with validation and execution logic.
+ * Handles the rules for moving stones on the board.
+ */
 public class Move {
     private Board board;
     private int index;
 
+
+    /**
+     * Creates a new Move for the given board and position.
+     * @param board the game board
+     * @param index the position to move from
+     */
     public Move(Board board, int index) {
         this.board = board;
         this.index = index;
     }
 
+    /**
+     * Attempts to execute the move.
+     * @param index the position to move from
+     * @return true if move was successful, false otherwise
+     */
     public boolean makeMove(int index) {
         if (!isValidMove(index)) {
             return false;
@@ -30,6 +45,12 @@ public class Move {
         return true;
     }
 
+
+    /**
+     * Validates if the move is legal.
+     * @param index the position to move from
+     * @return true if move is valid, false otherwise
+     */
     public boolean isValidMove(int index) {
         Optional<Board.Stone> stone = board.getBoardState()[index];
         if (stone.isPresent() && stone.get() == board.getCurrentMove()) {
@@ -44,6 +65,11 @@ public class Move {
         return false;
     }
 
+
+    /**
+     * Finds the empty spot on the board.
+     * @return index of empty spot, or -1 if none found
+     */
     private int findEmptySpot() {
         for (int i = 0; i < board.getBoardState().length; i++) {
             if (board.isEmptySpot(i)) {

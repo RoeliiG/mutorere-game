@@ -2,12 +2,31 @@ package be.kdg.integration2.mvpglobal.model;
 
 import java.util.*;
 
+/**
+ * Represents the computer player with different difficulty levels.
+ * Implements AI move strategies based on difficulty setting.
+ */
+
 public class ComputerPlayer extends Player {
     private Difficulty difficulty;
     private Random random;
     private GameSession gameSession;
 
+    /**
+     * Difficulty levels for the computer AI:
+     * EASY - Makes random valid moves
+     * MEDIUM - Blocks opponent when possible
+     * HARD - Looks for winning moves first
+     */
+    public enum Difficulty {
+        EASY, MEDIUM, HARD
+    }
 
+    /**
+     * Constructs a ComputerPlayer with specified difficulty.
+     * @param difficulty the difficulty level
+     * @param gameSession the current game session
+     */
     public ComputerPlayer(Difficulty difficulty, GameSession gameSession) {
         super();
         this.difficulty = difficulty;
@@ -16,10 +35,10 @@ public class ComputerPlayer extends Player {
     }
 
 
-    public enum Difficulty {
-        EASY, MEDIUM, HARD
-    }
-
+    /**
+     * Gets the computer's name.
+     * @return "Computer"
+     */
     @Override
     public String getplayerName() {
         return "Computer";
@@ -35,6 +54,14 @@ public class ComputerPlayer extends Player {
     /// /        engine.applyRules(board, move);
     /// /        return move;
 //    }
+
+
+    /**
+     * Gets the computer's move based on current difficulty level.
+     * @param board current game board state
+     * @param applyFirstMoveRestrictions whether to restrict first move positions
+     * @return Move object representing selected move, or null if no valid moves
+     */
 
     public Move getMove(Board board,  boolean applyFirstMoveRestrictions) {
         switch (difficulty) {

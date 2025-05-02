@@ -4,6 +4,10 @@ import javafx.event.Event;
 import javafx.event.EventHandler;
 import javafx.event.EventType;
 
+/**
+ * Handles event communication between model and view components.
+ * Implements a simple observer pattern for triggering events.
+ */
 public class EventManager {
     public static final EventType<Event> TRIGGER_EVENT = new EventType<>("TRIGGER");
     private static EventHandler<Event> handler;

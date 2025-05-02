@@ -113,7 +113,12 @@ public class OptionsScreenPresenter {
         return start_time;
     }
 
-    //Method to select onlu one button
+
+    /**
+     * Sets up button selection behavior for a group of buttons
+     * @param buttons List of buttons in the group
+     * @param isDifficultyGroup Whether this is the difficulty button group
+     */
     private void setupSelection(List<Button> buttons, boolean isDifficultyGroup) {
         for (Button button : buttons) {
             button.setOnAction(e -> {
