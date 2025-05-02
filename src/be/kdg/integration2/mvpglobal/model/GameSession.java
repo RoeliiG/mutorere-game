@@ -5,6 +5,7 @@ public class GameSession {
     private ComputerPlayer computerPlayer;
     private HumanPlayer humanPlayer;
     private  Board board;
+    private MVPModel model;
 
     private boolean isHumanPlayer;
     private Board.Stone humanStoneColor;
@@ -13,14 +14,14 @@ public class GameSession {
 
     public GameSession (String humanPlayerName,
                         ComputerPlayer.Difficulty difficulty,
-                        boolean isHumanBlack) {
+                        boolean isHumanStoneBlack) {
         this.board = new Board();
         this.humanPlayer = new HumanPlayer(humanPlayerName);
         this.computerPlayer = new ComputerPlayer(difficulty,this);
-        this.humanStoneColor = isHumanBlack ? Board.Stone.BLACK : Board.Stone.WHITE;
+        this.humanStoneColor = isHumanStoneBlack ? Board.Stone.BLACK : Board.Stone.WHITE;
 
         // Initialize board with correct starting player
-        board.initializeForPlayer(isHumanBlack);
+        board.initializeForPlayer(isHumanStoneBlack);
     }
 
     public void play(){
@@ -42,9 +43,9 @@ public class GameSession {
     }
 
     private void endGame(){
-        boolean isHumanBlack = (board.getCurrentMove() == Board.Stone.BLACK && isHumanPlayer ||
-                (board.getCurrentMove() == Board.Stone.WHITE && !isHumanPlayer));
-        if (isHumanBlack){
+        boolean didHumanWin=(board.getCurrentMove() == Board.Stone.BLACK && model.getGameSession().isHumanPlayer()) ||
+                (board.getCurrentMove() == Board.Stone.WHITE && !model.getGameSession().isHumanPlayer()) ;
+        if (didHumanWin){
             humanPlayer.incrementWins();
         }else {
             humanPlayer.incrementLosses();

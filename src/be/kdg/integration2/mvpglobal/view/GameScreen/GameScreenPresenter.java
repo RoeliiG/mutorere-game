@@ -9,6 +9,7 @@ import be.kdg.integration2.mvpglobal.view.endgamesummary.EndGameSummaryPresenter
 import be.kdg.integration2.mvpglobal.view.endgamesummary.EndGameSummaryView;
 import be.kdg.integration2.mvpglobal.view.infoscreen.InfoScreenPresenter;
 import be.kdg.integration2.mvpglobal.view.infoscreen.InfoScreenView;
+import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.image.Image;
@@ -16,8 +17,6 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Circle;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-
-
 import java.net.MalformedURLException;
 import java.nio.file.Files;
 import java.util.*;
@@ -51,8 +50,8 @@ public class GameScreenPresenter {
 
 
         boardView.getQuitButton().setOnAction(event -> {
-            showEndGameScreen();
-            boardView.getScene().getWindow().hide();
+                boardView.getScene().getWindow().hide();
+                showEndGameScreen();
         });
 
         boardView.getRulesButton().setOnAction(event -> {
@@ -112,11 +111,12 @@ public class GameScreenPresenter {
     }
 
 
-    private void showInvalidMoveAlert() {
+    private void showInvalidMoveAlert(String message) {
         Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.initOwner(boardView.getScene().getWindow());
         alert.setTitle("Invalid Move");
-        alert.setHeaderText("Invalid Move Restriction");
-        alert.setContentText("You cannot move this piece in this turn. Please select another piece.");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
         alert.showAndWait();
     }
 
@@ -128,15 +128,15 @@ public class GameScreenPresenter {
         if (isRestrictedMove &&
                 model.getGameSession().getHumanStoneColor() == Board.Stone.BLACK &&
                 isInstantWinPosition(index)) {
-            showInvalidMoveAlert();
+            showInvalidMoveAlert("First turn restriction, Stone cannot be moved!");
             return;
         }
         // Check for turn 4 restrictions
-        if (boardView.getTotalMoves() == 3) {
+        if (boardView.getTotalMoves() == 1) {
             Board.Stone humanColor = model.getGameSession().getHumanStoneColor();
-            if ((humanColor == Board.Stone.BLACK && (index == 1 || index == 2 || index == 5 || index == 6)) ||
-                    (humanColor == Board.Stone.WHITE && (index == 1 || index == 2 || index == 5 || index == 6))) {
-                showInvalidMoveAlert();
+            if ((humanColor == Board.Stone.BLACK && isInstantWinPosition(index) ||
+                    (humanColor == Board.Stone.WHITE && isInstantWinPosition(index)))) {
+                showInvalidMoveAlert("Stone is restricted, wait for next turn!");
                 return;
             }
         }
@@ -263,19 +263,20 @@ public class GameScreenPresenter {
         boardView.highlightMovablePieces(validMoves);
     }
 
-    public boolean didHumanWin(){
-        return (board.getCurrentMove() == Board.Stone.BLACK && model.getGameSession().isHumanPlayer()) ||
-                (board.getCurrentMove() == Board.Stone.WHITE && !model.getGameSession().isHumanPlayer()) ;
+    //Returns true if humans Stone color is not the one that lost, meaning human won
+    public boolean didHumanWin() {
+        Board.Stone humanStoneColor = model.getGameSession().getHumanStoneColor();
+        Board.Stone loserStoneColor = board.getCurrentMove();
+        return humanStoneColor != loserStoneColor;
     }
 
 
-
     protected void showEndGameScreen() {
-        javafx.application.Platform.runLater(() -> {
-            // 1. Show game over animation
+        Platform.runLater(() -> {
+            // Show game over animation
             new GameOverAnimator().playGameOverAnimation((Stage) boardView.getScene().getWindow());
 
-            // 2. Delay a bit before switching to the summary
+            // Delay a bit before switching to the summary
             new java.util.Timer().schedule(new java.util.TimerTask() {
                 @Override
                 public void run() {
@@ -304,13 +305,12 @@ public class GameScreenPresenter {
                             }
                         }
 
-                        endGameStage.showAndWait();
+                        endGameStage.show();
                     });
                 }
             }, 2000); // Delay for 2 seconds after animation
         });
     }
-
 
     private void updateView() {
         boardView.drawBoard();

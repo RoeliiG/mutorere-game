@@ -11,8 +11,9 @@ import javafx.stage.StageStyle;
 import javafx.util.Duration;
 
 public class GameOverAnimator {
+    private GameScreenView gameScreenView;
 
-    public void playGameOverAnimation(Stage ownerStage) {
+    public void playGameOverAnimation(Stage gameScreenView) {
         Label gameOverLabel = new Label("GAME OVER");
         gameOverLabel.setStyle("-fx-font-size: 100px; -fx-font-weight: bold; -fx-text-fill: red; -fx-effect: dropshadow(one-pass-box, black, 10, 0.5, 2, 2);");
 
@@ -22,7 +23,7 @@ public class GameOverAnimator {
         Scene scene = new Scene(root, 1920, 1080, Color.TRANSPARENT);
 
         Stage overlayStage = new Stage();
-        overlayStage.initOwner(ownerStage);
+        overlayStage.initOwner(gameScreenView);
         overlayStage.initStyle(StageStyle.TRANSPARENT);
         overlayStage.setScene(scene);
         overlayStage.setAlwaysOnTop(true);
@@ -45,7 +46,7 @@ public class GameOverAnimator {
         // Close the animation after a delay
         fade.setOnFinished(e -> {
             try {
-                Thread.sleep(1000); // pause before closing (optional)
+                Thread.sleep(1000); // pause before closing
             } catch (InterruptedException ignored) {}
             overlayStage.close();
         });

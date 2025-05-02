@@ -2,13 +2,16 @@ package be.kdg.integration2.mvpglobal.view.infoscreen;
 
 import be.kdg.integration2.mvpglobal.model.MVPModel;
 import be.kdg.integration2.mvpglobal.view.UISettings;
+import be.kdg.integration2.mvpglobal.view.mainscreen.MainScreenPresenter;
 import be.kdg.integration2.mvpglobal.view.mainscreen.MainScreenView;
 import com.sun.tools.javac.Main;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
+import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.*;
+import java.net.MalformedURLException;
 
 
 public class InfoScreenPresenter {
@@ -22,7 +25,7 @@ public class InfoScreenPresenter {
         this.ruleView = view;
         this.uiSettings = uiSettings;
         view.getInfoText().setText(ReadInfoFromFile());
-        view.getBtnOk().setOnAction(event -> this.ruleView.getScene().getWindow().hide());
+        view.getBtnOk().setOnAction(e-> view.getScene().getWindow().hide());
     }
 
 

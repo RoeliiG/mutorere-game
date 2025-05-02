@@ -3,6 +3,8 @@ package be.kdg.integration2.mvpglobal.view.endgamesummary;
 import be.kdg.integration2.mvpglobal.model.MVPModel;
 import be.kdg.integration2.mvpglobal.model.statistics.GameStatisticsDatabase;
 import be.kdg.integration2.mvpglobal.view.UISettings;
+import be.kdg.integration2.mvpglobal.view.graphScreen.GraphPresenter;
+import be.kdg.integration2.mvpglobal.view.graphScreen.GraphView;
 import be.kdg.integration2.mvpglobal.view.mainscreen.MainScreenPresenter;
 import be.kdg.integration2.mvpglobal.view.mainscreen.MainScreenView;
 import javafx.scene.Scene;
@@ -57,10 +59,11 @@ public class EndGameSummaryPresenter {
     private void eventHandler() {
         view.getViewGraphButton().setOnAction(e -> {
             Stage graphStage = new Stage();
-            MoveDurationGraphView graphView = new MoveDurationGraphView();
-            Scene scene = new Scene(graphView);
+            GraphView graphView = new GraphView();
+            new GraphPresenter(model,graphView,uiSettings);
             graphStage.initOwner(view.getScene().getWindow());
             graphStage.initModality(Modality.APPLICATION_MODAL);
+            Scene scene = new Scene(graphView);
             graphStage.setScene(scene);
             graphStage.setTitle(uiSettings.getApplicationName()+ " - Graph");
             graphStage.setFullScreenExitHint("");
@@ -74,7 +77,7 @@ public class EndGameSummaryPresenter {
                 }
             }
             view.getScene().getWindow().hide();
-            graphStage.showAndWait();
+            graphStage.show();
 
         });
 

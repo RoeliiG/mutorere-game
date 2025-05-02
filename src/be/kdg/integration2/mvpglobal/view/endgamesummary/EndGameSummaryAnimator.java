@@ -1,6 +1,7 @@
 package be.kdg.integration2.mvpglobal.view.endgamesummary;
 
 import javafx.animation.*;
+import javafx.application.Platform;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
@@ -43,7 +44,8 @@ public class EndGameSummaryAnimator {
         statsAnimation.setDelay(Duration.seconds(0.5));
 
         // Play both
-        SequentialTransition totalAnimation = new SequentialTransition(winnerAnimation, statsAnimation);
-        totalAnimation.play();
+        Platform.runLater(() -> {
+            SequentialTransition totalAnimation = new SequentialTransition(winnerAnimation, statsAnimation);
+            totalAnimation.play();});
     }
 }

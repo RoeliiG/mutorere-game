@@ -25,7 +25,6 @@ public class AboutScreenView extends BorderPane {
 
     private void initialiseNodes() {
         okButton = new Button("OK");
-        okButton.setPrefWidth(60);
     }
 
     private void layoutNodes() {

@@ -13,12 +13,11 @@ public class MainScreenView extends BorderPane {
     private MenuItem loadMI;
     private MenuItem settingsMI;
     private MenuItem aboutMI;
-    private Button testButton;
     private UISettings uiSettings;
-    private MenuItem loginButton;
+    private Button loginButton;
     private Button startButton;
     private Button leaderboardButton;
-    private Button rulesButton;
+    private MenuItem rulesButton;
     private Button exitButton;
     private Label name;
 
@@ -33,23 +32,22 @@ public class MainScreenView extends BorderPane {
         this.loadMI = new MenuItem("Load");
         this.settingsMI = new MenuItem("Settings");
         this.aboutMI = new MenuItem("About");
-        this.testButton = new Button("Test of Rule Based System");
-        this.loginButton = new MenuItem("Login");
+        this.loginButton = new Button("Login");
 
         // Initialize buttons
         this.exitMI = new Button("Exit");
         this.startButton = new Button("Start");
         this.leaderboardButton = new Button("Leaderboard");
-        this.rulesButton = new Button("Rules");
+        this.rulesButton = new MenuItem("Rules");
         this.exitButton = new Button("Exit");
-        this.testButton.setId("testButton");
+
 
         this.name = new Label("Current user: Guest");
     }
 
     private void layoutNodes() {
         // Create the menu bar
-        Menu menuFile = new Menu("File", null, loginButton ,settingsMI, saveMI);
+        Menu menuFile = new Menu("File", null, rulesButton ,settingsMI, saveMI);
         Menu menuHelp = new Menu("Help", null, aboutMI);
         MenuBar menuBar = new MenuBar(menuFile, menuHelp);
         menuFile.getStyleClass().add("label");
@@ -60,18 +58,15 @@ public class MainScreenView extends BorderPane {
 
         // Create a button panel
         VBox buttonPanel = new VBox(20);
-        buttonPanel.getChildren().addAll(title,startButton, leaderboardButton, rulesButton, exitButton);
+        buttonPanel.getChildren().addAll(title,startButton, leaderboardButton, loginButton, exitButton);
         buttonPanel.setAlignment(Pos.CENTER);
 
         this.setCenter(buttonPanel);
         BorderPane bottomPane = new BorderPane();
-        bottomPane.setLeft(testButton);
         bottomPane.setRight(name);
         this.setBottom(bottomPane);
 
-        if (Files.exists(uiSettings.getStyleSheetPath())) {
-            this.getStylesheets().add(uiSettings.getStyleSheetPath().toUri().toString());
-        }
+
     }
 
     // Getters for menu items and buttons
@@ -79,11 +74,10 @@ public class MainScreenView extends BorderPane {
     MenuItem getLoadItem() { return loadMI; }
     MenuItem getSettingsItem() { return settingsMI; }
     MenuItem getAboutItem() { return aboutMI; }
-    Button getTestButton() { return testButton; }
-    MenuItem getLoginButton() { return loginButton; }
+    Button getLoginButton() { return loginButton; }
 
     // Getters for the buttons
-    Button getRulesButton() { return rulesButton; }
+    MenuItem getRulesButton() { return rulesButton; }
     Button getStartButton() { return startButton; }
     Button getLeaderboardButton() { return leaderboardButton; }
     Button getExitButton() { return exitButton; }

@@ -33,9 +33,16 @@ public class LoginPresenter {
             view.getScene().getWindow().hide();
         });
         view.getSingupButton().setOnAction(event -> {
-            if(GameStatisticsDatabase.findPlayerByName(view.getUsernameField().getText())){
-            showUsernameExists();
-            } else {
+            if(view.getUsernameField().getText().isEmpty() && view.getPasswordField().getText().isEmpty()){
+                showError("Fields cannot be empty!");
+            }else if(view.getUsernameField().getText().isEmpty()){
+                showError("Username cannot be empty!");
+            }else if(view.getPasswordField().getText().isEmpty()){
+                showError("Password cannot be empty!");
+            }else if(GameStatisticsDatabase.findPlayerByName(view.getUsernameField().getText())){
+                showUsernameExists();
+            }
+            else {
                 GameStatisticsDatabase.addPlayer(view.getUsernameField().getText(), view.getPasswordField().getText());
                 model.getHumanPlayer().setUsername(view.getUsernameField().getText());
                 showLoginAlert();
@@ -44,7 +51,13 @@ public class LoginPresenter {
             }
         });
         view.getLoginButton().setOnAction(event -> {
-            if(GameStatisticsDatabase.LogPlayerIn(view.getUsernameField().getText(), view.getPasswordField().getText())){
+            if(view.getUsernameField().getText().isEmpty() && view.getPasswordField().getText().isEmpty()){
+                showError("Fields cannot be empty!");
+            }else if(view.getUsernameField().getText().isEmpty()){
+                showError("Username cannot be empty!");
+            }else if(view.getPasswordField().getText().isEmpty()) {
+                showError("Password cannot be empty!");
+            } else if(GameStatisticsDatabase.LogPlayerIn(view.getUsernameField().getText(), view.getPasswordField().getText())){
                 model.getHumanPlayer().setUsername(view.getUsernameField().getText());
                 showLoginAlert();
                 EventManager.trigger();
@@ -83,6 +96,15 @@ public class LoginPresenter {
         alert.setTitle("Error");
         alert.setHeaderText(null);
         alert.setContentText("Username already exists!");
+        alert.showAndWait();
+    }
+
+    private void showError(String message){
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.initOwner(view.getScene().getWindow());
+        alert.setTitle("Error");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
         alert.showAndWait();
     }
 }

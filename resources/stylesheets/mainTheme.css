@@ -3,6 +3,9 @@
     -fx-background-color: linear-gradient(to bottom, #c4a484, #a3754a);
     -fx-border-color: #6d4c41;
     -fx-border-width: 10px;
+    -fx-border-radius: 15;
+    -fx-effect: dropshadow(gaussian, #3e2723, 10, 0.5, 0, 0);
+    -fx-background-radius: 15;
     -fx-border-style: solid;
     -fx-padding: 20px;
 }
@@ -31,25 +34,17 @@
     -fx-stroke: #3e2723;
     -fx-stroke-width: 3px;
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 5, 0.3, 0, 3);
-    -fx-transition:all 0.3s ease;
-    -fx-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-
 }
+
 .game-piece:hover {
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0), 5, 0.5, 0, 2);
-}
-.game-piece:pressed {
-    -fx-scale-x: 0.95;
-    -fx-scale-y: 0.95;
 }
 
 .valid-move {
     -fx-stroke: #f8cc00;
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 5, 0.3, 0, 3),
     innershadow(gaussian, #f8cc00, 10, 0.5, 0, 0);
-    -fx-animation-timing-function: ease-in-out;
 }
-
 
 /* === Scalable Elements === */
 .scalable {
@@ -72,23 +67,12 @@
     -fx-border-color: #6d4c41;
     -fx-border-width: 2px;
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.4), 5, 0.4, 0, 2);
-    -fx-transition: all 0.3s ease-in-out;
 }
 
 /* Hover effect */
 .button:hover {
     -fx-background-color: linear-gradient(to bottom, #8b5e3c, #a3754a);
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.6), 6, 0.5, 0, 3);
-    -fx-scale-x: 1.05;
-    -fx-scale-y: 1.05;
-}
-
-/* Pressed button effect */
-.button:pressed {
-    -fx-background-color: #6d4c41;
-    -fx-effect: innershadow(gaussian, rgba(0, 0, 0, 0.6), 7, 0.5, 0, 3);
-    -fx-scale-x: 0.95;
-    -fx-scale-y: 0.95;
 }
 
 /* === Title Labels === */
@@ -107,11 +91,7 @@
     -fx-font-style: italic;
     -fx-border-color: transparent;
     -fx-border-width: 0;
-    -fx-background-repeat: stretch;
-    -fx-background-size: cover;
-    -fx-background-position: center;
 }
-
 
 /* === General Labels === */
 .label {
@@ -132,7 +112,6 @@
     -fx-font-style: italic;
 }
 
-
 /* === Menu Bar Styling === */
 .menu-bar {
     -fx-background-color: linear-gradient(to bottom, #a3754a, #8b5e3c);
@@ -149,7 +128,7 @@
     -fx-padding: 10px;
 }
 
-/* === Menu Items (Fix for Label Effect) === */
+/* === Menu Items === */
 .menu-item {
     -fx-font-size: 20px;
     -fx-text-fill: white;
@@ -167,20 +146,51 @@
 .title-label {
     -fx-font-size: 70px;
     -fx-font-weight: bold;
-    -fx-text-fill: linear-gradient(to bottom, #FFD700, #FFA500); /* Gold to deep orange gradient */
-
-    /* Outline effect */
-    -fx-stroke: black;
-    -fx-stroke-width: 4px;
-
-    /* Glowing shadow for depth */
+    -fx-text-fill: linear-gradient(to bottom, #FFD700, #FFA500);
     -fx-effect:
-            dropshadow(gaussian, rgba(0, 0, 0, 1), 10, 0.8, 2, 2), /* Dark outer shadow */
-            dropshadow(gaussian, rgba(255, 204, 0, 0.8), 15, 0.9, 0, 0), /* Gold glow */
-            innershadow(gaussian, rgba(255, 193, 7, 0.7), 8, 0.5, 0, 2); /* Subtle inner glow */
-
+            dropshadow(gaussian, rgba(0, 0, 0, 1), 10, 0.8, 2, 2),
+            dropshadow(gaussian, rgba(255, 204, 0, 0.8), 15, 0.9, 0, 0),
+            innershadow(gaussian, rgba(255, 193, 7, 0.7), 8, 0.5, 0, 2);
     -fx-padding: 10px;
     -fx-alignment: center;
 }
 
+/* ===== LEADERBOARD STYLES ===== */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-control-inner-background: #D2A679;
+    -fx-table-cell-border-color: #8B5C2C;
+    -fx-border-color: #8B5C2C;
+    -fx-border-radius: 12px;
+    -fx-border-width: 3px;
+    -fx-padding: 15px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 10, 0.3, 0, 2);
+    -fx-font-size: 14px;
+    -fx-selection-bar: #A0522D;
+    -fx-selection-bar-non-focused: #CD853F;
+}
 
+/* Header style */
+.table-view .column-header-background {
+    -fx-background-color: linear-gradient(to bottom, #8B5C2C, #A0522D);
+    -fx-border-color: #5c3d25;
+    -fx-border-width: 0 0 2px 0;
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-size: 40px;
+    -fx-border-color: transparent;
+    -fx-background-color: transparent;
+}
+
+.table-view .label {
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+}
+
+/* Row hover effect */
+.table-row-cell:hover {
+    -fx-background-color: #eac39d;
+}

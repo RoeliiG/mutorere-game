@@ -6,7 +6,6 @@ import be.kdg.integration2.mvpglobal.model.Move;
 import be.kdg.integration2.mvpglobal.view.UISettings;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
-import javafx.animation.PauseTransition;
 import javafx.animation.Timeline;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
@@ -15,7 +14,6 @@ import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
 import javafx.scene.transform.Rotate;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -28,8 +26,7 @@ public class GameScreenView extends BorderPane {
     private Move moveHandler;
     private MVPModel model;
     private GameScreenView boardView;
-
-
+    
 
     // Board geometry constants
     private static final double WINDOW_WIDTH = 1920 ;
@@ -41,14 +38,12 @@ public class GameScreenView extends BorderPane {
 
     // Buttons
     private MenuItem quitButton;
-    private MenuItem statsButton;
     private Label timerLabel;
     private Label turnLabel;
     private Timeline timer;
     private int timeRemaining = 90; // timer per turn
     private MenuButton settingsButton;
     private MenuItem rulesItem;
-    private MenuItem mainMenuItem;
     private Label moveCounterLabel;
     private int moveCount = 0;
     private int totalMoves = 0;
@@ -69,9 +64,7 @@ public class GameScreenView extends BorderPane {
     private void initializeNodes() {
         pieceCircles = new ArrayList<>();
         quitButton = new MenuItem("Quit");
-        statsButton = new MenuItem("Stats");
         rulesItem = new MenuItem("Rules");
-        mainMenuItem = new MenuItem("Main Menu");
         timerLabel = new Label("Time: 90");
         turnLabel = new Label("Your Turn");
         timerLabel.setStyle("-fx-font-size: 20; -fx-text-fill: white;");
@@ -94,7 +87,7 @@ public class GameScreenView extends BorderPane {
         leftBox.setAlignment(Pos.TOP_LEFT);
         leftBox.setPadding(new Insets(10));
 
-        Menu settings = new Menu("☰",null,quitButton,statsButton,mainMenuItem, rulesItem);
+        Menu settings = new Menu("☰",null,quitButton,rulesItem);
         MenuBar menuBar = new MenuBar(settings);
 
         // Right side (Settings Button)
@@ -249,10 +242,6 @@ public class GameScreenView extends BorderPane {
 
     public MenuItem getQuitButton() {
         return quitButton;
-    }
-
-    public MenuItem getStatsButton() {
-        return statsButton;
     }
 
     public MenuItem getRulesButton() {
