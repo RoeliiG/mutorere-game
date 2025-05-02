@@ -20,16 +20,19 @@ public class MVPModel {
      * Initializes database and creates default players.
      */
     public MVPModel() {
-        this.database = new GameStatisticsDatabase();
+        try {
+            this.database = new GameStatisticsDatabase();
+            GameStatisticsDatabase.createTables();
+        } catch (Exception e) {
+            System.err.println("Database initialization failed - continuing without statistics");
+        }
         this.humanPlayer = new HumanPlayer("Guest");
-        this.computerPlayer = new ComputerPlayer(ComputerPlayer.Difficulty.MEDIUM,gameSession);
-        // Default to human as black (true) for the initial game session
+        this.computerPlayer = new ComputerPlayer(ComputerPlayer.Difficulty.MEDIUM, gameSession);
         this.gameSession = new GameSession(
                 humanPlayer.getplayerName(),
                 computerPlayer.getDifficulty(),
-                true /// Default isHumanBlack value
+                true
         );
-        GameStatisticsDatabase.createTables();
     }
 
 

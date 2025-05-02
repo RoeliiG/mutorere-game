@@ -3,6 +3,8 @@ package be.kdg.integration2.mvpglobal.model.statistics;
 import be.kdg.integration2.mvpglobal.model.HumanPlayer;
 import be.kdg.integration2.mvpglobal.view.OptionsScreen.OptionsScreenPresenter;
 import be.kdg.integration2.mvpglobal.view.leaderboard.LeaderboardView;
+import javafx.application.Platform;
+import javafx.scene.control.Alert;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -27,48 +29,59 @@ public class GameStatisticsDatabase {
     private static String startTime;
     private static int playerId;
 
+    public static boolean isDatabaseAvailable() {
+        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD)) {
+            return true;
+        } catch (SQLException e) {
+            return false;
+        }
+    }
+
+    private static void showDatabaseErrorAlert() {
+        Platform.runLater(() -> {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Database Connection Error");
+            alert.setHeaderText("Cannot connect to database");
+            alert.setContentText("We couldn't connect to the game database.\n\n" + "Please try again later or check your internet connection.");
+            alert.showAndWait();
+        });
+    }
+
     public static void startGame(HumanPlayer player) {
-        String query = "INSERT INTO game (player_id, start_time) VALUES (?, ?) RETURNING game_id";
 
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
-             PreparedStatement stmt = conn.prepareStatement(query)) {
-
-            playerId = findPlayer(player);
-            startTime = OptionsScreenPresenter.getCurrentTimestamp();
-
-            stmt.setInt(1, playerId);
-            stmt.setTimestamp(2, Timestamp.valueOf(String.valueOf(startTime)));
-
-            ResultSet rs = stmt.executeQuery();
-            if (rs.next()) {
-                currentGameId = rs.getInt("game_id");
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-            currentGameId = null;
+        if (!isDatabaseAvailable()) {
+            showDatabaseErrorAlert();
+            return;
         }
-    }
 
-    public static void createDatabase() {
-        try (Connection adminConn = DriverManager.getConnection(URL, USER, PASSWORD);
-             Statement adminStmt = adminConn.createStatement()) {
-            adminStmt.execute("CREATE DATABASE game");
-            System.out.println("Database 'game' created successfully");
+            String query = "INSERT INTO game (player_id, start_time) VALUES (?, ?) RETURNING game_id";
 
-        } catch (SQLException e) {
-            if (e.getMessage().contains("already exists")) {
-                System.out.println("Database 'game' already exists");
-            } else {
-                System.err.println("Error creating database: " + e.getMessage());
+            try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+                 PreparedStatement stmt = conn.prepareStatement(query)) {
+
+                playerId = findPlayer(player);
+                startTime = OptionsScreenPresenter.getCurrentTimestamp();
+
+                stmt.setInt(1, playerId);
+                stmt.setTimestamp(2, Timestamp.valueOf(String.valueOf(startTime)));
+
+                ResultSet rs = stmt.executeQuery();
+                if (rs.next()) {
+                    currentGameId = rs.getInt("game_id");
+                }
+            } catch (SQLException e) {
                 e.printStackTrace();
-                return;
+                currentGameId = null;
             }
-        }
-        // Now create the tables in the game database
-        createTables();
     }
+
 
     public static void createTables() {
+        if (!isDatabaseAvailable()) {
+            showDatabaseErrorAlert();
+            return;
+        }
+
         String createPlayerTable = """
         CREATE TABLE IF NOT EXISTS player (
             player_id INTEGER GENERATED ALWAYS AS IDENTITY
@@ -119,8 +132,9 @@ public class GameStatisticsDatabase {
     }
 
     public static void endGame(boolean didHumanWin) {
+
         if (currentGameId == null) {
-            System.err.println("No active game session to end");
+            //System.err.println("No active game session to end");
             return;
         }
 
@@ -180,6 +194,7 @@ public class GameStatisticsDatabase {
     }
 
     public static int findPlayer(HumanPlayer player) {
+
         String query = "SELECT player_id FROM player WHERE username = ?";
 
         try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
@@ -200,6 +215,7 @@ public class GameStatisticsDatabase {
     }
 
     public static void addPlayer(String username, String password){
+
         String query = "INSERT INTO player (username, password) VALUES (?, ?)";
         try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
              PreparedStatement stmt = conn.prepareStatement(query)) {
@@ -214,18 +230,20 @@ public class GameStatisticsDatabase {
     }
 
     public static void addMove(HumanPlayer player, int timeRemaining){
-        String query = "INSERT INTO move (game_id,duration,player_id) VALUES (?, ?, ?)";
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
-             PreparedStatement stmt = conn.prepareStatement(query)) {
+            System.out.println(player.getplayerName());
+            String query = "INSERT INTO move (game_id,duration,player_id) VALUES (?, ?, ?)";
+            try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+                 PreparedStatement stmt = conn.prepareStatement(query)) {
 
-            stmt.setInt(1, currentGameId);
-            stmt.setInt(2, 90-timeRemaining);
-            stmt.setInt(3, findPlayer(player));
-            stmt.executeUpdate();
+                stmt.setInt(1, currentGameId);
+                stmt.setInt(2, 90 - timeRemaining);
+                stmt.setInt(3, findPlayer(player));
+                stmt.executeUpdate();
 
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+
     }
 
     public static boolean LogPlayerIn(String username, String password) {
