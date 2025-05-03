@@ -8,20 +8,20 @@ import java.nio.file.Paths;
 
 public class UISettings {
 
-    private int resX;
-    private int resY;
-    private int insetsMargin;
+    private final int resX;
+    private final int resY;
+    private final int insetsMargin;
     public static final char FILE_SEPARATOR = System.getProperties().getProperty("file.separator").charAt(0);
-    private String ApplicationName;
-    private String homeDir;
-    private String defaultCss = "themes02.css";
-    private Path  blackPiece =Paths.get("resources"+FILE_SEPARATOR+"images"+FILE_SEPARATOR+"BlackPiece.png");
-    private Path whitePiece = Paths.get("resources"+FILE_SEPARATOR+"images"+FILE_SEPARATOR+"WhitePiece.png");
+    private final String ApplicationName;
+    private final String homeDir;
+    private final String defaultCss = "themes02.css";
+    private final Path  blackPiece =Paths.get("resources"+FILE_SEPARATOR+"images"+FILE_SEPARATOR+"BlackPiece.png");
+    private final Path whitePiece = Paths.get("resources"+FILE_SEPARATOR+"images"+FILE_SEPARATOR+"WhitePiece.png");
     private Path styleSheetPath = Paths.get("resources"+FILE_SEPARATOR+"stylesheets"+FILE_SEPARATOR+"mainTheme.css");
-    private Path AboutImagePath = Paths.get("resources"+FILE_SEPARATOR+"images"+FILE_SEPARATOR+"StartScreenImage.png");
-    private Path applicationIconPath = Paths.get("resources"+FILE_SEPARATOR+"images"+FILE_SEPARATOR+"ApplicationIcon.png");
-    private Path startScreenImagePath = Paths.get("resources"+FILE_SEPARATOR+"images"+FILE_SEPARATOR+"StartScreenImage.png");
-    private Path infoTextPath = Paths.get("resources"+FILE_SEPARATOR+"other"+FILE_SEPARATOR+"Rules.txt");
+    private final Path AboutImagePath = Paths.get("resources"+FILE_SEPARATOR+"images"+FILE_SEPARATOR+"StartScreenImage.png");
+    private final Path applicationIconPath = Paths.get("resources"+FILE_SEPARATOR+"images"+FILE_SEPARATOR+"ApplicationIcon.png");
+    private final Path startScreenImagePath = Paths.get("resources"+FILE_SEPARATOR+"images"+FILE_SEPARATOR+"StartScreenImage.png");
+    private final Path infoTextPath = Paths.get("resources"+FILE_SEPARATOR+"other"+FILE_SEPARATOR+"Rules.txt");
 
     public UISettings() {
         this.resX= (int) Screen.getPrimary().getVisualBounds().getWidth();
@@ -29,7 +29,7 @@ public class UISettings {
         this.insetsMargin = this.getLowestRes()/100;
         this.homeDir = System.getProperties().getProperty("user.dir");
         this.ApplicationName = "MVP";
-    };
+    }
 
     public int getResX () {return this.resX;}
 

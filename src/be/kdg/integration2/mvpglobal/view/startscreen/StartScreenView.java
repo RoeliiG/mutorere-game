@@ -13,7 +13,7 @@ import java.nio.file.Files;
 
 public class StartScreenView extends BorderPane  {
 
-    private UISettings uiSettings;
+    private final UISettings uiSettings;
     private Label timeDisplay;
     private ProgressBar timeProgress;
     private StartScreenTransition trans;

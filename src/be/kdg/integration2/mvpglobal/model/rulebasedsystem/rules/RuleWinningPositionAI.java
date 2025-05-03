@@ -4,24 +4,34 @@ import be.kdg.integration2.mvpglobal.model.Board;
 import be.kdg.integration2.mvpglobal.model.Move;
 import be.kdg.integration2.mvpglobal.model.rulebasedsystem.facts.FactValues;
 import be.kdg.integration2.mvpglobal.model.rulebasedsystem.facts.FactsHandler;
-
-public class RuleWinningPositionAI extends Rule{
-    public RuleWinningPositionAI() {
+/**
+ * Rule that attempts to create a winning position for the AI,
+ * either by controlling the center or establishing strategic advantage.
+ */
+public class RuleWinningPositionAI implements Rule {
+    @Override
+    public boolean checkCondition(FactsHandler facts) {
+        // Only fire if center is unoccupied or we're in early game
+        return (!facts.hasFact(FactValues.CENTER_OCCUPIED) &&
+                !facts.hasFact(FactValues.WINNINGPOSITIONPLAYER)) ||
+                facts.hasFact(FactValues.EARLY_GAME);
     }
 
     @Override
-    public boolean conditionRule(FactsHandler facts) {
-        System.out.println("Condition RuleWinningPositionAI executed"); // Test code - to be removed!
-        return facts.factAvailable(FactValues.WINNINGPOSITIONAI);
+    public boolean fireAction(FactsHandler facts, Board board, Move move) {
+        // First try to occupy center
+        if (!facts.hasFact(FactValues.CENTER_OCCUPIED)) {
+            if (board.determineCenterControlMove(move)) {
+                facts.addFact(FactValues.CENTER_OCCUPIED);
+                return true;
+            }
+        }
+        // Then try to create a winning position
+        return board.determineWinningPositionMove(move);
     }
 
     @Override
-    public boolean actionRule(FactsHandler facts, Board board, Move move) {
-        System.out.println("Action RuleWinningPositionAI executed"); // Test code - to be removed!
-        // Code to be added is this rule could initiate a new fact
-
-        board.determineWinningPositionMove(move);
-        return true;     // returns true if the new move was determined, returns false if only the facts have been modified
+    public String getName() {
+        return "WinningPositionAI";
     }
 }
-

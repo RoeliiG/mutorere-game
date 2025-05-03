@@ -4,43 +4,32 @@ import be.kdg.integration2.mvpglobal.model.statistics.GameStatisticsDatabase;
 
 
 /**
- * Main model class serving as the central point for game management.
- * Coordinates between players, game sessions, and statistics tracking.
+ * Main model class that coordinates between game sessions, players, and database.
+ * Acts as the central point for game management and statistics tracking.
  */
 public class MVPModel {
 
     private GameSession gameSession;
     private ComputerPlayer computerPlayer;
     private HumanPlayer humanPlayer;
-    private GameStatisticsDatabase database;
 
-
-    /**
-     * Constructs a new MVPModel with default settings.
-     * Initializes database and creates default players.
-     */
     public MVPModel() {
-        try {
-            this.database = new GameStatisticsDatabase();
-            GameStatisticsDatabase.createTables();
-        } catch (Exception e) {
-            System.err.println("Database initialization failed - continuing without statistics");
-        }
         this.humanPlayer = new HumanPlayer("Guest");
-        this.computerPlayer = new ComputerPlayer(ComputerPlayer.Difficulty.MEDIUM, gameSession);
+        this.computerPlayer = new ComputerPlayer(ComputerPlayer.Difficulty.MEDIUM,gameSession);
+        // Default to human as black (true) for the initial game session
         this.gameSession = new GameSession(
                 humanPlayer.getplayerName(),
                 computerPlayer.getDifficulty(),
                 true
         );
+        GameStatisticsDatabase.createTables();
     }
 
-
     /**
-     * Starts a new game session with specified parameters.
-     * @param playerName human player's name
-     * @param difficulty AI difficulty level
-     * @param isHumanBlack true if human plays as BLACK
+     * Starts a new game with specified parameters.
+     * @param playerName Name of human player
+     * @param difficulty Computer difficulty level
+     * @param isHumanBlack Whether human plays as black (goes first)
      */
     public void startNewGame(String playerName, ComputerPlayer.Difficulty difficulty, boolean isHumanBlack) {
         this.humanPlayer = new HumanPlayer(playerName);
@@ -49,6 +38,10 @@ public class MVPModel {
     }
 
 
+    /**
+     * Updates player statistics based on game outcome.
+     * @param didHumanWin Whether the human player won
+     */
     public void updatePlayerStats(boolean didHumanWin) {
         if (didHumanWin) {
             humanPlayer.incrementWins();
@@ -57,7 +50,7 @@ public class MVPModel {
         }
         saveGameStatistics(didHumanWin); // Save updated stats to the database
     }
-    private void saveGameStatistics(boolean didHumanWin) {
+    protected void saveGameStatistics(boolean didHumanWin) {
         GameStatisticsDatabase.endGame(didHumanWin);
     }
 
@@ -72,11 +65,6 @@ public class MVPModel {
     public HumanPlayer getHumanPlayer() {
         return humanPlayer;
     }
-
-    public GameStatisticsDatabase getDatabase() {
-        return database;
-    }
-
 
 
 }

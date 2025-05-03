@@ -16,8 +16,8 @@ import java.util.List;
 public class LeaderboardPresenter {
     private final LeaderboardView view;
     private GameStatisticsDatabase database;
-    private UISettings uiSettings;
-    private MVPModel model;
+    private final UISettings uiSettings;
+    private final MVPModel model;
 
     public LeaderboardPresenter(MVPModel model,LeaderboardView view, UISettings uiSettings) {
         this.model = model;

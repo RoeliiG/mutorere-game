@@ -3,42 +3,43 @@ package be.kdg.integration2.mvpglobal.model;
 import java.util.Optional;
 
 /**
- * Contains the rules and validation logic for the game board.
- * Determines valid moves and game over conditions.
+ * Handles game rule validation and enforcement for the Mu Torere board.
+ * Works in conjunction with the Board class to determine valid moves and game over conditions.
  */
-
 public class BoardRules {
-    private Board board;
+    private final Board board;
 
     public BoardRules(Board board) {
         this.board = board;
     }
 
+
     /**
-     * Determines if the game is over by checking for valid moves.
-     * @return true if current player has no valid moves, false otherwise
+     * Checks if the game is over by verifying if current player has any valid moves.
+     * @return true if game is over, false otherwise
      */
     public boolean isGameOver() {
         for (int i = 0; i < board.getBoardState().length; i++) {
             if (board.getBoardState()[i].isPresent() && board.getBoardState()[i].get() == board.getCurrentMove()) {
                 if (isValidMove(i)) {
-                    return false;
+                    return false; // There is at least one valid move
                 }
             }
         }
-        return true;
+        return true; // No valid moves left, game is over
     }
 
+
     /**
-     * Checks if a move from the given position is valid.
-     * @param index position to move from
-     * @return true if move is valid, false otherwise
+     * Validates if a move from the given position is allowed by game rules.
+     * @param index The position to move from
+     * @return true if the move is valid, false otherwise
      */
     private boolean isValidMove(int index) {
         Optional<Board.Stone> stone = board.getBoardState()[index];
         if (stone.isPresent() && stone.get() == board.getCurrentMove()) {
             if (index == 8) {
-                return true;
+                return true; // Can always move to the center if it's empty
             } else {
                 int prev = (index - 1 + 8) % 8;
                 int next = (index + 1) % 8;

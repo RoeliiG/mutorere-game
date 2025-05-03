@@ -7,7 +7,7 @@ import javafx.util.Duration;
 public class StartScreenTransition extends Transition {
 
     private final StartScreenView view;
-    private int maxDuration;
+    private final int maxDuration;
 
     public StartScreenTransition(StartScreenView view, int maxDuration) {
         this.view = view;

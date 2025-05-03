@@ -19,7 +19,6 @@ import java.util.Map;
  * - Move recording
  * - Statistics retrieval
  */
-
 public class GameStatisticsDatabase {
     private static final String URL = "jdbc:postgresql://10.134.178.6:5432/game";
     private static final String USER = "game";
@@ -47,6 +46,10 @@ public class GameStatisticsDatabase {
         });
     }
 
+    /**
+     * Starts tracking a new game session.
+     * @param player The human player starting the game
+     */
     public static void startGame(HumanPlayer player) {
 
         if (!isDatabaseAvailable()) {
@@ -131,6 +134,10 @@ public class GameStatisticsDatabase {
         }
     }
 
+    /**
+     * Ends the current game session and records outcome.
+     * @param didHumanWin Whether the human player won
+     */
     public static void endGame(boolean didHumanWin) {
 
         if (currentGameId == null) {
@@ -171,7 +178,7 @@ public class GameStatisticsDatabase {
             xp+=25;
         }
         return xp;
-    };
+    }
 
     public static boolean findPlayerByName(String name){
         String query = "SELECT player_id FROM player WHERE username = ?";
@@ -182,10 +189,8 @@ public class GameStatisticsDatabase {
             stmt.setString(1, name);
 
             try (ResultSet rs = stmt.executeQuery()) {
-                if (rs.next()) {
-                    return true;  // Return actual player_id if found
-                }
-                return false;  // Player not found
+                return rs.next();  // Return actual player_id if found
+// Player not found
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -387,6 +392,11 @@ public class GameStatisticsDatabase {
         return trimmedResult.toString();
     }
 
+
+    /**
+     * Retrieves leaderboard data sorted by win count.
+     * @return List of PlayerStats objects containing ranking information
+     */
     public static List<LeaderboardView.PlayerStats> getLeaderboardData() {
         List<LeaderboardView.PlayerStats> leaderboard = new ArrayList<>();
         String query = "SELECT player.username, " +
@@ -446,9 +456,9 @@ public class GameStatisticsDatabase {
 
 
     public static class PlayerStats {
-        private String username;
-        private int wins;
-        private int losses;
+        private final String username;
+        private final int wins;
+        private final int losses;
 
         public PlayerStats(String username, int wins, int losses) {
             this.username = username;

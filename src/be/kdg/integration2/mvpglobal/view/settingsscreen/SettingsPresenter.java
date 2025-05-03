@@ -13,9 +13,9 @@ import java.nio.file.Paths;
 
 public class SettingsPresenter {
 
-    private MVPModel model;
-    private SettingsView view;
-    private UISettings uiSettings;
+    private final MVPModel model;
+    private final SettingsView view;
+    private final UISettings uiSettings;
 
     public SettingsPresenter(MVPModel model, SettingsView view, UISettings uiSettings) {
         this.model = model;

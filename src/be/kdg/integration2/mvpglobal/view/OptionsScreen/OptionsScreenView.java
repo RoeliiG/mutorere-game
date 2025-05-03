@@ -22,7 +22,7 @@ public class OptionsScreenView extends BorderPane {
     private Label difficulty;
     private Label piece;
     private Label startFirst;
-    private UISettings uiSettings;
+    private final UISettings uiSettings;
     private Button blackPiece;
     private Button whitePiece;
     private Button beginnerButton, intermediateButton, advancedButton;

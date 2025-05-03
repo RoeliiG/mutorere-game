@@ -21,8 +21,8 @@ import javafx.util.Duration;
 
 public class GameScreenView extends BorderPane {
     private List<Circle> pieceCircles;
-    private Board board;
-    private UISettings uiSettings;
+    private final Board board;
+    private final UISettings uiSettings;
     private Move moveHandler;
     private MVPModel model;
     private GameScreenView boardView;

@@ -16,7 +16,7 @@ import javafx.scene.text.Font;
 
 public class InfoScreenView extends BorderPane{
 
-    private UISettings uiSettings;
+    private final UISettings uiSettings;
     private TextArea InfoText;
     private Button okButton;
     private Label rulesLabel;

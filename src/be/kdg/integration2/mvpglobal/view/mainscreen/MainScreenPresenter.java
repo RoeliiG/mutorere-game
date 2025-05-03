@@ -32,9 +32,9 @@ import java.util.List;
 
 public class MainScreenPresenter {
 
-    private MVPModel model;
-    private MainScreenView view;
-    private UISettings uiSettings;
+    private final MVPModel model;
+    private final MainScreenView view;
+    private final UISettings uiSettings;
     private HumanPlayer humanPlayer;
     private ComputerPlayer computerPlayer;
 
@@ -210,7 +210,7 @@ public class MainScreenPresenter {
             Scene scene = new Scene(infoScreenView);
             infoScreenStage.setScene(scene);
             infoScreenStage.setTitle(uiSettings.getApplicationName()+ " - Info");
-            infoScreenView.getScene().getWindow().setHeight(uiSettings.getResY() / 1);
+            infoScreenView.getScene().getWindow().setHeight(uiSettings.getResY());
             infoScreenView.getScene().getWindow().setWidth(uiSettings.getResX() / 2);
             if (Files.exists(uiSettings.getApplicationIconPath())) {
                 try {
@@ -330,7 +330,7 @@ public class MainScreenPresenter {
         Scene scene = new Scene (loginView);
         loginStage.setScene(scene);
         loginStage.setTitle(uiSettings.getApplicationName()+ " - Login");
-        loginView.getScene().getWindow().setHeight(uiSettings.getResY() / 1);
+        loginView.getScene().getWindow().setHeight(uiSettings.getResY());
         loginView.getScene().getWindow().setWidth(uiSettings.getResX() / 2);
 
         if (uiSettings.styleSheetAvailable()) {

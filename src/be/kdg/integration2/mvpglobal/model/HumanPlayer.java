@@ -1,7 +1,6 @@
 package be.kdg.integration2.mvpglobal.model;
-
 /**
- * Represents a human player, tracking name and game statistics.
+ * Represents the human player in the game, tracking username and game statistics.
  */
 public class HumanPlayer extends Player {
     private String username;

@@ -1,104 +1,119 @@
 package be.kdg.integration2.mvpglobal.model;
 
+import be.kdg.integration2.mvpglobal.model.rulebasedsystem.InferenceEngine;
 import java.util.*;
 
 /**
- * Represents the computer player with different difficulty levels.
- * Implements AI move strategies based on difficulty setting.
+ * Represents the computer opponent in the game, with different difficulty levels.
+ * Implements AI strategies based on the selected difficulty.
  */
 
 public class ComputerPlayer extends Player {
-    private Difficulty difficulty;
-    private Random random;
-    private GameSession gameSession;
+    private final Difficulty difficulty;
+    private final Random random;
+    private final GameSession gameSession;
+    private final InferenceEngine inferenceEngine;
 
-    /**
-     * Difficulty levels for the computer AI:
-     * EASY - Makes random valid moves
-     * MEDIUM - Blocks opponent when possible
-     * HARD - Looks for winning moves first
-     */
     public enum Difficulty {
         EASY, MEDIUM, HARD
     }
 
-    /**
-     * Constructs a ComputerPlayer with specified difficulty.
-     * @param difficulty the difficulty level
-     * @param gameSession the current game session
-     */
     public ComputerPlayer(Difficulty difficulty, GameSession gameSession) {
         super();
         this.difficulty = difficulty;
         this.random = new Random();
         this.gameSession = gameSession;
+        this.inferenceEngine = new InferenceEngine();
     }
 
-
     /**
-     * Gets the computer's name.
-     * @return "Computer"
+     * Generates a move based on the current board state and difficulty level.
+     * @param board The current game board
+     * @param applyFirstMoveRestrictions Whether to apply first move restrictions
+     * @return The generated Move object
      */
-    @Override
-    public String getplayerName() {
-        return "Computer";
-    }
-
-
-//    public Move getMove (GameSession gameSession){ // method to be completed
-
-    /// /        InferenceEngine engine = new InferenceEngine();
-    /// /        Move move = new Move(board);
-    /// /        Board board = gameSession.getBoard();
-    /// /        engine.determineFacts(board);
-    /// /        engine.applyRules(board, move);
-    /// /        return move;
-//    }
-
-
-    /**
-     * Gets the computer's move based on current difficulty level.
-     * @param board current game board state
-     * @param applyFirstMoveRestrictions whether to restrict first move positions
-     * @return Move object representing selected move, or null if no valid moves
-     */
-
-    public Move getMove(Board board,  boolean applyFirstMoveRestrictions) {
+    public Move getMove(Board board, boolean applyFirstMoveRestrictions) {
         switch (difficulty) {
             case EASY:
                 return makeEasyMove(board, applyFirstMoveRestrictions);
             case MEDIUM:
                 return makeMediumMove(board, applyFirstMoveRestrictions);
             case HARD:
-                return makeHardMove(board,  applyFirstMoveRestrictions);
+                return makeHardMove(board, applyFirstMoveRestrictions);
             default:
-                return makeEasyMove(board,  applyFirstMoveRestrictions);
+                return makeEasyMove(board, applyFirstMoveRestrictions);
         }
     }
 
+
+    @Override
+    public String getplayerName() {
+        return "Computer";
+    }
+
+
+    /**
+     * Generates a move for easy difficulty (mostly random).
+     * @param board The current game board
+     * @param applyRestrictions Whether to apply first move restrictions
+     * @return The generated Move object
+     */
     private Move makeEasyMove(Board board, boolean applyRestrictions) {
+        // For easy difficulty, use random moves
         int index = getRandomValidMove(board, applyRestrictions);
-        return index != -1 ? new Move (board,index) : null;
-    }
-
-    private Move makeMediumMove(Board board,  boolean applyRestrictions) {
-        //Try to block the player or make random move
-        int index = getBlockingMove(board);
-        if (index == -1) {
-            index = getRandomValidMove(board, applyRestrictions);
-        }
         return index != -1 ? new Move(board, index) : null;
     }
 
+
+    /**
+     * Generates a move for medium difficulty (uses some strategy).
+     * @param board The current game board
+     * @param applyRestrictions Whether to apply first move restrictions
+     * @return The generated Move object
+     */
+    public Move makeMediumMove(Board board, boolean applyRestrictions) {
+        // For medium difficulty, use inference engine but with limited rules
+        Move move = new Move(board, -1); // Create move with invalid index initially
+        inferenceEngine.determineFacts(board);
+        inferenceEngine.applyRules(board, move);
+
+        // If no rule fired or move is still invalid, fall back to random
+        if (move.getIndex() == -1 || !move.isValidMove(move.getIndex())) {
+            int index = getRandomValidMove(board, applyRestrictions);
+            if (index != -1) {
+                move = new Move(board, index);
+            }
+        }
+        return move;
+    }
+
+
+    /**
+     * Generates a move for hard difficulty (uses full strategy).
+     * @param board The current game board
+     * @param applyRestrictions Whether to apply first move restrictions
+     * @return The generated Move object
+     */
     private Move makeHardMove(Board board, boolean applyRestrictions) {
-        int index = getWinningMove(board);
-        if (index == -1) {
-            index = getBlockingMove(board);
+        // For hard difficulty, fully use the inference engine
+        Move move = new Move(board, -1); // Create move with invalid index initially
+        inferenceEngine.determineFacts(board);
+        inferenceEngine.applyRules(board, move);
+
+        // If no rule fired or move is still invalid, fall back to blocking/random
+        if (move.getIndex() == -1 || !move.isValidMove(move.getIndex())) {
+            int index = getWinningMove(board);
+            if (index == -1) {
+                index = getBlockingMove(board);
+            }
+            if (index == -1) {
+                index = getRandomValidMove(board, applyRestrictions);
+            }
+            if (index != -1) {
+                move = new Move(board, index);
+            }
         }
-        if (index == -1) {
-            index = getRandomValidMove(board, applyRestrictions);
-        }
-        return index != -1 ? new Move(board, index) : null;
+        return move;
     }
 
     private int getRandomValidMove(Board board, boolean applyRestrictions) {
@@ -166,6 +181,10 @@ public class ComputerPlayer extends Player {
             }
         }
         return false;
+    }
+
+    public InferenceEngine getInferenceEngine() {
+        return inferenceEngine;
     }
 
     public Difficulty getDifficulty() {

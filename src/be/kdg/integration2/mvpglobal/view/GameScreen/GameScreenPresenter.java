@@ -21,17 +21,19 @@ import java.net.MalformedURLException;
 import java.nio.file.Files;
 import java.util.*;
 /**
- * Presenter for the game screen that manages game logic and user interactions
+ * Presenter class for the game screen that handles all game logic and user interactions.
+ * Manages the game flow between human and AI turns, validates moves, updates the view,
+ * and handles game over conditions.
  */
 public class GameScreenPresenter {
-    private GameScreenView boardView;
-    private Board board;
-    private Move moveHandler;
-    private MVPModel model;
-    private UISettings uiSettings;
+    private final GameScreenView boardView;
+    private final Board board;
+    private final Move moveHandler;
+    private final MVPModel model;
+    private final UISettings uiSettings;
 
     private boolean isRestrictedMove = true;  // Tracks if special move restrictions apply
-    private int totalMoves = 0; // Counts total moves in the game
+    private final int totalMoves = 0; // Counts total moves in the game
 
     public GameScreenPresenter(Board board, Move moveHandler, GameScreenView boardView, MVPModel model,UISettings uiSettings) {
         this.board = board;
@@ -65,7 +67,7 @@ public class GameScreenPresenter {
             Scene scene = new Scene(infoScreenView);
             infoScreenStage.setScene(scene);
             infoScreenStage.setTitle(uiSettings.getApplicationName()+ " - Info");
-            infoScreenView.getScene().getWindow().setHeight(uiSettings.getResY() / 1);
+            infoScreenView.getScene().getWindow().setHeight(uiSettings.getResY());
             infoScreenView.getScene().getWindow().setWidth(uiSettings.getResX() / 2);
             if (Files.exists(uiSettings.getApplicationIconPath())) {
                 try {
@@ -102,7 +104,7 @@ public class GameScreenPresenter {
                             });
                         }
                     },
-                    1000  //"thinking time"
+                    1500  //"thinking time"
             );
         }
     }
@@ -128,7 +130,11 @@ public class GameScreenPresenter {
         alert.showAndWait();
     }
 
-
+    /**
+     * Handles click events on game pieces, validating and executing human player moves.
+     * @param event Mouse click event
+     * @param index Index of the clicked piece
+     */
     private void handlePieceClick(MouseEvent event, int index) {
         if (!model.getGameSession().isHumanTurn()) return;
         //System.out.println(index);
@@ -193,6 +199,9 @@ public class GameScreenPresenter {
 
     }
 
+    /**
+     * Manages the AI's turn, including move generation and execution.
+     */
     private void handleAITurn () {
 
         boolean applyRestrictions = isRestrictedMove && board.getCurrentMove() == Board.Stone.BLACK;

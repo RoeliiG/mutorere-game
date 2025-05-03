@@ -12,9 +12,9 @@ import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
 public class LoginPresenter {
-    private LogInScreenView view;
-    private MVPModel model;
-    private UISettings uiSettings;
+    private final LogInScreenView view;
+    private final MVPModel model;
+    private final UISettings uiSettings;
     private MainScreenView mainScreenView;
     private MainScreenPresenter presenter;
     private String player_name;

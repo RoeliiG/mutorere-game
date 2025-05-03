@@ -13,7 +13,7 @@ public class MainScreenView extends BorderPane {
     private MenuItem loadMI;
     private MenuItem settingsMI;
     private MenuItem aboutMI;
-    private UISettings uiSettings;
+    private final UISettings uiSettings;
     private Button loginButton;
     private Button startButton;
     private Button leaderboardButton;

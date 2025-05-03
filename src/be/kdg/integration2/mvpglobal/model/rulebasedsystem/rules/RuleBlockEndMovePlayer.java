@@ -4,25 +4,25 @@ import be.kdg.integration2.mvpglobal.model.Board;
 import be.kdg.integration2.mvpglobal.model.Move;
 import be.kdg.integration2.mvpglobal.model.rulebasedsystem.facts.FactValues;
 import be.kdg.integration2.mvpglobal.model.rulebasedsystem.facts.FactsHandler;
+/**
+ * Rule that triggers when the player can win in the next move.
+ * Attempts to block the player's winning move.
+ */
+public class RuleBlockEndMovePlayer implements Rule {  // Changed from 'extends' to 'implements'
 
-public class RuleBlockEndMovePlayer extends Rule{
-    public RuleBlockEndMovePlayer() {
+    @Override
+    public boolean checkCondition(FactsHandler facts) {  // Changed from conditionRule
+        return facts.hasFact(FactValues.PLAYER_CAN_WIN_NEXT) ||
+                facts.hasFact(FactValues.WINNINGPOSITIONPLAYER);
     }
 
     @Override
-    public boolean conditionRule(FactsHandler facts) {
-        System.out.println("Condition RuleBlockEndMovePlayer executed"); // Test code - to be removed!
-        return facts.factAvailable(FactValues.ENDMOVEPLAYER);
+    public boolean fireAction(FactsHandler facts, Board board, Move move) {  // Changed from actionRule
+        return board.determineBlockingMove(move);
     }
 
     @Override
-    public boolean actionRule(FactsHandler facts, Board board, Move move) {
-
-        System.out.println("Action RuleBlockEndMovePlayer executed"); // Test code - to be removed!
-
-        // Code to be added is this rule could initiate a new fact
-
-        board.determineBlockEndMove(move);
-        return true;     // returns true if the new move was determined, returns false if only the facts have been modified
+    public String getName() {  // Added missing method from interface
+        return "BlockEndMovePlayer";
     }
 }

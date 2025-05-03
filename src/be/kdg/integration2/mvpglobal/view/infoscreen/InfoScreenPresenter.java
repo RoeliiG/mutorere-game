@@ -16,9 +16,9 @@ import java.net.MalformedURLException;
 
 public class InfoScreenPresenter {
 
-    private MVPModel model;
-    private InfoScreenView ruleView;
-    private UISettings uiSettings;
+    private final MVPModel model;
+    private final InfoScreenView ruleView;
+    private final UISettings uiSettings;
 
     public InfoScreenPresenter(MVPModel model, InfoScreenView view, UISettings uiSettings) {
         this.model = model;
@@ -31,7 +31,7 @@ public class InfoScreenPresenter {
 
     private String ReadInfoFromFile() {
         String infoTextInFile ="";
-        try (BufferedReader reader = new BufferedReader(new FileReader(uiSettings.getInfoTextPath().toString()));){
+        try (BufferedReader reader = new BufferedReader(new FileReader(uiSettings.getInfoTextPath().toString()))){
             String line = "";
             String testString;
             while ((line = reader.readLine())!= null){

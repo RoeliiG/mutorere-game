@@ -12,9 +12,9 @@ import java.net.MalformedURLException;
 
 public class StartScreenPresenter {
 
-    private MVPModel model;
-    private StartScreenView view;
-    private UISettings uiSettings;
+    private final MVPModel model;
+    private final StartScreenView view;
+    private final UISettings uiSettings;
 
     public StartScreenPresenter(MVPModel model, StartScreenView view, UISettings uiSettings) {
         this.model = model;

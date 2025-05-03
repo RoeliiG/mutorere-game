@@ -18,11 +18,14 @@ import java.net.MalformedURLException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-
+/**
+ * Presenter for the game options screen that handles player selections before starting a game.
+ * Manages difficulty selection, piece color choice, and game initialization.
+ */
 public class OptionsScreenPresenter {
-    private MVPModel model;
-    private OptionsScreenView view;
-    private UISettings uiSettings;
+    private final MVPModel model;
+    private final OptionsScreenView view;
+    private final UISettings uiSettings;
     private Button selectedDifficultyButton = null;
     private Button selectedPieceButton = null;
     private ComputerPlayer.Difficulty selectedDifficulty = null;
@@ -113,12 +116,7 @@ public class OptionsScreenPresenter {
         return start_time;
     }
 
-
-    /**
-     * Sets up button selection behavior for a group of buttons
-     * @param buttons List of buttons in the group
-     * @param isDifficultyGroup Whether this is the difficulty button group
-     */
+    //Method to select onlu one button
     private void setupSelection(List<Button> buttons, boolean isDifficultyGroup) {
         for (Button button : buttons) {
             button.setOnAction(e -> {

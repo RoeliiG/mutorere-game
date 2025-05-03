@@ -20,9 +20,9 @@ import java.net.MalformedURLException;
  * Presenter for the end game summary screen that displays game results and statistics
  */
 public class EndGameSummaryPresenter {
-    private EndGameSummaryView view;
-    private MVPModel model;
-    private UISettings uiSettings;
+    private final EndGameSummaryView view;
+    private final MVPModel model;
+    private final UISettings uiSettings;
     private Stage stage;
 
 

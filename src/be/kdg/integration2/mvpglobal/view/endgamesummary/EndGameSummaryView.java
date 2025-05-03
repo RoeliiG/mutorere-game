@@ -20,7 +20,7 @@ public class EndGameSummaryView extends BorderPane {
     private Label movesLabel;
     private Label avgDurationLabel;
     private Button viewGraphButton;
-    private UISettings uiSettings;
+    private final UISettings uiSettings;
     private Stage stage;
     private StackPane stackPane;
     private Button backToMenu;

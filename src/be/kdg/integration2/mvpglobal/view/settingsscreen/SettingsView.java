@@ -8,7 +8,7 @@ import javafx.geometry.Insets;
 
 public class SettingsView extends BorderPane  {
 
-    private UISettings uiSettings;
+    private final UISettings uiSettings;
     private MenuItem exitMI;
     private TextField cssName;
     private Button cssButton;

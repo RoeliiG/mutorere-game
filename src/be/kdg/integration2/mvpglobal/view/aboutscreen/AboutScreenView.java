@@ -14,7 +14,7 @@ import javafx.scene.layout.VBox;
 
 public class AboutScreenView extends BorderPane {
 
-    private UISettings uiSettings;
+    private final UISettings uiSettings;
     private Button okButton;
 
     public AboutScreenView(UISettings uiSettings) {

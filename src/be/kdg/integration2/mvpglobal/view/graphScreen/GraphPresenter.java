@@ -10,9 +10,9 @@ import javafx.stage.Stage;
 import java.net.MalformedURLException;
 
 public class GraphPresenter {
-    private GraphView view;
-    private MVPModel model;
-    private UISettings uiSettings;
+    private final GraphView view;
+    private final MVPModel model;
+    private final UISettings uiSettings;
 
     public GraphPresenter(MVPModel model, GraphView view, UISettings uiSettings) {
         this.model = model;
