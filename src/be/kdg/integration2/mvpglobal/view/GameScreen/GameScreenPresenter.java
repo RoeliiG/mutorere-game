@@ -1,9 +1,11 @@
 package be.kdg.integration2.mvpglobal.view.GameScreen;
 
+import be.kdg.integration2.mvpglobal.MVPMain;
 import be.kdg.integration2.mvpglobal.model.Board;
 import be.kdg.integration2.mvpglobal.model.MVPModel;
 import be.kdg.integration2.mvpglobal.model.Move;
 import be.kdg.integration2.mvpglobal.model.statistics.GameStatisticsDatabase;
+import be.kdg.integration2.mvpglobal.view.SoundManager;
 import be.kdg.integration2.mvpglobal.view.UISettings;
 import be.kdg.integration2.mvpglobal.view.endgamesummary.EndGameSummaryPresenter;
 import be.kdg.integration2.mvpglobal.view.endgamesummary.EndGameSummaryView;
@@ -20,6 +22,8 @@ import javafx.stage.Stage;
 import java.net.MalformedURLException;
 import java.nio.file.Files;
 import java.util.*;
+
+
 /**
  * Presenter class for the game screen that handles all game logic and user interactions.
  * Manages the game flow between human and AI turns, validates moves, updates the view,
@@ -31,16 +35,18 @@ public class GameScreenPresenter {
     private final Move moveHandler;
     private final MVPModel model;
     private final UISettings uiSettings;
+    private SoundManager soundManager;
 
     private boolean isRestrictedMove = true;  // Tracks if special move restrictions apply
     private final int totalMoves = 0; // Counts total moves in the game
 
-    public GameScreenPresenter(Board board, Move moveHandler, GameScreenView boardView, MVPModel model,UISettings uiSettings) {
+    public GameScreenPresenter(Board board, Move moveHandler, GameScreenView boardView, MVPModel model,UISettings uiSettings, SoundManager soundManager) {
         this.board = board;
         this.moveHandler = moveHandler;
         this.boardView = boardView;
         this.model = model;
         this.uiSettings = uiSettings;
+        this.soundManager = MVPMain.getSoundManager();
         eventHandler();
         updateView();
     }
@@ -138,6 +144,11 @@ public class GameScreenPresenter {
     private void handlePieceClick(MouseEvent event, int index) {
         if (!model.getGameSession().isHumanTurn()) return;
         //System.out.println(index);
+
+        if (soundManager != null ) {
+            soundManager.playPieceClick();
+        }
+
         //Move restriction for black
         if (isRestrictedMove &&
                 model.getGameSession().getHumanStoneColor() == Board.Stone.BLACK &&
@@ -203,6 +214,10 @@ public class GameScreenPresenter {
      * Manages the AI's turn, including move generation and execution.
      */
     private void handleAITurn () {
+
+        if (soundManager != null ) {
+            soundManager.playPieceClick();
+        }
 
         boolean applyRestrictions = isRestrictedMove && board.getCurrentMove() == Board.Stone.BLACK;
 
@@ -289,6 +304,10 @@ public class GameScreenPresenter {
 
 
     protected void showEndGameScreen() {
+        if (soundManager != null && uiSettings.soundAvailable()) {
+            soundManager.playGameOver();
+        }
+
         Platform.runLater(() -> {
             // Show game over animation
             new GameOverAnimator().playGameOverAnimation((Stage) boardView.getScene().getWindow());

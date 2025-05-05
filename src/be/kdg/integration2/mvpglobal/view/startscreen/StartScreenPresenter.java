@@ -1,5 +1,6 @@
 package be.kdg.integration2.mvpglobal.view.startscreen;
 
+import be.kdg.integration2.mvpglobal.MVPMain;
 import be.kdg.integration2.mvpglobal.model.*;
 import be.kdg.integration2.mvpglobal.view.*;
 import be.kdg.integration2.mvpglobal.view.mainscreen.MainScreenPresenter;
@@ -15,11 +16,13 @@ public class StartScreenPresenter {
     private final MVPModel model;
     private final StartScreenView view;
     private final UISettings uiSettings;
+    private final SoundManager soundManager;
 
-    public StartScreenPresenter(MVPModel model, StartScreenView view, UISettings uiSettings) {
+    public StartScreenPresenter(MVPModel model, StartScreenView view, UISettings uiSettings, SoundManager soundManager) {
         this.model = model;
         this.view = view;
         this.uiSettings = uiSettings;
+        this.soundManager = soundManager;
         updateView();
         EventHandlers();
     }
@@ -28,6 +31,9 @@ public class StartScreenPresenter {
     }
 
     private void EventHandlers() {
+        SoundManager soundManager = MVPMain.getSoundManager();
+        soundManager.playBackgroundMusic();
+
         view.getTransition().setOnFinished(event -> {
             MainScreenView msView = new MainScreenView(uiSettings);
             MainScreenPresenter msPresenter = new MainScreenPresenter(model, msView, uiSettings);

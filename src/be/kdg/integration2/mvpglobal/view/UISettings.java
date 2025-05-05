@@ -23,6 +23,13 @@ public class UISettings {
     private final Path startScreenImagePath = Paths.get("resources"+FILE_SEPARATOR+"images"+FILE_SEPARATOR+"StartScreenImage.png");
     private final Path infoTextPath = Paths.get("resources"+FILE_SEPARATOR+"other"+FILE_SEPARATOR+"Rules.txt");
 
+    //Sounds
+    private final Path backgroundMusicPath = Paths.get("resources"+FILE_SEPARATOR+"sounds"+FILE_SEPARATOR+"backgroundSound.mp3");
+    private final Path pieceClickSoundPath = Paths.get("resources"+FILE_SEPARATOR+"sounds"+FILE_SEPARATOR+"pieceClick.wav");
+    private final Path gameOverSoundPath = Paths.get("resources"+FILE_SEPARATOR+"sounds"+FILE_SEPARATOR+"gameOver.wav");
+    private final Path statsMusicPath = Paths.get("resources"+FILE_SEPARATOR+"sounds"+FILE_SEPARATOR+"statsSound.wav");
+
+
     public UISettings() {
         this.resX= (int) Screen.getPrimary().getVisualBounds().getWidth();
         this.resY = (int) Screen.getPrimary().getVisualBounds().getHeight();
@@ -40,6 +47,13 @@ public class UISettings {
     public int getLowestRes () {return (resX>resY?resX:resY);}
 
     public boolean styleSheetAvailable (){return Files.exists(styleSheetPath);}
+
+    public boolean soundAvailable() {
+        return Files.exists(getPieceClickSoundPath()) &&
+                Files.exists(getBackgroundMusicPath()) &&
+                Files.exists(getGameOverSoundPath());
+    }
+
 
     public Path getStyleSheetPath () {return this.styleSheetPath;}
 
@@ -63,6 +77,23 @@ public class UISettings {
 
     public Path getWhitePiece() {
         return whitePiece;
+    }
+
+    public Path getBackgroundMusicPath() {
+        return backgroundMusicPath;
+    }
+
+
+    public Path getPieceClickSoundPath() {
+        return pieceClickSoundPath;
+    }
+
+    public Path getGameOverSoundPath() {
+        return gameOverSoundPath;
+    }
+
+    public Path getStatsMusicPath() {
+        return statsMusicPath;
     }
 
 }

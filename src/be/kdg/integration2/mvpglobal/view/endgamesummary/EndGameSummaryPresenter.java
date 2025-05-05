@@ -1,12 +1,15 @@
 package be.kdg.integration2.mvpglobal.view.endgamesummary;
 
+import be.kdg.integration2.mvpglobal.MVPMain;
 import be.kdg.integration2.mvpglobal.model.MVPModel;
 import be.kdg.integration2.mvpglobal.model.statistics.GameStatisticsDatabase;
+import be.kdg.integration2.mvpglobal.view.SoundManager;
 import be.kdg.integration2.mvpglobal.view.UISettings;
 import be.kdg.integration2.mvpglobal.view.graphScreen.GraphPresenter;
 import be.kdg.integration2.mvpglobal.view.graphScreen.GraphView;
 import be.kdg.integration2.mvpglobal.view.mainscreen.MainScreenPresenter;
 import be.kdg.integration2.mvpglobal.view.mainscreen.MainScreenView;
+import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -24,7 +27,7 @@ public class EndGameSummaryPresenter {
     private final MVPModel model;
     private final UISettings uiSettings;
     private Stage stage;
-
+    SoundManager soundManager = MVPMain.getSoundManager();
 
     public EndGameSummaryPresenter(EndGameSummaryView view, MVPModel model,UISettings uiSettings) {
         this.view = view;
@@ -34,6 +37,11 @@ public class EndGameSummaryPresenter {
         loadGameSummary();
         eventHandler();
         EndGameSummaryAnimator.animateSummary(view.getWinnerLabel(), view.getStatsBox());
+        Platform.runLater(() -> {
+            if (soundManager != null) {
+                soundManager.playStatsMusic();
+            }
+        });
 
     }
 
@@ -60,6 +68,8 @@ public class EndGameSummaryPresenter {
 
 
     private void eventHandler() {
+
+
         view.getViewGraphButton().setOnAction(e -> {
             Stage graphStage = new Stage();
             GraphView graphView = new GraphView();
@@ -95,7 +105,7 @@ public class EndGameSummaryPresenter {
             currentStage.setTitle(uiSettings.getApplicationName()+ " - Main Menu");
             currentStage.setFullScreenExitHint("");
             currentStage.setFullScreen(true);
-
+            soundManager.playBackgroundMusic();
             if (uiSettings.styleSheetAvailable()) {
                 try {
                     mainView.getStylesheets().add(uiSettings.getStyleSheetPath().toUri().toURL().toString());
@@ -103,6 +113,7 @@ public class EndGameSummaryPresenter {
 
                 }
             }
+
         });
     }
 

@@ -6,13 +6,13 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import javafx.util.Duration;
 
 public class GameOverAnimator {
     private GameScreenView gameScreenView;
+
 
     public void playGameOverAnimation(Stage gameScreenView) {
         Label gameOverLabel = new Label("GAME OVER");

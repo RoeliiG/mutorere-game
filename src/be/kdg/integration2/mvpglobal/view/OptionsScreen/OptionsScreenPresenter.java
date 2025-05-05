@@ -7,6 +7,7 @@ import be.kdg.integration2.mvpglobal.model.Move;
 import be.kdg.integration2.mvpglobal.model.statistics.GameStatisticsDatabase;
 import be.kdg.integration2.mvpglobal.view.GameScreen.GameScreenPresenter;
 import be.kdg.integration2.mvpglobal.view.GameScreen.GameScreenView;
+import be.kdg.integration2.mvpglobal.view.SoundManager;
 import be.kdg.integration2.mvpglobal.view.UISettings;
 import be.kdg.integration2.mvpglobal.view.mainscreen.MainScreenPresenter;
 import be.kdg.integration2.mvpglobal.view.mainscreen.MainScreenView;
@@ -26,6 +27,7 @@ public class OptionsScreenPresenter {
     private final MVPModel model;
     private final OptionsScreenView view;
     private final UISettings uiSettings;
+    private  SoundManager soundManager;
     private Button selectedDifficultyButton = null;
     private Button selectedPieceButton = null;
     private ComputerPlayer.Difficulty selectedDifficulty = null;
@@ -81,7 +83,7 @@ public class OptionsScreenPresenter {
             Board board = model.getGameSession().getBoard();
             Move moveHandler = new Move(board, index);
             GameScreenView boardView = new GameScreenView(board, uiSettings);
-            GameScreenPresenter presenter = new GameScreenPresenter(board, new Move(board, 0), boardView,model,uiSettings);
+            GameScreenPresenter presenter = new GameScreenPresenter(board, new Move(board, 0), boardView,model,uiSettings,soundManager);
 
             Stage gameStage = new Stage();
             gameStage.initOwner(view.getScene().getWindow());

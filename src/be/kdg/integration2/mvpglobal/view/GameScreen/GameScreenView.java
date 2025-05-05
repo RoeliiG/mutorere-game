@@ -3,6 +3,7 @@ package be.kdg.integration2.mvpglobal.view.GameScreen;
 import be.kdg.integration2.mvpglobal.model.Board;
 import be.kdg.integration2.mvpglobal.model.MVPModel;
 import be.kdg.integration2.mvpglobal.model.Move;
+import be.kdg.integration2.mvpglobal.view.SoundManager;
 import be.kdg.integration2.mvpglobal.view.UISettings;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
@@ -26,9 +27,9 @@ public class GameScreenView extends BorderPane {
     private Move moveHandler;
     private MVPModel model;
     private GameScreenView boardView;
-    
+    private SoundManager soundManager;
 
-    // Board geometry constants
+    // Board geometry constants ( BOARD IS MANUALLY DRAWN)
     private static final double WINDOW_WIDTH = 1920 ;
     private static final double WINDOW_HEIGHT = 1080 ;
     private static final double CENTER_X = WINDOW_WIDTH / 3.15;
@@ -203,7 +204,7 @@ public class GameScreenView extends BorderPane {
             timerLabel.setText("Time: "+ timeRemaining);
             if( timeRemaining <= 0 ) {
                 timer.stop();
-                GameScreenPresenter presenter = new GameScreenPresenter(board,moveHandler,boardView,model,uiSettings);
+                GameScreenPresenter presenter = new GameScreenPresenter(board,moveHandler,boardView,model,uiSettings,soundManager);
                 presenter.showEndGameScreen();
             }
         }));
