@@ -26,8 +26,9 @@ public class UISettings {
     //Sounds
     private final Path backgroundMusicPath = Paths.get("resources"+FILE_SEPARATOR+"sounds"+FILE_SEPARATOR+"backgroundSound.mp3");
     private final Path pieceClickSoundPath = Paths.get("resources"+FILE_SEPARATOR+"sounds"+FILE_SEPARATOR+"pieceClick.wav");
-    private final Path gameOverSoundPath = Paths.get("resources"+FILE_SEPARATOR+"sounds"+FILE_SEPARATOR+"gameOver.wav");
+    private final Path winningGameOverPath = Paths.get("resources"+FILE_SEPARATOR+"sounds"+FILE_SEPARATOR+"winningGameOver.wav");
     private final Path statsMusicPath = Paths.get("resources"+FILE_SEPARATOR+"sounds"+FILE_SEPARATOR+"statsSound.wav");
+    private final Path losingGameOverPath = Paths.get("resources"+FILE_SEPARATOR+"sounds"+FILE_SEPARATOR+"losingGameOver.wav");
 
 
     public UISettings() {
@@ -48,10 +49,12 @@ public class UISettings {
 
     public boolean styleSheetAvailable (){return Files.exists(styleSheetPath);}
 
+
     public boolean soundAvailable() {
         return Files.exists(getPieceClickSoundPath()) &&
                 Files.exists(getBackgroundMusicPath()) &&
-                Files.exists(getGameOverSoundPath());
+                Files.exists(getLosingGameOverPath()) &&
+                Files.exists(getWinningGameOverPath());
     }
 
 
@@ -88,12 +91,17 @@ public class UISettings {
         return pieceClickSoundPath;
     }
 
-    public Path getGameOverSoundPath() {
-        return gameOverSoundPath;
+    public Path getWinningGameOverPath() {
+        return winningGameOverPath;
     }
 
     public Path getStatsMusicPath() {
         return statsMusicPath;
     }
+
+    public Path getLosingGameOverPath() {
+        return losingGameOverPath;
+    }
+
 
 }

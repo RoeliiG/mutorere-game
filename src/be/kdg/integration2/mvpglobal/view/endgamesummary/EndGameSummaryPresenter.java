@@ -37,11 +37,7 @@ public class EndGameSummaryPresenter {
         loadGameSummary();
         eventHandler();
         EndGameSummaryAnimator.animateSummary(view.getWinnerLabel(), view.getStatsBox());
-        Platform.runLater(() -> {
-            if (soundManager != null) {
-                soundManager.playStatsMusic();
-            }
-        });
+
 
     }
 

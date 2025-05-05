@@ -7,8 +7,9 @@ public class SoundManager {
     private final UISettings uiSettings;
     private MediaPlayer backgroundPlayer;
     private MediaPlayer pieceClickPlayer;
-    private MediaPlayer gameOverPlayer;
+    private MediaPlayer winningGameOverPlayer;
     private MediaPlayer statsPlayer;
+    private MediaPlayer losingGameOverPlayer;
     private boolean isBackgroundPlaying = false;
 
     public SoundManager(UISettings uiSettings) {
@@ -27,13 +28,13 @@ public class SoundManager {
             Media pieceClickSound = new Media(uiSettings.getPieceClickSoundPath().toUri().toString());
             pieceClickPlayer = new MediaPlayer(pieceClickSound);
 
-            // Game over sound
-            Media gameOverSound = new Media(uiSettings.getGameOverSoundPath().toUri().toString());
-            gameOverPlayer = new MediaPlayer(gameOverSound);
+            // Game over sound for when you win
+            Media gameOverSound = new Media(uiSettings.getWinningGameOverPath().toUri().toString());
+            winningGameOverPlayer = new MediaPlayer(gameOverSound);
 
-            // Stats screen music
-            Media statsSound = new Media(uiSettings.getStatsMusicPath().toUri().toString());
-            statsPlayer = new MediaPlayer(statsSound);
+            //Game over sound for when you lose
+            Media losingGameOver = new Media(uiSettings.getLosingGameOverPath().toUri().toString());
+            losingGameOverPlayer = new MediaPlayer(losingGameOver);
 
         } catch (Exception e) {
 
@@ -53,22 +54,19 @@ public class SoundManager {
         }
     }
 
-
-    public void playStatsMusic() {
-        stopAllMusic();
-        statsPlayer.play();
-        isBackgroundPlaying = false;
+    public void playWinningGameOver() {
+        winningGameOverPlayer.stop();
+        winningGameOverPlayer.play();
     }
 
-    public void playGameOver() {
-        gameOverPlayer.stop();
-        gameOverPlayer.play();
+    public void playlosingGameover() {
+        losingGameOverPlayer.stop();
+        losingGameOverPlayer.play();
     }
 
 
     public void stopAllMusic() {
         backgroundPlayer.stop();
-        statsPlayer.stop();
     }
 
 

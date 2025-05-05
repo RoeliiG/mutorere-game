@@ -36,6 +36,7 @@ public class GameScreenPresenter {
     private final MVPModel model;
     private final UISettings uiSettings;
     private SoundManager soundManager;
+    private Random rand;
 
     private boolean isRestrictedMove = true;  // Tracks if special move restrictions apply
     private final int totalMoves = 0; // Counts total moves in the game
@@ -60,6 +61,7 @@ public class GameScreenPresenter {
 
 
         boardView.getQuitButton().setOnAction(event -> {
+                soundManager.playlosingGameover();
                 boardView.getScene().getWindow().hide();
                 showEndGameScreen();
         });
@@ -183,6 +185,7 @@ public class GameScreenPresenter {
                 updateView();
 
                 if (board.isGameOver()) {
+                    soundManager.playWinningGameOver();
                     boardView.getScene().getWindow().hide();
                     showEndGameScreen();
                 } else {
@@ -202,7 +205,7 @@ public class GameScreenPresenter {
                                     });
                                 }
                             },
-                            1000  // 2 second delay
+                            randomNumber()  // 2 second delay
                     );
                 }
             }
@@ -210,6 +213,12 @@ public class GameScreenPresenter {
 
     }
 
+    private long randomNumber(){
+        rand = new Random();
+        long number = rand.nextLong(1, 4);
+        number*=1000;
+        return number;
+    }
     /**
      * Manages the AI's turn, including move generation and execution.
      */
@@ -304,8 +313,10 @@ public class GameScreenPresenter {
 
 
     protected void showEndGameScreen() {
-        if (soundManager != null && uiSettings.soundAvailable()) {
-            soundManager.playGameOver();
+        if (soundManager != null && uiSettings.soundAvailable() && model.getGameSession().isHumanTurn()) {
+            soundManager.playlosingGameover();
+        } else if (soundManager != null && uiSettings.soundAvailable()) {
+            soundManager.playWinningGameOver();
         }
 
         Platform.runLater(() -> {

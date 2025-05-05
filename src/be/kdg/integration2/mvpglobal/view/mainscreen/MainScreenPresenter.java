@@ -12,6 +12,7 @@ import be.kdg.integration2.mvpglobal.view.settingsscreen.*;
 import be.kdg.integration2.mvpglobal.view.UISettings;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.event.*;
 import javafx.scene.*;
 import javafx.scene.control.Alert;
@@ -46,12 +47,6 @@ public class MainScreenPresenter {
         EventHandlers();
     }
 
-    public static void startTimer(Runnable onComplete) {
-        Timeline timeline = new Timeline(
-                new KeyFrame(Duration.seconds(1), e -> onComplete.run())
-        );
-        timeline.play();
-    }
 
     private void updateView() {
         view.setName("Current Player: "+model.getHumanPlayer().getplayerName());
@@ -59,10 +54,10 @@ public class MainScreenPresenter {
 
     private void EventHandlers() {
 
-        startTimer(() -> {
-            if(model.getHumanPlayer().getplayerName()=="Guest")
-                showLoginScreen();
-        });
+       Platform.runLater(() -> {
+           if(model.getHumanPlayer().getplayerName()=="Guest")
+               showLoginScreen();
+       });
 
         EventManager.setOnTrigger(event -> {
             updateView();
