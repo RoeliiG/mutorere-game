@@ -231,26 +231,16 @@ public class MainScreenPresenter {
 
 
         view.getLeaderboardButton().setOnAction(event -> {
-            Stage leaderboardStage = new Stage();
             LeaderboardView leaderboardView = new LeaderboardView(uiSettings);
             new LeaderboardPresenter(model,leaderboardView, uiSettings);
-            leaderboardStage.initOwner(view.getScene().getWindow());
-            leaderboardStage.initModality(Modality.APPLICATION_MODAL);
-            Scene scene = new Scene(leaderboardView);
-            leaderboardStage.setScene(scene);
-            leaderboardStage.setTitle(uiSettings.getApplicationName() + " - Leaderboard");
-            leaderboardStage.setFullScreenExitHint("");
-            leaderboardStage.setFullScreen(true);
-
+            Scene leaderboardScene = view.getScene();
+            view.getScene().setRoot(leaderboardView);
             if (uiSettings.styleSheetAvailable()) {
                 try {
-                    scene.getStylesheets().add(uiSettings.getStyleSheetPath().toUri().toURL().toString());
+                    leaderboardView.getStylesheets().add(uiSettings.getStyleSheetPath().toUri().toURL().toString());
                 } catch (MalformedURLException e) {
                 }
             }
-
-            view.getScene().getWindow().hide();
-            leaderboardStage.show();
         });
 
 
@@ -262,25 +252,14 @@ public class MainScreenPresenter {
             } else {
                 OptionsScreenView optionView = new OptionsScreenView(uiSettings);
                 OptionsScreenPresenter presenter = new OptionsScreenPresenter(model, optionView, uiSettings);
-                Stage optionsStage = new Stage();
-                optionsStage.initOwner(view.getScene().getWindow());
-                optionsStage.initModality(Modality.APPLICATION_MODAL);
-                Scene scene = new Scene(optionView);
-                optionsStage.setScene(scene);
-                optionsStage.setTitle(uiSettings.getApplicationName() + " - Options");
-                optionsStage.setFullScreenExitHint("");
-                optionsStage.setFullScreen(true);
-
+                view.getScene().setRoot(optionView);
                 if (uiSettings.styleSheetAvailable()) {
-                    optionsStage.getScene().getStylesheets().removeAll();
+                    optionView.getScene().getStylesheets().removeAll();
                     try {
-                        optionsStage.getScene().getStylesheets().add(uiSettings.getStyleSheetPath().toUri().toURL().toString());
+                        optionView.getStylesheets().add(uiSettings.getStyleSheetPath().toUri().toURL().toString());
                     } catch (MalformedURLException ex) {
                     }
                 }
-                view.getScene().getWindow().hide();
-                optionsStage.show();
-
             }
         });
 

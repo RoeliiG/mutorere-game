@@ -1,6 +1,7 @@
 package be.kdg.integration2.mvpglobal.view.GameScreen;
 
 import javafx.animation.FadeTransition;
+import javafx.animation.PauseTransition;
 import javafx.animation.ScaleTransition;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
@@ -8,13 +9,14 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
+import javafx.stage.Window;
 import javafx.util.Duration;
 
 public class GameOverAnimator {
     private GameScreenView gameScreenView;
 
 
-    public void playGameOverAnimation(Stage gameScreenView) {
+    public void playGameOverAnimation(Window ownerWindow) {
         Label gameOverLabel = new Label("GAME OVER");
         gameOverLabel.setStyle("-fx-font-size: 100px; -fx-font-weight: bold; -fx-text-fill: red; -fx-effect: dropshadow(one-pass-box, black, 10, 0.5, 2, 2);");
 
@@ -24,7 +26,7 @@ public class GameOverAnimator {
         Scene scene = new Scene(root, 1920, 1080, Color.TRANSPARENT);
 
         Stage overlayStage = new Stage();
-        overlayStage.initOwner(gameScreenView);
+        overlayStage.initOwner(ownerWindow);
         overlayStage.initStyle(StageStyle.TRANSPARENT);
         overlayStage.setScene(scene);
         overlayStage.setAlwaysOnTop(true);
@@ -46,10 +48,9 @@ public class GameOverAnimator {
 
         // Close the animation after a delay
         fade.setOnFinished(e -> {
-            try {
-                Thread.sleep(1000); // pause before closing
-            } catch (InterruptedException ignored) {}
-            overlayStage.close();
+            PauseTransition pause = new PauseTransition(Duration.seconds(2));
+            pause.setOnFinished(ev -> overlayStage.close());
+            pause.play();
         });
     }
 }

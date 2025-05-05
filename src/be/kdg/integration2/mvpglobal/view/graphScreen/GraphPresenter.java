@@ -23,21 +23,14 @@ public class GraphPresenter {
 
     private void eventHandler() {
         view.getBackToMenu().setOnAction(e-> {
-            Stage currentStage = (Stage) view.getScene().getWindow();
-
             MainScreenView mainView = new MainScreenView(uiSettings);
             new MainScreenPresenter(model, mainView, uiSettings);
-
-            currentStage.setScene(new Scene(mainView));
-            currentStage.setTitle(uiSettings.getApplicationName()+ " - Main Menu");
-            currentStage.setFullScreenExitHint("");
-            currentStage.setFullScreen(true);
-
+            Scene scene = view.getScene();
+            view.getScene().setRoot(mainView);
             if (uiSettings.styleSheetAvailable()) {
                 try {
                     mainView.getStylesheets().add(uiSettings.getStyleSheetPath().toUri().toURL().toString());
                 } catch (MalformedURLException ex) {
-
                 }
             }
         });

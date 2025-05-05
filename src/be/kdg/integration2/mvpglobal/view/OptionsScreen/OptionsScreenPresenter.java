@@ -31,7 +31,7 @@ public class OptionsScreenPresenter {
     private Button selectedDifficultyButton = null;
     private Button selectedPieceButton = null;
     private ComputerPlayer.Difficulty selectedDifficulty = null;
-    private boolean isHumanBlack = true; // Deafult : Human plays as black
+    private boolean isHumanStoneBlack = true; // Deafult : Human plays as black
     private int index;
     private static String start_time;
 
@@ -55,12 +55,8 @@ public class OptionsScreenPresenter {
 
             MainScreenView mainView = new MainScreenView(uiSettings);
             new MainScreenPresenter(model, mainView, uiSettings);
-
-            currentStage.setScene(new Scene(mainView));
-            currentStage.setTitle(uiSettings.getApplicationName()+ " - Main Menu");
-            currentStage.setFullScreenExitHint("");
-            currentStage.setFullScreen(true);
-
+            Scene scene = view.getScene();
+            view.getScene().setRoot(mainView);
             if (uiSettings.styleSheetAvailable()) {
                 try {
                     mainView.getStylesheets().add(uiSettings.getStyleSheetPath().toUri().toURL().toString());
@@ -71,39 +67,27 @@ public class OptionsScreenPresenter {
         });
 
         view.getStartGameButton().setOnAction(e -> {
-            // Pass the color selection to startNewGame
             start_time = getCurrentTimestamp();
             GameStatisticsDatabase.startGame(model.getHumanPlayer());
 
             model.startNewGame(model.getHumanPlayer().getplayerName(),
                     selectedDifficulty,
-                    isHumanBlack
+                    isHumanStoneBlack
             );
 
             Board board = model.getGameSession().getBoard();
             Move moveHandler = new Move(board, index);
             GameScreenView boardView = new GameScreenView(board, uiSettings);
             GameScreenPresenter presenter = new GameScreenPresenter(board, new Move(board, 0), boardView,model,uiSettings,soundManager);
-
-            Stage gameStage = new Stage();
-            gameStage.initOwner(view.getScene().getWindow());
-            gameStage.initModality(Modality.APPLICATION_MODAL);
-            Scene gameScene = new Scene(boardView);
-            gameStage.setScene(gameScene);
-            gameStage.setTitle(uiSettings.getApplicationName() + " - Game Play");
-
-            gameStage.setFullScreenExitHint("");
-            gameStage.setFullScreen(true);
-
+            Scene scene = view.getScene();
+            view.getScene().setRoot(boardView);
             if (uiSettings.styleSheetAvailable()) {
-                gameStage.getScene().getStylesheets().removeAll();
+                boardView.getScene().getStylesheets().removeAll();
                 try {
-                    gameStage.getScene().getStylesheets().add(uiSettings.getStyleSheetPath().toUri().toURL().toString());
+                    boardView.getScene().getStylesheets().add(uiSettings.getStyleSheetPath().toUri().toURL().toString());
                 } catch (MalformedURLException ex) {
                 }
             }
-            view.getScene().getWindow().hide();
-            gameStage.show();
         });
 
         // Difficulty buttons: Allow only one selection
@@ -143,7 +127,7 @@ public class OptionsScreenPresenter {
                 } else {
                     selectedPieceButton = button;
                     //Set the piece color for the player
-                    isHumanBlack = (button == view.getBlackPiece());
+                    isHumanStoneBlack = (button == view.getBlackPiece());
                 }
 
                 // Enable or disable the button based on selections

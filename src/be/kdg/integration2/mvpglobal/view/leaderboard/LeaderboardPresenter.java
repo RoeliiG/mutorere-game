@@ -38,22 +38,14 @@ public class LeaderboardPresenter {
     private void eventHandler() {
         view.getBackToMenu().setOnAction(e -> {
             try {
-                Stage currentStage = (Stage) view.getScene().getWindow();
-
                 MainScreenView mainView = new MainScreenView(uiSettings);
                 new MainScreenPresenter(model, mainView, uiSettings); // Pass the model here
-
-                Scene mainScene = new Scene(mainView);
-
+                Scene mainScene =view.getScene();
+                view.getScene().setRoot(mainView);
                 if (uiSettings.styleSheetAvailable()) {
                     String css = uiSettings.getStyleSheetPath().toUri().toURL().toExternalForm();
                     mainScene.getStylesheets().add(css);
                 }
-
-                currentStage.setScene(mainScene);
-                currentStage.setTitle(uiSettings.getApplicationName() + " - Main Menu");
-                currentStage.setFullScreenExitHint("");
-                currentStage.setFullScreen(true);
             } catch (Exception ex) {
 
             }

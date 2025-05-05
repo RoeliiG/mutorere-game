@@ -113,6 +113,7 @@ public class GameScreenView extends BorderPane {
         this.setBottom(bottomRightBox);
 
 
+
     }
 
     /**
