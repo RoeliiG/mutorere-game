@@ -10,10 +10,6 @@
     -fx-padding: 20px;
 }
 
-.progress-bar {
-    -fx-accent: #00aaff; /* Blue progress color */
-}
-
 /* === Board Styling === */
 .board-container {
     -fx-pref-width: 100%;
@@ -29,6 +25,7 @@
     -fx-effect: innershadow(gaussian, rgba(0, 0, 0, 0.5), 10, 0.4, 0, 0);
 }
 
+
 /* === Game Pieces === */
 .game-piece {
     -fx-stroke: #3e2723;
@@ -39,6 +36,7 @@
 .game-piece:hover {
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0), 5, 0.5, 0, 2);
 }
+
 
 .valid-move {
     -fx-stroke: #f8cc00;
@@ -193,6 +191,25 @@
 /* Row hover effect */
 .table-row-cell:hover {
     -fx-background-color: #eac39d;
+}
+
+
+/* ===== ALERT STYLES ===== */
+
+.dialog-pane .header-panel {
+    -fx-background-color: #a3754a;
+    -fx-padding: 10;
+    -fx-background-radius: 10 10 0 0;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-text-fill: #ffffff;
+}
+
+/* Main content area */
+.dialog-pane .content {
+    -fx-padding: 20;
+    -fx-font-size: 16px;
+    -fx-text-fill: #ffffff;
 }
 
 /* ===== ALERT STYLES ===== */

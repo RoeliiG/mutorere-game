@@ -1,6 +1,8 @@
 package be.kdg.integration2.mvpglobal.view.infoscreen;
 
+import be.kdg.integration2.mvpglobal.view.TransitionUtil.FadeInTransition;
 import be.kdg.integration2.mvpglobal.view.UISettings;
+import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -58,6 +60,15 @@ public class InfoScreenView extends BorderPane{
         setBottom(okButton);
         setPrefWidth(uiSettings.getLowestRes() / 3);
         setPrefHeight(uiSettings.getLowestRes() / 3);
+
+
+        Platform.runLater(() -> {
+            FadeInTransition.fadeInAll(
+                    rulesLabel,
+                    InfoText,
+                    okButton
+            );
+        });
     }
 
     TextArea getInfoText () {return InfoText;}

@@ -32,8 +32,10 @@ public class LeaderboardPresenter {
 
     private void loadLeaderboardData() {
         List<LeaderboardView.PlayerStats> statsList = GameStatisticsDatabase.getLeaderboardData();
-        ObservableList<LeaderboardView.PlayerStats> observableList = FXCollections.observableArrayList(statsList);
-        view.getLeaderboardTable().setItems(observableList);
+        if(statsList!=null) {
+            ObservableList<LeaderboardView.PlayerStats> observableList = FXCollections.observableArrayList(statsList);
+            view.getLeaderboardTable().setItems(observableList);
+        }
 //        view.getLeaderboardTable().getItems().addAll(statsList);
 //        System.out.println(statsList.toString());
     }

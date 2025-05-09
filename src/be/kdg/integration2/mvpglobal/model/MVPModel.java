@@ -1,6 +1,8 @@
 package be.kdg.integration2.mvpglobal.model;
 
 import be.kdg.integration2.mvpglobal.model.statistics.GameStatisticsDatabase;
+import be.kdg.integration2.mvpglobal.view.SoundManager;
+import be.kdg.integration2.mvpglobal.view.UISettings;
 
 
 /**
@@ -12,6 +14,8 @@ public class MVPModel {
     private GameSession gameSession;
     private ComputerPlayer computerPlayer;
     private HumanPlayer humanPlayer;
+    private final UISettings uiSettings = new UISettings();
+    private final SoundManager soundManager = new SoundManager(uiSettings);
 
     public MVPModel() {
         this.humanPlayer = new HumanPlayer("Guest");
@@ -51,7 +55,8 @@ public class MVPModel {
         saveGameStatistics(didHumanWin); // Save updated stats to the database
     }
     protected void saveGameStatistics(boolean didHumanWin) {
-        GameStatisticsDatabase.endGame(didHumanWin);
+        if(!getHumanPlayer().getplayerName().equals("Guest"))
+         GameStatisticsDatabase.endGame(didHumanWin);
     }
 
     public GameSession getGameSession() {
@@ -66,5 +71,7 @@ public class MVPModel {
         return humanPlayer;
     }
 
-
+    public SoundManager getSoundManager() {
+        return soundManager;
+    }
 }

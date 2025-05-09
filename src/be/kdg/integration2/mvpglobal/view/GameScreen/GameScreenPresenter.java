@@ -18,17 +18,13 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.image.Image;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.Pane;
-import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Circle;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import javafx.stage.Window;
 
 import java.net.MalformedURLException;
 import java.nio.file.Files;
 import java.util.*;
-import java.util.concurrent.atomic.AtomicReference;
 
 
 /**
@@ -68,7 +64,7 @@ public class GameScreenPresenter {
 
 
         boardView.getQuitButton().setOnAction(event -> {
-            soundManager.playlosingGameover();
+            soundManager.playLosingGameOver();
             showEndGameScreen();
         });
 
@@ -185,7 +181,8 @@ public class GameScreenPresenter {
                 isRestrictedMove = false;
 
             if (moveHandler.makeMove(index)) {
-                GameStatisticsDatabase.addMove(model.getHumanPlayer(), boardView.getTimeRemaining());
+                if(!model.getHumanPlayer().getplayerName().equals("Guest"))
+                    GameStatisticsDatabase.addMove(model.getHumanPlayer(), boardView.getTimeRemaining());
                 boardView.increaseMoves();
                 boardView.resetTimer();
                 updateView();
@@ -330,7 +327,7 @@ public class GameScreenPresenter {
 
     protected void showEndGameScreen() {
         if (soundManager != null && uiSettings.soundAvailable() && model.getGameSession().isHumanTurn()) {
-            soundManager.playlosingGameover();
+            soundManager.playLosingGameOver();
         } else if (soundManager != null && uiSettings.soundAvailable()) {
             soundManager.playWinningGameOver();
         }

@@ -3,6 +3,7 @@ package be.kdg.integration2.mvpglobal.view.LogIn;
 import be.kdg.integration2.mvpglobal.model.EventManager;
 import be.kdg.integration2.mvpglobal.model.MVPModel;
 import be.kdg.integration2.mvpglobal.model.statistics.GameStatisticsDatabase;
+import be.kdg.integration2.mvpglobal.view.SoundManager;
 import be.kdg.integration2.mvpglobal.view.TransitionUtil.FadeInTransition;
 import be.kdg.integration2.mvpglobal.view.UISettings;
 import be.kdg.integration2.mvpglobal.view.mainscreen.MainScreenPresenter;
@@ -17,6 +18,7 @@ public class LoginPresenter {
     private final LogInScreenView view;
     private final MVPModel model;
     private final UISettings uiSettings;
+    private final SoundManager soundManager;
     private MainScreenView mainScreenView;
     private MainScreenPresenter presenter;
     private String player_name;
@@ -25,6 +27,7 @@ public class LoginPresenter {
         this.view = view;
         this.model = model;
         this.uiSettings = uiSettings;
+        this.soundManager = model.getSoundManager();
         eventHandler();
         updateView();
     }
@@ -32,6 +35,12 @@ public class LoginPresenter {
 
     private void eventHandler(){
         view.getExitButton().setOnAction(event -> handleCloseEvent(event));
+
+        view.getGuestButton().setOnAction(event -> {
+            model.getHumanPlayer().setUsername("Guest");
+            EventManager.trigger();
+            showMainScreen();
+        });
 
         view.getSingupButton().setOnAction(event -> {
             if(view.getUsernameField().getText().isEmpty() && view.getPasswordField().getText().isEmpty()){
@@ -42,7 +51,8 @@ public class LoginPresenter {
                 showError("Password cannot be empty!");
             }else if(GameStatisticsDatabase.findPlayerByName(view.getUsernameField().getText())){
                 showUsernameExists();
-            }
+            }else if(view.getUsernameField().getText().equals("Guest"))
+                showError("Username cannot be 'Guest'!");
             else {
                 GameStatisticsDatabase.addPlayer(view.getUsernameField().getText(), view.getPasswordField().getText());
                 model.getHumanPlayer().setUsername(view.getUsernameField().getText());
@@ -74,6 +84,7 @@ public class LoginPresenter {
     }
 
     private void showLoginAlert(){
+        soundManager.playAlert();
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.initOwner(view.getScene().getWindow());
         alert.setTitle("Welcome!");
@@ -83,6 +94,7 @@ public class LoginPresenter {
     }
 
     private void showInvalidLogin(){
+        soundManager.playAlert();
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.initOwner(view.getScene().getWindow());
         alert.setTitle("Error");
@@ -92,6 +104,7 @@ public class LoginPresenter {
     }
 
     private void showUsernameExists(){
+        soundManager.playAlert();
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.initOwner(view.getScene().getWindow());
         alert.setTitle("Error");
@@ -101,12 +114,14 @@ public class LoginPresenter {
     }
 
     private void showError(String message){
+        soundManager.playAlert();
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.initOwner(view.getScene().getWindow());
         alert.setTitle("Error");
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
+
     }
 
 
@@ -129,6 +144,7 @@ public class LoginPresenter {
     }
 
     private void handleCloseEvent(Event event){
+        soundManager.playAlert();
         final Alert stopWindow = new Alert(Alert.AlertType.CONFIRMATION);
         stopWindow.initOwner(view.getScene().getWindow());
         stopWindow.setHeaderText("You're closing the application.");

@@ -5,6 +5,8 @@ import be.kdg.integration2.mvpglobal.view.OptionsScreen.OptionsScreenPresenter;
 import be.kdg.integration2.mvpglobal.view.leaderboard.LeaderboardView;
 import javafx.application.Platform;
 import javafx.scene.control.Alert;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -41,7 +43,16 @@ public class GameStatisticsDatabase {
             Alert alert = new Alert(Alert.AlertType.WARNING);
             alert.setTitle("Database Connection Error");
             alert.setHeaderText("Cannot connect to database");
-            alert.setContentText("We couldn't connect to the game database.\n\n" + "Please try again later or check your internet connection.");
+            alert.setContentText("We couldn't connect to the game database.\n\n" +
+                    "Please try again later or check your internet connection.");
+            Stage alertStage = (Stage) alert.getDialogPane().getScene().getWindow();
+            alertStage.setAlwaysOnTop(true);
+            alertStage.toFront();
+            alertStage.focusedProperty().addListener((obs, wasFocused, isNowFocused) -> {
+                if (!isNowFocused) {
+                    Platform.runLater(() -> alertStage.toFront());
+                }
+            });
             alert.showAndWait();
         });
     }
@@ -435,7 +446,8 @@ public class GameStatisticsDatabase {
                 ));
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            showDatabaseErrorAlert();
+            return null;
         }
         return leaderboard;
     }
