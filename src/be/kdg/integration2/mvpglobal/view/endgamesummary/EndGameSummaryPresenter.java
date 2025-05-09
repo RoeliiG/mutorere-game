@@ -47,7 +47,18 @@ public class EndGameSummaryPresenter {
      * Loads game statistics from the database and updates the view
      */
     private void loadGameSummary() {
-        // Dynamically fetch the latest game ID
+        if (model.getHumanPlayer().getplayerName().equals("Guest")) {
+            if (!model.getGameSession().isHumanTurn()) {
+                view.getWinnerLabel().setText("Winner: Guest");
+            } else {
+                view.getWinnerLabel().setText("Winner: AI");
+            }
+            view.getPlayTimeLabel().setText("Total Play Time: 00:00:00");
+            view.getMovesLabel().setText("Total Moves per Player: 0");
+            view.getAvgDurationLabel().setText("Average Duration per Turn: 00:00:00");
+            return;
+        }
+
         int latestGameId = GameStatisticsDatabase.getLatestGameId();
 
         String winner = GameStatisticsDatabase.getGameWinner(latestGameId);

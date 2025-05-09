@@ -185,7 +185,8 @@ public class GameScreenPresenter {
                 isRestrictedMove = false;
 
             if (moveHandler.makeMove(index)) {
-                GameStatisticsDatabase.addMove(model.getHumanPlayer(), boardView.getTimeRemaining());
+                if(!model.getHumanPlayer().getplayerName().equals("Guest"))
+                    GameStatisticsDatabase.addMove(model.getHumanPlayer(), boardView.getTimeRemaining());
                 boardView.increaseMoves();
                 boardView.resetTimer();
                 updateView();

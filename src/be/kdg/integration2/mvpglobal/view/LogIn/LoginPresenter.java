@@ -33,6 +33,12 @@ public class LoginPresenter {
     private void eventHandler(){
         view.getExitButton().setOnAction(event -> handleCloseEvent(event));
 
+        view.getGuestButton().setOnAction(event -> {
+            model.getHumanPlayer().setUsername("Guest");
+            EventManager.trigger();
+            showMainScreen();
+        });
+
         view.getSingupButton().setOnAction(event -> {
             if(view.getUsernameField().getText().isEmpty() && view.getPasswordField().getText().isEmpty()){
                 showError("Fields cannot be empty!");
@@ -42,7 +48,8 @@ public class LoginPresenter {
                 showError("Password cannot be empty!");
             }else if(GameStatisticsDatabase.findPlayerByName(view.getUsernameField().getText())){
                 showUsernameExists();
-            }
+            }else if(view.getUsernameField().getText().equals("Guest"))
+                showError("Username cannot be 'Guest'!");
             else {
                 GameStatisticsDatabase.addPlayer(view.getUsernameField().getText(), view.getPasswordField().getText());
                 model.getHumanPlayer().setUsername(view.getUsernameField().getText());

@@ -70,9 +70,10 @@ public class OptionsScreenPresenter {
         });
 
         view.getStartGameButton().setOnAction(e -> {
-            start_time = getCurrentTimestamp();
-            GameStatisticsDatabase.startGame(model.getHumanPlayer());
-
+            if(!model.getHumanPlayer().getplayerName().equals("Guest")) {
+                start_time = getCurrentTimestamp();
+                GameStatisticsDatabase.startGame(model.getHumanPlayer());
+            }
             model.startNewGame(model.getHumanPlayer().getplayerName(),
                     selectedDifficulty,
                     isHumanStoneBlack

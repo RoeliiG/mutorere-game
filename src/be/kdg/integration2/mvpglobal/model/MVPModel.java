@@ -51,7 +51,8 @@ public class MVPModel {
         saveGameStatistics(didHumanWin); // Save updated stats to the database
     }
     protected void saveGameStatistics(boolean didHumanWin) {
-        GameStatisticsDatabase.endGame(didHumanWin);
+        if(!getHumanPlayer().getplayerName().equals("Guest"))
+         GameStatisticsDatabase.endGame(didHumanWin);
     }
 
     public GameSession getGameSession() {
