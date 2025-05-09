@@ -24,7 +24,6 @@ public class MVPMain extends Application {
         soundManager = new SoundManager(uiSettings);
         soundManager.playBackgroundMusic();
 
-
         Scene scene = new Scene(view);
         if (uiSettings.styleSheetAvailable() && uiSettings.soundAvailable()) {
             try {

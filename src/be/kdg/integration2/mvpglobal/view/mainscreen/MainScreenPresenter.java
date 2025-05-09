@@ -240,11 +240,6 @@ public class MainScreenPresenter {
             }
             presenter.windowsHandler();
         });
-
-
-        view.getLoginButton().setOnAction(event -> showLoginScreen());
-
-
         view.getStartButton().setOnAction(event -> {
             if(model.getHumanPlayer().getplayerName()=="Guest"){
                 showGuestAlert("You are playing as Guest, the stats will not be saved");

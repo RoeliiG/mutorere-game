@@ -406,13 +406,17 @@ public class GameStatisticsDatabase {
                 "CASE WHEN COUNT(DISTINCT game.game_id) = 0 THEN 0 " +
                 "ELSE ROUND(100.0 * SUM(CASE WHEN game.game_outcome = 'Win' THEN 1 ELSE 0 END) / COUNT(DISTINCT game.game_id), 2) " +
                 "END AS win_percentage, " +
-                "COALESCE(ROUND(AVG(move_count.moves), 2), 0) AS avg_moves, " +
-                "COALESCE(ROUND(AVG(duration_avg.avg_duration), 2), 0) AS avg_duration " +
+                "CASE WHEN COUNT(DISTINCT game.game_id) = 0 THEN 0 " +
+                "ELSE ROUND(COUNT(move.move_id) * 1.0 / COUNT(DISTINCT game.game_id), 2) " +
+                "END AS avg_moves, " +
+                "CASE WHEN COUNT(move.move_id) = 0 THEN 0 " +
+                "ELSE ROUND(AVG(move.duration), 2) " +
+                "END AS avg_duration " +
                 "FROM player " +
                 "LEFT JOIN game ON player.player_id = game.player_id " +
-                "LEFT JOIN (SELECT move.player_id, COUNT(move.move_id) AS moves FROM move GROUP BY move.player_id) AS move_count ON player.player_id = move_count.player_id " +
-                "LEFT JOIN (SELECT move.player_id, AVG(move.duration) AS avg_duration FROM move GROUP BY move.player_id) AS duration_avg ON player.player_id = duration_avg.player_id " +
-                "GROUP BY player.username ORDER BY wins DESC";
+                "LEFT JOIN move ON game.game_id = move.game_id " +
+                "GROUP BY player.username " +
+                "ORDER BY wins DESC, games_played DESC";
 
         try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
              PreparedStatement stmt = conn.prepareStatement(query);

@@ -18,7 +18,6 @@ public class MainScreenView extends BorderPane {
     private MenuItem settingsMI;
     private MenuItem aboutMI;
     private final UISettings uiSettings;
-    private Button loginButton;
     private Button startButton;
     private Button leaderboardButton;
     private MenuItem rulesButton;
@@ -36,7 +35,6 @@ public class MainScreenView extends BorderPane {
         this.loadMI = new MenuItem("Load");
         this.settingsMI = new MenuItem("Settings");
         this.aboutMI = new MenuItem("About");
-        this.loginButton = new Button("Login");
 
         // Initialize buttons
         this.exitMI = new Button("Exit");
@@ -62,7 +60,7 @@ public class MainScreenView extends BorderPane {
 
         // Create a button panel
         VBox buttonPanel = new VBox(20);
-        buttonPanel.getChildren().addAll(title,startButton, leaderboardButton, loginButton, exitButton);
+        buttonPanel.getChildren().addAll(title,startButton, leaderboardButton, exitButton);
         buttonPanel.setAlignment(Pos.CENTER);
 
         this.setCenter(buttonPanel);
@@ -77,7 +75,6 @@ public class MainScreenView extends BorderPane {
                     title,
                     startButton,
                     leaderboardButton,
-                    loginButton,
                     exitButton
             );
         });
@@ -89,7 +86,6 @@ public class MainScreenView extends BorderPane {
     MenuItem getLoadItem() { return loadMI; }
     MenuItem getSettingsItem() { return settingsMI; }
     MenuItem getAboutItem() { return aboutMI; }
-    Button getLoginButton() { return loginButton; }
 
     // Getters for the buttons
     MenuItem getRulesButton() { return rulesButton; }

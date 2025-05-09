@@ -270,42 +270,55 @@ public class GameScreenPresenter {
     private void highlightValidMoves() {
         List<Integer> validMoves = new ArrayList<>();
         boolean isHumanTurn = model.getGameSession().isHumanTurn();
-        boolean isFirstMove = model.getGameSession().isFirstMove();
+        int moveCount = boardView.getTotalMoves();
+        Board.Stone currentStone = board.getCurrentMove();
 
+        // Special positions that can trigger instant wins
+        final int[] restrictedPositions = {1, 2, 5, 6}; // Central star points
 
         for (int i = 0; i < board.getBoardState().length; i++) {
             Optional<Board.Stone> stone = board.getBoardState()[i];
 
-            if (stone.isPresent() && stone.get() == board.getCurrentMove()) {
-                // Check if move is valid
-                if (new Move(board, i).isValidMove(i)) {
+            // Only consider pieces of the current player's color
+            if (stone.isPresent() && stone.get() == currentStone) {
+                Move potentialMove = new Move(board, i);
+
+                // Check if basic move is valid
+                if (potentialMove.isValidMove(i)) {
                     boolean isRestricted = false;
-                    // First move restriction only for BLACK
-                    if (isFirstMove && board.getCurrentMove() == Board.Stone.BLACK) {
+
+                    // First move restrictions for BLACK
+                    if (moveCount == 0 && currentStone == Board.Stone.BLACK) {
                         isRestricted = isInstantWinPosition(i);
                     }
-                    // Fourth turn restriction for both colors
-
-                    else if (boardView.getTotalMoves() == 3 && board.getCurrentMove() == Board.Stone.WHITE) {
+                    // Fourth move restrictions (turn 3 in zero-based count)
+                    else if (moveCount == 3) {
                         isRestricted = isInstantWinPosition(i);
                     }
 
                     if (!isRestricted) {
                         validMoves.add(i);
                     }
+                }
+            }
+        }
 
-                }
+        // Additional validation for special cases
+        if (moveCount == 3) {
+            // Remove restricted positions for the fourth move
+            for (int pos : restrictedPositions) {
+                validMoves.remove((Integer) pos);
             }
         }
-        if (boardView.getTotalMoves() == 3) {
-            int[] restrictedPositions = {1, 2, 5, 6};
-            for (int index : restrictedPositions) {
-                if (validMoves.contains(index)) {
-                    validMoves.remove((Integer) index);
-                }
-            }
-        }
+
+        // Highlight valid moves in the view
         boardView.highlightMovablePieces(validMoves);
+
+        // Special case: If no valid moves but game isn't over, switch turns
+        if (validMoves.isEmpty() && !board.isGameOver()) {
+            model.getGameSession().setHumanTurn(!isHumanTurn);
+            boardView.updateTurnIndicator(model.getGameSession().isHumanTurn());
+        }
     }
 
     //Returns true if humans Stone color is not the one that lost, meaning human won
