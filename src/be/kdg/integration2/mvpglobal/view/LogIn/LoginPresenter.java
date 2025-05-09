@@ -1,18 +1,15 @@
 package be.kdg.integration2.mvpglobal.view.LogIn;
 
 import be.kdg.integration2.mvpglobal.model.EventManager;
-import be.kdg.integration2.mvpglobal.model.HumanPlayer;
 import be.kdg.integration2.mvpglobal.model.MVPModel;
 import be.kdg.integration2.mvpglobal.model.statistics.GameStatisticsDatabase;
+import be.kdg.integration2.mvpglobal.view.TransitionUtil.FadeInTransition;
 import be.kdg.integration2.mvpglobal.view.UISettings;
 import be.kdg.integration2.mvpglobal.view.mainscreen.MainScreenPresenter;
 import be.kdg.integration2.mvpglobal.view.mainscreen.MainScreenView;
-import be.kdg.integration2.mvpglobal.view.mainscreen.MenuScreenTransition;
 import javafx.event.Event;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
-import javafx.stage.Stage;
 
 import java.net.MalformedURLException;
 
@@ -116,8 +113,6 @@ public class LoginPresenter {
     private void showMainScreen(){
         MainScreenView mainView = new MainScreenView(uiSettings);
         MainScreenPresenter mainScreenPresenter = new MainScreenPresenter(model,mainView,uiSettings);
-        MenuScreenTransition transition = new MenuScreenTransition(mainView, true);
-        transition.play();
         view.getScene().setRoot(mainView);
         if (uiSettings.styleSheetAvailable()) {
             mainView.getScene().getStylesheets().removeAll();

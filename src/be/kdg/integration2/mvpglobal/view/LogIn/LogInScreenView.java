@@ -1,6 +1,8 @@
 package be.kdg.integration2.mvpglobal.view.LogIn;
 
+import be.kdg.integration2.mvpglobal.view.TransitionUtil.FadeInTransition;
 import be.kdg.integration2.mvpglobal.view.UISettings;
+import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -56,6 +58,15 @@ public class LogInScreenView  extends BorderPane {
         vbox.setAlignment(Pos.CENTER);
         vbox.setSpacing(20);
         this.setCenter(vbox);
+
+        Platform.runLater(() -> {
+            FadeInTransition.fadeInAll(
+                    title,
+                    usernameLabel, usernameField,
+                    passwordLabel, passwordField,
+                    loginButton, singupButton, exitButton
+            );
+        });
     }
 
     public Button getSingupButton() {
@@ -76,4 +87,5 @@ public class LogInScreenView  extends BorderPane {
     public Button getExitButton() {
         return exitButton;
     }
+
 }

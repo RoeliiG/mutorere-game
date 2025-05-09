@@ -8,7 +8,7 @@ public enum FactValues {
     CENTER_OCCUPIED,          // The putahi (center) is occupied
     EARLY_GAME,               // First few moves of the game
     LATE_GAME,                // Few pieces remaining
-    // Keep existing facts for compatibility
+    //Existing facts
     ENDMOVEPLAYER, ENDMOVEAI, WINNINGPOSITIONPLAYER, WINNINGPOSITIONAI, OTHERFACT
 }
 

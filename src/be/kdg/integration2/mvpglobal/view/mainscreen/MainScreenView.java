@@ -1,9 +1,13 @@
 package be.kdg.integration2.mvpglobal.view.mainscreen;
 
+import be.kdg.integration2.mvpglobal.view.TransitionUtil.FadeInTransition;
 import be.kdg.integration2.mvpglobal.view.UISettings;
+import javafx.application.Platform;
 import javafx.scene.layout.*;
 import javafx.scene.control.*;
 import javafx.geometry.Pos;
+import javafx.stage.Stage;
+
 import java.nio.file.Files;
 
 public class MainScreenView extends BorderPane {
@@ -66,6 +70,17 @@ public class MainScreenView extends BorderPane {
         bottomPane.setRight(name);
         this.setBottom(bottomPane);
 
+
+        Platform.runLater(() -> {
+            FadeInTransition.fadeInAll(
+                    menuBar,
+                    title,
+                    startButton,
+                    leaderboardButton,
+                    loginButton,
+                    exitButton
+            );
+        });
 
     }
 

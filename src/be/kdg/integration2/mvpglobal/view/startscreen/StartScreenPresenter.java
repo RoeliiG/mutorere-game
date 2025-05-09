@@ -40,8 +40,6 @@ public class StartScreenPresenter {
         view.getTransition().setOnFinished(event -> {
             LogInScreenView loginView = new LogInScreenView(uiSettings);
             LoginPresenter loginPresenter = new LoginPresenter(model,loginView,uiSettings);
-            LogInScreenTransition transition = new LogInScreenTransition(loginView, true);
-            transition.play();
             view.getScene().setRoot(loginView);
             try {
                 loginView.getScene().getStylesheets().add(uiSettings.getStyleSheetPath().toUri().toURL().toString());

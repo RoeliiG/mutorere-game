@@ -19,18 +19,18 @@ public class GameSession {
      * Initializes a new game session with specified parameters.
      * @param humanPlayerName Name of the human player
      * @param difficulty Computer difficulty level
-     * @param isHumanBlack Whether human plays as black (goes first)
+     * @param isHumanStoneBlack Whether human plays as black (goes first)
      */
     public GameSession (String humanPlayerName,
                         ComputerPlayer.Difficulty difficulty,
-                        boolean isHumanBlack) {
+                        boolean isHumanStoneBlack) {
         this.board = new Board();
         this.humanPlayer = new HumanPlayer(humanPlayerName);
         this.computerPlayer = new ComputerPlayer(difficulty,this);
-        this.humanStoneColor = isHumanBlack ? Board.Stone.BLACK : Board.Stone.WHITE;
+        this.humanStoneColor = isHumanStoneBlack ? Board.Stone.BLACK : Board.Stone.WHITE;
 
         // Initialize board with correct starting player
-        board.initializeForPlayer(isHumanBlack);
+        board.initializeForPlayer(isHumanStoneBlack);
     }
 
     /**

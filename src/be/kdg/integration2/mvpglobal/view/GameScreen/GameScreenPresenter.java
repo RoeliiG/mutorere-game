@@ -18,12 +18,17 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.image.Image;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Circle;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.stage.Window;
+
 import java.net.MalformedURLException;
 import java.nio.file.Files;
 import java.util.*;
+import java.util.concurrent.atomic.AtomicReference;
 
 
 /**
@@ -43,7 +48,7 @@ public class GameScreenPresenter {
     private boolean isRestrictedMove = true;  // Tracks if special move restrictions apply
     private final int totalMoves = 0; // Counts total moves in the game
 
-    public GameScreenPresenter(Board board, Move moveHandler, GameScreenView boardView, MVPModel model,UISettings uiSettings, SoundManager soundManager) {
+    public GameScreenPresenter(Board board, Move moveHandler, GameScreenView boardView, MVPModel model, UISettings uiSettings, SoundManager soundManager) {
         this.board = board;
         this.moveHandler = moveHandler;
         this.boardView = boardView;
@@ -63,9 +68,8 @@ public class GameScreenPresenter {
 
 
         boardView.getQuitButton().setOnAction(event -> {
-                soundManager.playlosingGameover();
-                boardView.getScene().getWindow().hide();
-                showEndGameScreen();
+            soundManager.playlosingGameover();
+            showEndGameScreen();
         });
 
         boardView.getRulesButton().setOnAction(event -> {
@@ -76,25 +80,23 @@ public class GameScreenPresenter {
             infoScreenStage.initModality(Modality.APPLICATION_MODAL);
             Scene scene = new Scene(infoScreenView);
             infoScreenStage.setScene(scene);
-            infoScreenStage.setTitle(uiSettings.getApplicationName()+ " - Info");
+            infoScreenStage.setTitle(uiSettings.getApplicationName() + " - Info");
             infoScreenView.getScene().getWindow().setHeight(uiSettings.getResY());
             infoScreenView.getScene().getWindow().setWidth(uiSettings.getResX() / 2);
             if (Files.exists(uiSettings.getApplicationIconPath())) {
                 try {
                     infoScreenStage.getIcons().add(new Image(uiSettings.getApplicationIconPath().toUri().toURL().toString()));
-                }
-                catch (MalformedURLException ex) {
+                } catch (MalformedURLException ex) {
                     // do nothing, if toURL-conversion fails, program can continue
                 }
             } else { // do nothing, if ApplicationIconImage is not available, program can continue
             }
 
-            if (uiSettings.styleSheetAvailable()){
+            if (uiSettings.styleSheetAvailable()) {
                 infoScreenView.getScene().getStylesheets().removeAll();
                 try {
                     infoScreenView.getScene().getStylesheets().add(uiSettings.getStyleSheetPath().toUri().toURL().toString());
-                }
-                catch (MalformedURLException ex) {
+                } catch (MalformedURLException ex) {
                     // do nothing, if toURL-conversion fails, program can continue
                 }
             }
@@ -105,16 +107,16 @@ public class GameScreenPresenter {
 
         // If it's AI's turn first, trigger their move
         if (!model.getGameSession().isHumanTurn()) {
-            new java.util.Timer().schedule(
-                    new java.util.TimerTask() {
+            new Timer().schedule(
+                    new TimerTask() {
                         @Override
                         public void run() {
-                            javafx.application.Platform.runLater(() -> {
+                            Platform.runLater(() -> {
                                 handleAITurn();
                             });
                         }
                     },
-                    1500  //"thinking time"
+                    randomNumber()  //"thinking time"
             );
         }
     }
@@ -122,6 +124,7 @@ public class GameScreenPresenter {
 
     /**
      * Determines if a position triggers an instant win
+     *
      * @param index Position index to check
      * @return True if position triggers instant win
      */
@@ -142,6 +145,7 @@ public class GameScreenPresenter {
 
     /**
      * Handles click events on game pieces, validating and executing human player moves.
+     *
      * @param event Mouse click event
      * @param index Index of the clicked piece
      */
@@ -149,7 +153,7 @@ public class GameScreenPresenter {
         if (!model.getGameSession().isHumanTurn()) return;
         //System.out.println(index);
 
-        if (soundManager != null ) {
+        if (soundManager != null) {
             soundManager.playPieceClick();
         }
 
@@ -181,14 +185,13 @@ public class GameScreenPresenter {
                 isRestrictedMove = false;
 
             if (moveHandler.makeMove(index)) {
-                GameStatisticsDatabase.addMove(model.getHumanPlayer(),boardView.getTimeRemaining());
+                GameStatisticsDatabase.addMove(model.getHumanPlayer(), boardView.getTimeRemaining());
                 boardView.increaseMoves();
                 boardView.resetTimer();
                 updateView();
 
                 if (board.isGameOver()) {
                     soundManager.playWinningGameOver();
-                    boardView.getScene().getWindow().hide();
                     showEndGameScreen();
                 } else {
                     //Switch to AI turn
@@ -198,11 +201,11 @@ public class GameScreenPresenter {
                         isRestrictedMove = false;
 
                     //Add delay to AI turn "thinking time"
-                    new java.util.Timer().schedule(
-                            new java.util.TimerTask() {
+                    new Timer().schedule(
+                            new TimerTask() {
                                 @Override
                                 public void run() {
-                                    javafx.application.Platform.runLater(() -> {
+                                    Platform.runLater(() -> {
                                         handleAITurn();
                                     });
                                 }
@@ -215,18 +218,19 @@ public class GameScreenPresenter {
 
     }
 
-    private long randomNumber(){
+    private long randomNumber() {
         rand = new Random();
         long number = rand.nextLong(1, 4);
-        number*=1000;
+        number *= 1000;
         return number;
     }
+
     /**
      * Manages the AI's turn, including move generation and execution.
      */
-    private void handleAITurn () {
+    private void handleAITurn() {
 
-        if (soundManager != null ) {
+        if (soundManager != null) {
             soundManager.playPieceClick();
         }
 
@@ -244,17 +248,16 @@ public class GameScreenPresenter {
             boardView.resetTimer();
             updateView();
 
-            if(board.isGameOver()){
+            if (board.isGameOver()) {
                 showEndGameScreen();
-                boardView.getScene().getWindow().hide();
-            }else {
+            } else {
                 //Switch back to human turn
                 boardView.updateTurnIndicator(model.getGameSession().isHumanTurn());
 
             }
-        }else {
+        } else {
             //If AI has no valid moves but the game isnt over
-            if (!board.isGameOver()){
+            if (!board.isGameOver()) {
                 //  model.getGameSession().setHumanTurn(true);
                 boardView.updateTurnIndicator(model.getGameSession().isHumanTurn());
 
@@ -283,8 +286,8 @@ public class GameScreenPresenter {
                     }
                     // Fourth turn restriction for both colors
 
-                    else if (boardView.getTotalMoves() == 3 && board.getCurrentMove() == Board.Stone.WHITE ) {
-                            isRestricted = isInstantWinPosition(i);
+                    else if (boardView.getTotalMoves() == 3 && board.getCurrentMove() == Board.Stone.WHITE) {
+                        isRestricted = isInstantWinPosition(i);
                     }
 
                     if (!isRestricted) {
@@ -298,11 +301,10 @@ public class GameScreenPresenter {
             int[] restrictedPositions = {1, 2, 5, 6};
             for (int index : restrictedPositions) {
                 if (validMoves.contains(index)) {
-                    validMoves.remove((Integer)index);
+                    validMoves.remove((Integer) index);
                 }
             }
         }
-
         boardView.highlightMovablePieces(validMoves);
     }
 
@@ -313,7 +315,6 @@ public class GameScreenPresenter {
         return humanStoneColor != loserStoneColor;
     }
 
-
     protected void showEndGameScreen() {
         if (soundManager != null && uiSettings.soundAvailable() && model.getGameSession().isHumanTurn()) {
             soundManager.playlosingGameover();
@@ -322,38 +323,32 @@ public class GameScreenPresenter {
         }
 
         Platform.runLater(() -> {
-            // Show game over animation
-            new GameOverAnimator().playGameOverAnimation((Stage) boardView.getScene().getWindow());
-
-            // Delay a bit before switching to the summary
+            Stage currentStage = (Stage) boardView.getScene().getWindow();
+            new GameOverAnimator().playGameOverAnimation(currentStage);
             new java.util.Timer().schedule(new java.util.TimerTask() {
                 @Override
                 public void run() {
                     javafx.application.Platform.runLater(() -> {
+                        currentStage.close();
                         model.updatePlayerStats(didHumanWin());
-
                         Stage endGameStage = new Stage();
                         EndGameSummaryView endGameView = new EndGameSummaryView(uiSettings);
                         EndGameSummaryPresenter presenter = new EndGameSummaryPresenter(endGameView, model, uiSettings);
-
                         String winner = didHumanWin() ? model.getHumanPlayer().getplayerName() : "AI";
                         endGameView.getWinnerLabel().setText("Winner: " + winner);
-
                         Scene scene = new Scene(endGameView);
-                        endGameStage.initOwner(boardView.getScene().getWindow());
-                        endGameStage.initModality(Modality.APPLICATION_MODAL);
                         endGameStage.setScene(scene);
                         endGameStage.setFullScreenExitHint("");
                         endGameStage.setFullScreen(true);
-
                         if (uiSettings.styleSheetAvailable()) {
                             endGameStage.getScene().getStylesheets().removeAll();
                             try {
-                                endGameStage.getScene().getStylesheets().add(uiSettings.getStyleSheetPath().toUri().toURL().toString());
+                                endGameStage.getScene().getStylesheets().add(
+                                        uiSettings.getStyleSheetPath().toUri().toURL().toString()
+                                );
                             } catch (MalformedURLException ex) {
                             }
                         }
-
                         endGameStage.show();
                         presenter.windowsHandler();
                     });
@@ -366,12 +361,11 @@ public class GameScreenPresenter {
         boardView.drawBoard();
         highlightValidMoves();
         attachPieceHandlers();
-
     }
 
     private void attachPieceHandlers() {
         List<Circle> pieceCircles = boardView.getPieceCircles();
-        for( int i =0 ; i < pieceCircles.size() ; i++ ) {
+        for (int i = 0; i < pieceCircles.size(); i++) {
             int index = i;
             pieceCircles.get(index).setOnMouseClicked(event -> handlePieceClick(event, index));
         }
@@ -381,7 +375,7 @@ public class GameScreenPresenter {
         boardView.getScene().getWindow().setOnCloseRequest(event -> handleCloseEvent(event));
     }
 
-    private void handleCloseEvent(Event event){
+    private void handleCloseEvent(Event event) {
         final Alert stopWindow = new Alert(Alert.AlertType.CONFIRMATION);
         stopWindow.initOwner(boardView.getScene().getWindow());
         stopWindow.setHeaderText("You're closing the application.");

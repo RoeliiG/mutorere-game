@@ -199,14 +199,16 @@ public class GameScreenView extends BorderPane {
         }
     }
 
+    public Timeline getTimer() {
+        return timer;
+    }
+
     private void startTimer(){
         timer = new Timeline( new KeyFrame(Duration.seconds(1), e -> {
             timeRemaining --;
             timerLabel.setText("Time: "+ timeRemaining);
             if( timeRemaining <= 0 ) {
                 timer.stop();
-                GameScreenPresenter presenter = new GameScreenPresenter(board,moveHandler,boardView,model,uiSettings,soundManager);
-                presenter.showEndGameScreen();
             }
         }));
         timer.setCycleCount(Timeline.INDEFINITE);
