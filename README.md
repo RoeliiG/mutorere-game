@@ -4,7 +4,7 @@ Mu Torere is a two-player abstract strategy game based on a traditional Māori b
 
 ![BoardIMG](/uploads/f822aa51a82d3311b7ec973fe5724949/BoardIMG.png)
 
-<h2>**Features**</h2>
+<h2>Features</h2>
  
 🧠 Single Player Mode: Play against an AI with adjustable difficulty levels.
 
@@ -14,7 +14,7 @@ Mu Torere is a two-player abstract strategy game based on a traditional Māori b
 
 🖤 Traditional Māori Theme: Authentic game mechanics and design.
 
-<h2>**Project Structure**</h2>
+<h2>Project Structure</h2>
 
     MuTorere/
     ├── src/
@@ -35,7 +35,7 @@ Mu Torere is a two-player abstract strategy game based on a traditional Māori b
     └── README.md
 
 
-<h2>**Setup Instructions**</h2>
+<h2>Setup Instructions</h2>
 
 Clone the repository:
 
@@ -48,7 +48,7 @@ Clone the repository:
 4.  Run the main application file.
 
 
-<h2>**Future Improvements**</h2>
+<h2>Future Improvements</h2>
 
  🌐Networked multiplayer support.
 
@@ -57,11 +57,11 @@ Clone the repository:
  📚 In-game tutorials and help screens.
 
 
-<h2>**License**</h2>
+<h2>License</h2>
 
 This project is licensed under the MIT License.
 
 
-<h2>**Authors**</h2>
+<h2>Authors</h2>
 
 Team ACS101-T6
