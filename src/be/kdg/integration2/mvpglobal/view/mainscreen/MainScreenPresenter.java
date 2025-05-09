@@ -10,8 +10,6 @@ import be.kdg.integration2.mvpglobal.view.aboutscreen.*;
 import be.kdg.integration2.mvpglobal.view.infoscreen.*;
 import be.kdg.integration2.mvpglobal.view.settingsscreen.*;
 import be.kdg.integration2.mvpglobal.view.UISettings;
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.event.*;
 import javafx.scene.*;
@@ -21,8 +19,6 @@ import javafx.scene.image.Image;
 import javafx.stage.FileChooser;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import javafx.util.Duration;
-
 import java.io.File;
 import java.io.IOException;
 import java.net.MalformedURLException;
@@ -59,6 +55,7 @@ public class MainScreenPresenter {
                showLoginScreen();
        });
 
+       //Updates the player name zz
         EventManager.setOnTrigger(event -> {
             updateView();
         });
@@ -232,7 +229,7 @@ public class MainScreenPresenter {
 
         view.getLeaderboardButton().setOnAction(event -> {
             LeaderboardView leaderboardView = new LeaderboardView(uiSettings);
-            new LeaderboardPresenter(model,leaderboardView, uiSettings);
+            LeaderboardPresenter presenter= new LeaderboardPresenter(model,leaderboardView, uiSettings);
             Scene leaderboardScene = view.getScene();
             view.getScene().setRoot(leaderboardView);
             if (uiSettings.styleSheetAvailable()) {
@@ -241,14 +238,16 @@ public class MainScreenPresenter {
                 } catch (MalformedURLException e) {
                 }
             }
+            presenter.windowsHandler();
         });
 
 
         view.getLoginButton().setOnAction(event -> showLoginScreen());
 
+
         view.getStartButton().setOnAction(event -> {
             if(model.getHumanPlayer().getplayerName()=="Guest"){
-                showGuestAlert();
+                showGuestAlert("You are playing as Guest, the stats will not be saved");
             } else {
                 OptionsScreenView optionView = new OptionsScreenView(uiSettings);
                 OptionsScreenPresenter presenter = new OptionsScreenPresenter(model, optionView, uiSettings);
@@ -260,42 +259,24 @@ public class MainScreenPresenter {
                     } catch (MalformedURLException ex) {
                     }
                 }
+                presenter.windowsHandler();
             }
         });
 
     }
 
-    public void windowsHandler() {
-        view.getScene().getWindow().setOnCloseRequest(event -> handleCloseEvent(event));
-    }
 
-    private void handleCloseEvent(Event event){
-        final Alert stopWindow = new Alert(Alert.AlertType.CONFIRMATION);
-        stopWindow.setHeaderText("You're closing the application.");
-        stopWindow.setContentText("Are you sure? Unsaved data may be lost.");
-        stopWindow.setTitle("WARNING!");
-        stopWindow.getButtonTypes().clear();
-        ButtonType noButton = new ButtonType("No");
-        ButtonType yesButton = new ButtonType("Yes");
-        stopWindow.getButtonTypes().addAll(yesButton, noButton);
-        stopWindow.showAndWait();
-        if (stopWindow.getResult() == null || stopWindow.getResult().equals(noButton)) {
-            event.consume();
-        } else {
-            view.getScene().getWindow().hide();
-        }
-    }
 
-    private void showGuestAlert(){
-        Alert alert = new Alert(Alert.AlertType.ERROR);
+    private void showGuestAlert(String message){
+        Alert alert = new Alert(Alert.AlertType.WARNING);
         alert.initOwner(view.getScene().getWindow());
         alert.setTitle("Error");
         alert.setHeaderText(null);
-        alert.setContentText("You have to login to play!");
+        alert.setContentText(message);
         alert.showAndWait();
     }
 
-    private void showLoginScreen(){
+    protected void showLoginScreen(){
         LogInScreenView loginView = new LogInScreenView(uiSettings);
         LoginPresenter loginPresenter = new LoginPresenter(model,loginView,uiSettings);
         Stage loginStage = new Stage();
@@ -317,5 +298,27 @@ public class MainScreenPresenter {
         }
 
         loginStage.show();
+    }
+
+    public void windowsHandler() {
+        view.getScene().getWindow().setOnCloseRequest(event -> handleCloseEvent(event));
+    }
+
+    private void handleCloseEvent(Event event){
+        final Alert stopWindow = new Alert(Alert.AlertType.CONFIRMATION);
+        stopWindow.initOwner(view.getScene().getWindow());
+        stopWindow.setHeaderText("You're closing the application.");
+        stopWindow.setContentText("Are you sure? Unsaved data may be lost.");
+        stopWindow.setTitle("WARNING!");
+        stopWindow.getButtonTypes().clear();
+        ButtonType noButton = new ButtonType("No");
+        ButtonType yesButton = new ButtonType("Yes");
+        stopWindow.getButtonTypes().addAll(yesButton, noButton);
+        stopWindow.showAndWait();
+        if (stopWindow.getResult() == null || stopWindow.getResult().equals(noButton)) {
+            event.consume();
+        } else {
+            view.getScene().getWindow().hide();
+        }
     }
 }

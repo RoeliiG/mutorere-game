@@ -3,6 +3,9 @@ package be.kdg.integration2.mvpglobal.view.startscreen;
 import be.kdg.integration2.mvpglobal.MVPMain;
 import be.kdg.integration2.mvpglobal.model.*;
 import be.kdg.integration2.mvpglobal.view.*;
+import be.kdg.integration2.mvpglobal.view.LogIn.LogInScreenTransition;
+import be.kdg.integration2.mvpglobal.view.LogIn.LogInScreenView;
+import be.kdg.integration2.mvpglobal.view.LogIn.LoginPresenter;
 import be.kdg.integration2.mvpglobal.view.mainscreen.MainScreenPresenter;
 import be.kdg.integration2.mvpglobal.view.mainscreen.MainScreenView;
 import javafx.event.*;
@@ -35,20 +38,22 @@ public class StartScreenPresenter {
         soundManager.playBackgroundMusic();
 
         view.getTransition().setOnFinished(event -> {
-            MainScreenView msView = new MainScreenView(uiSettings);
-            MainScreenPresenter msPresenter = new MainScreenPresenter(model, msView, uiSettings);
-            view.getScene().setRoot(msView);
+            LogInScreenView loginView = new LogInScreenView(uiSettings);
+            LoginPresenter loginPresenter = new LoginPresenter(model,loginView,uiSettings);
+            LogInScreenTransition transition = new LogInScreenTransition(loginView, true);
+            transition.play();
+            view.getScene().setRoot(loginView);
             try {
-                msView.getScene().getStylesheets().add(uiSettings.getStyleSheetPath().toUri().toURL().toString());
+                loginView.getScene().getStylesheets().add(uiSettings.getStyleSheetPath().toUri().toURL().toString());
             } catch (MalformedURLException ex) {
                 // // do nothing, if toURL-conversion fails, program can continue
             }
-            Stage stage = (Stage) msView.getScene().getWindow();
+            Stage stage = (Stage) loginView.getScene().getWindow();
             stage.setFullScreenExitHint("");
             stage.setFullScreen(true);
 
 
-            msPresenter.windowsHandler();
+            loginPresenter.windowsHandler();
         });
     }
 

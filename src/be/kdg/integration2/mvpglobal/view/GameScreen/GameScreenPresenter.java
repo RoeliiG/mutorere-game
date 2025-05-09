@@ -12,8 +12,10 @@ import be.kdg.integration2.mvpglobal.view.endgamesummary.EndGameSummaryView;
 import be.kdg.integration2.mvpglobal.view.infoscreen.InfoScreenPresenter;
 import be.kdg.integration2.mvpglobal.view.infoscreen.InfoScreenView;
 import javafx.application.Platform;
+import javafx.event.Event;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.image.Image;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Circle;
@@ -353,6 +355,7 @@ public class GameScreenPresenter {
                         }
 
                         endGameStage.show();
+                        presenter.windowsHandler();
                     });
                 }
             }, 2000); // Delay for 2 seconds after animation
@@ -371,6 +374,28 @@ public class GameScreenPresenter {
         for( int i =0 ; i < pieceCircles.size() ; i++ ) {
             int index = i;
             pieceCircles.get(index).setOnMouseClicked(event -> handlePieceClick(event, index));
+        }
+    }
+
+    public void windowsHandler() {
+        boardView.getScene().getWindow().setOnCloseRequest(event -> handleCloseEvent(event));
+    }
+
+    private void handleCloseEvent(Event event){
+        final Alert stopWindow = new Alert(Alert.AlertType.CONFIRMATION);
+        stopWindow.initOwner(boardView.getScene().getWindow());
+        stopWindow.setHeaderText("You're closing the application.");
+        stopWindow.setContentText("Are you sure? Unsaved data may be lost.");
+        stopWindow.setTitle("WARNING!");
+        stopWindow.getButtonTypes().clear();
+        ButtonType noButton = new ButtonType("No");
+        ButtonType yesButton = new ButtonType("Yes");
+        stopWindow.getButtonTypes().addAll(yesButton, noButton);
+        stopWindow.showAndWait();
+        if (stopWindow.getResult() == null || stopWindow.getResult().equals(noButton)) {
+            event.consume();
+        } else {
+            boardView.getScene().getWindow().hide();
         }
     }
 }

@@ -7,9 +7,14 @@ import be.kdg.integration2.mvpglobal.model.statistics.GameStatisticsDatabase;
 import be.kdg.integration2.mvpglobal.view.UISettings;
 import be.kdg.integration2.mvpglobal.view.mainscreen.MainScreenPresenter;
 import be.kdg.integration2.mvpglobal.view.mainscreen.MainScreenView;
+import be.kdg.integration2.mvpglobal.view.mainscreen.MenuScreenTransition;
+import javafx.event.Event;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
+
+import java.net.MalformedURLException;
 
 public class LoginPresenter {
     private final LogInScreenView view;
@@ -29,9 +34,8 @@ public class LoginPresenter {
 
 
     private void eventHandler(){
-        view.getExitButton().setOnAction(event -> {
-            view.getScene().getWindow().hide();
-        });
+        view.getExitButton().setOnAction(event -> handleCloseEvent(event));
+
         view.getSingupButton().setOnAction(event -> {
             if(view.getUsernameField().getText().isEmpty() && view.getPasswordField().getText().isEmpty()){
                 showError("Fields cannot be empty!");
@@ -47,9 +51,9 @@ public class LoginPresenter {
                 model.getHumanPlayer().setUsername(view.getUsernameField().getText());
                 showLoginAlert();
                 EventManager.trigger();
-                view.getScene().getWindow().hide();
-            }
-        });
+                showMainScreen();
+
+        }});
         view.getLoginButton().setOnAction(event -> {
             if(view.getUsernameField().getText().isEmpty() && view.getPasswordField().getText().isEmpty()){
                 showError("Fields cannot be empty!");
@@ -61,7 +65,7 @@ public class LoginPresenter {
                 model.getHumanPlayer().setUsername(view.getUsernameField().getText());
                 showLoginAlert();
                 EventManager.trigger();
-                view.getScene().getWindow().hide();
+                showMainScreen();
             } else {
                 showInvalidLogin();
             }
@@ -106,5 +110,44 @@ public class LoginPresenter {
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
+    }
+
+
+    private void showMainScreen(){
+        MainScreenView mainView = new MainScreenView(uiSettings);
+        MainScreenPresenter mainScreenPresenter = new MainScreenPresenter(model,mainView,uiSettings);
+        MenuScreenTransition transition = new MenuScreenTransition(mainView, true);
+        transition.play();
+        view.getScene().setRoot(mainView);
+        if (uiSettings.styleSheetAvailable()) {
+            mainView.getScene().getStylesheets().removeAll();
+            try {
+                mainView.getStylesheets().add(uiSettings.getStyleSheetPath().toUri().toURL().toString());
+            } catch (MalformedURLException ex) {
+            }
+            mainScreenPresenter.windowsHandler();
+        }
+    }
+
+    public void windowsHandler() {
+        view.getScene().getWindow().setOnCloseRequest(event -> handleCloseEvent(event));
+    }
+
+    private void handleCloseEvent(Event event){
+        final Alert stopWindow = new Alert(Alert.AlertType.CONFIRMATION);
+        stopWindow.initOwner(view.getScene().getWindow());
+        stopWindow.setHeaderText("You're closing the application.");
+        stopWindow.setContentText("Are you sure? Unsaved data may be lost.");
+        stopWindow.setTitle("WARNING!");
+        stopWindow.getButtonTypes().clear();
+        ButtonType noButton = new ButtonType("No");
+        ButtonType yesButton = new ButtonType("Yes");
+        stopWindow.getButtonTypes().addAll(yesButton, noButton);
+        stopWindow.showAndWait();
+        if (stopWindow.getResult() == null || stopWindow.getResult().equals(noButton)) {
+            event.consume();
+        } else {
+            view.getScene().getWindow().hide();
+        }
     }
 }
