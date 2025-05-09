@@ -5,7 +5,7 @@ Mu Torere is a two-player abstract strategy game based on a traditional Māori b
 ![BoardIMG](/uploads/f822aa51a82d3311b7ec973fe5724949/BoardIMG.png)
 
 <h2>**Features**</h2>
-
+ 
 🧠 Single Player Mode: Play against an AI with adjustable difficulty levels.
 
 🗂️ Rule-Based AI: AI behavior changes based on selected difficulty.
