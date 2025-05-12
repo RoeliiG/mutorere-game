@@ -49,12 +49,6 @@ public class MainScreenPresenter {
     }
 
     private void EventHandlers() {
-
-       Platform.runLater(() -> {
-           if(model.getHumanPlayer().getplayerName()=="Guest")
-               showLoginScreen();
-       });
-
        //Updates the player name zz
         EventManager.setOnTrigger(event -> {
             updateView();
@@ -240,15 +234,7 @@ public class MainScreenPresenter {
             }
             presenter.windowsHandler();
         });
-
-
-        view.getLoginButton().setOnAction(event -> showLoginScreen());
-
-
         view.getStartButton().setOnAction(event -> {
-            if(model.getHumanPlayer().getplayerName()=="Guest"){
-                showGuestAlert("You are playing as Guest, the stats will not be saved");
-            } else {
                 OptionsScreenView optionView = new OptionsScreenView(uiSettings);
                 OptionsScreenPresenter presenter = new OptionsScreenPresenter(model, optionView, uiSettings);
                 view.getScene().setRoot(optionView);
@@ -260,12 +246,8 @@ public class MainScreenPresenter {
                     }
                 }
                 presenter.windowsHandler();
-            }
-        });
-
-    }
-
-
+            });
+        }
 
     private void showGuestAlert(String message){
         Alert alert = new Alert(Alert.AlertType.WARNING);

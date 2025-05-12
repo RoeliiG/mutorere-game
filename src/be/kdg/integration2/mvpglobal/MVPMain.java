@@ -13,9 +13,11 @@ import javafx.scene.control.*;
 
 public class MVPMain extends Application {
     private static SoundManager soundManager;
+
     public static SoundManager getSoundManager() {
         return soundManager;
     }
+
     @Override
     public void start(Stage primaryStage) {
         UISettings uiSettings = new UISettings();
@@ -24,12 +26,10 @@ public class MVPMain extends Application {
         soundManager = new SoundManager(uiSettings);
         soundManager.playBackgroundMusic();
 
-
         Scene scene = new Scene(view);
         if (uiSettings.styleSheetAvailable() && uiSettings.soundAvailable()) {
             try {
                 scene.getStylesheets().add(uiSettings.getStyleSheetPath().toUri().toURL().toString());
-
             } catch (MalformedURLException ex) {
                 // do nothing, if toURL-conversion fails, program can continue
             }

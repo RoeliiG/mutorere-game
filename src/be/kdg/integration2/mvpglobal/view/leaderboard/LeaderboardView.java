@@ -1,59 +1,49 @@
 package be.kdg.integration2.mvpglobal.view.leaderboard;
 
+import be.kdg.integration2.mvpglobal.view.TransitionUtil.FadeInTransition;
 import be.kdg.integration2.mvpglobal.view.UISettings;
+import javafx.animation.*;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.util.Duration;
 
 public class LeaderboardView extends BorderPane {
     private final TableView<PlayerStats> leaderboardTable;
     private final Button backToMenu;
+    private final Label header;
 
     public LeaderboardView(UISettings uiSettings) {
         this.getStyleClass().add("leaderboard-root");
+        this.setOpacity(0); // Start invisible for fade-in
 
+        // Create table with animation properties
         leaderboardTable = new TableView<>();
         leaderboardTable.getStyleClass().add("leaderboard-table");
         leaderboardTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        leaderboardTable.setOpacity(0); // Start invisible
 
-        // Title label at the top center
-        Label header = new Label("Leaderboard");
+        // Title label with animation setup
+        header = new Label("Leaderboard");
         header.getStyleClass().add("title-label");
+        header.setOpacity(0); // Start invisible
         HBox headerBox = new HBox(header);
         headerBox.setAlignment(Pos.CENTER);
         headerBox.setPadding(new Insets(10));
         this.setTop(headerBox);
 
         // Table columns
-        TableColumn<PlayerStats, Integer> rankCol = new TableColumn<>("Rank");
-        rankCol.setCellValueFactory(new PropertyValueFactory<>("rank"));
-
-        TableColumn<PlayerStats, String> nameCol = new TableColumn<>("Player");
-        nameCol.setCellValueFactory(new PropertyValueFactory<>("playerName"));
-
-        TableColumn<PlayerStats, Integer> gamesCol = new TableColumn<>("Games");
-        gamesCol.setCellValueFactory(new PropertyValueFactory<>("gamesPlayed"));
-
-        TableColumn<PlayerStats, Integer> winsCol = new TableColumn<>("Wins");
-        winsCol.setCellValueFactory(new PropertyValueFactory<>("wins"));
-
-        TableColumn<PlayerStats, Integer> lossesCol = new TableColumn<>("Losses");
-        lossesCol.setCellValueFactory(new PropertyValueFactory<>("losses"));
-
-        TableColumn<PlayerStats, Double> winPctCol = new TableColumn<>("Win %");
-        winPctCol.setCellValueFactory(new PropertyValueFactory<>("winPercentage"));
-
-        TableColumn<PlayerStats, Double> avgMovesCol = new TableColumn<>("Avg Moves");
-        avgMovesCol.setCellValueFactory(new PropertyValueFactory<>("averageMoves"));
-
-        TableColumn<PlayerStats, Double> avgDurationCol = new TableColumn<>("Avg Duration per Move");
-        avgDurationCol.setCellValueFactory(new PropertyValueFactory<>("averageDuration"));
+        TableColumn<PlayerStats, Integer> rankCol = createColumn("Rank", "rank", 60);
+        TableColumn<PlayerStats, String> nameCol = createColumn("Player", "playerName", 150);
+        TableColumn<PlayerStats, Integer> gamesCol = createColumn("Games", "gamesPlayed", 80);
+        TableColumn<PlayerStats, Integer> winsCol = createColumn("Wins", "wins", 80);
+        TableColumn<PlayerStats, Integer> lossesCol = createColumn("Losses", "losses", 80);
+        TableColumn<PlayerStats, Double> winPctCol = createColumn("Win %", "winPercentage", 80);
+        TableColumn<PlayerStats, Double> avgMovesCol = createColumn("Avg Moves", "averageMoves", 100);
+        TableColumn<PlayerStats, Double> avgDurationCol = createColumn("Avg Duration", "averageDuration", 120);
 
         leaderboardTable.getColumns().addAll(
                 rankCol, nameCol, gamesCol, winsCol, lossesCol,
@@ -61,15 +51,95 @@ public class LeaderboardView extends BorderPane {
         );
         this.setCenter(leaderboardTable);
 
-        // Bottom-left back button
+        // Back button with animation
         backToMenu = new Button("Back to Menu");
         backToMenu.getStyleClass().add("button");
+        backToMenu.setOpacity(0); // Start invisible
         HBox bottomBox = new HBox(backToMenu);
         bottomBox.setAlignment(Pos.BOTTOM_LEFT);
         bottomBox.setPadding(new Insets(10));
         this.setBottom(bottomBox);
 
         this.setPadding(new Insets(20));
+
+        // Apply animations when the view is shown
+        initializeAnimations();
+    }
+
+    private <T> TableColumn<PlayerStats, T> createColumn(String title, String property, double minWidth) {
+        TableColumn<PlayerStats, T> column = new TableColumn<>(title);
+        column.setCellValueFactory(new PropertyValueFactory<>(property));
+        column.setMinWidth(minWidth);
+        column.setStyle("-fx-alignment: CENTER;");
+        return column;
+    }
+
+    private void initializeAnimations() {
+        // Fade in the entire view first
+        FadeInTransition.fadeIn(this, 500);
+
+        // Then animate header
+        Timeline headerAnimation = new Timeline(
+                new KeyFrame(Duration.ZERO,
+                        new KeyValue(header.scaleXProperty(), 0.5),
+                        new KeyValue(header.scaleYProperty(), 0.5),
+                        new KeyValue(header.opacityProperty(), 0)
+                ),
+                new KeyFrame(Duration.millis(500),
+                        new KeyValue(header.scaleXProperty(), 1.1),
+                        new KeyValue(header.scaleYProperty(), 1.1),
+                        new KeyValue(header.opacityProperty(), 1)
+                ),
+                new KeyFrame(Duration.millis(700),
+                        new KeyValue(header.scaleXProperty(), 1),
+                        new KeyValue(header.scaleYProperty(), 1)
+                )
+        );
+        headerAnimation.play();
+
+        // Animate table rows sequentially
+        PauseTransition tableDelay = new PauseTransition(Duration.millis(300));
+        tableDelay.setOnFinished(e -> {
+            FadeInTransition.fadeIn(leaderboardTable, 800);
+
+            // Row animation (if data is already loaded)
+            if (!leaderboardTable.getItems().isEmpty()) {
+                for (int i = 0; i < leaderboardTable.getItems().size(); i++) {
+                    final int index = i;
+                    PauseTransition rowDelay = new PauseTransition(Duration.millis(100 * i));
+                    rowDelay.setOnFinished(ev -> {
+                        if (index < leaderboardTable.getItems().size()) {
+                            leaderboardTable.getSelectionModel().select(index);
+                            leaderboardTable.scrollTo(index);
+                        }
+                    });
+                    rowDelay.play();
+                }
+            }
+        });
+        tableDelay.play();
+
+        // Animate button last
+        PauseTransition buttonDelay = new PauseTransition(Duration.millis(1000));
+        buttonDelay.setOnFinished(e -> {
+            FadeInTransition.fadeIn(backToMenu, 500);
+
+            // Add hover effect
+            backToMenu.setOnMouseEntered(ev -> {
+                ScaleTransition st = new ScaleTransition(Duration.millis(200), backToMenu);
+                st.setToX(1.05);
+                st.setToY(1.05);
+                st.play();
+            });
+
+            backToMenu.setOnMouseExited(ev -> {
+                ScaleTransition st = new ScaleTransition(Duration.millis(200), backToMenu);
+                st.setToX(1.0);
+                st.setToY(1.0);
+                st.play();
+            });
+        });
+        buttonDelay.play();
     }
 
     public Button getBackToMenu() {

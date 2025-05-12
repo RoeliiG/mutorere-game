@@ -5,6 +5,8 @@ import be.kdg.integration2.mvpglobal.view.OptionsScreen.OptionsScreenPresenter;
 import be.kdg.integration2.mvpglobal.view.leaderboard.LeaderboardView;
 import javafx.application.Platform;
 import javafx.scene.control.Alert;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -41,7 +43,16 @@ public class GameStatisticsDatabase {
             Alert alert = new Alert(Alert.AlertType.WARNING);
             alert.setTitle("Database Connection Error");
             alert.setHeaderText("Cannot connect to database");
-            alert.setContentText("We couldn't connect to the game database.\n\n" + "Please try again later or check your internet connection.");
+            alert.setContentText("We couldn't connect to the game database.\n\n" +
+                    "Please try again later or check your internet connection.");
+            Stage alertStage = (Stage) alert.getDialogPane().getScene().getWindow();
+            alertStage.setAlwaysOnTop(true);
+            alertStage.toFront();
+            alertStage.focusedProperty().addListener((obs, wasFocused, isNowFocused) -> {
+                if (!isNowFocused) {
+                    Platform.runLater(() -> alertStage.toFront());
+                }
+            });
             alert.showAndWait();
         });
     }
@@ -406,13 +417,17 @@ public class GameStatisticsDatabase {
                 "CASE WHEN COUNT(DISTINCT game.game_id) = 0 THEN 0 " +
                 "ELSE ROUND(100.0 * SUM(CASE WHEN game.game_outcome = 'Win' THEN 1 ELSE 0 END) / COUNT(DISTINCT game.game_id), 2) " +
                 "END AS win_percentage, " +
-                "COALESCE(ROUND(AVG(move_count.moves), 2), 0) AS avg_moves, " +
-                "COALESCE(ROUND(AVG(duration_avg.avg_duration), 2), 0) AS avg_duration " +
+                "CASE WHEN COUNT(DISTINCT game.game_id) = 0 THEN 0 " +
+                "ELSE ROUND(COUNT(move.move_id) * 1.0 / COUNT(DISTINCT game.game_id), 2) " +
+                "END AS avg_moves, " +
+                "CASE WHEN COUNT(move.move_id) = 0 THEN 0 " +
+                "ELSE ROUND(AVG(move.duration), 2) " +
+                "END AS avg_duration " +
                 "FROM player " +
                 "LEFT JOIN game ON player.player_id = game.player_id " +
-                "LEFT JOIN (SELECT move.player_id, COUNT(move.move_id) AS moves FROM move GROUP BY move.player_id) AS move_count ON player.player_id = move_count.player_id " +
-                "LEFT JOIN (SELECT move.player_id, AVG(move.duration) AS avg_duration FROM move GROUP BY move.player_id) AS duration_avg ON player.player_id = duration_avg.player_id " +
-                "GROUP BY player.username ORDER BY wins DESC";
+                "LEFT JOIN move ON game.game_id = move.game_id " +
+                "GROUP BY player.username " +
+                "ORDER BY wins DESC, games_played DESC";
 
         try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
              PreparedStatement stmt = conn.prepareStatement(query);
@@ -431,7 +446,8 @@ public class GameStatisticsDatabase {
                 ));
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            showDatabaseErrorAlert();
+            return null;
         }
         return leaderboard;
     }
