@@ -20,7 +20,6 @@ public class LogInScreenView  extends BorderPane {
     private PasswordField passwordField;
     private Button singupButton;
     private Button loginButton;
-    private Button guestButton;
     private Button exitButton;
 
     public LogInScreenView(UISettings uiSettings) {
@@ -32,7 +31,6 @@ public class LogInScreenView  extends BorderPane {
         this.usernameField = new TextField();
         this.singupButton = new Button("SignUp");
         this.loginButton = new Button("LogIn");
-        this.guestButton = new Button("Play as Guest");
         this.exitButton = new Button("Exit");
     }
 
@@ -56,7 +54,7 @@ public class LogInScreenView  extends BorderPane {
 
 
 
-        vbox.getChildren().addAll(title, usernameLabel, usernameField, passwordLabel, passwordField, loginButton,singupButton, guestButton,exitButton);
+        vbox.getChildren().addAll(title, usernameLabel, usernameField, passwordLabel, passwordField, loginButton, singupButton, exitButton);
         vbox.setAlignment(Pos.CENTER);
         vbox.setSpacing(20);
         this.setCenter(vbox);
@@ -66,7 +64,7 @@ public class LogInScreenView  extends BorderPane {
                     title,
                     usernameLabel, usernameField,
                     passwordLabel, passwordField,
-                    loginButton, singupButton, guestButton,exitButton
+                    loginButton, singupButton, exitButton
             );
         });
     }
@@ -81,10 +79,6 @@ public class LogInScreenView  extends BorderPane {
 
     public TextField getUsernameField() {
         return usernameField;
-    }
-
-    public Button getGuestButton() {
-        return guestButton;
     }
 
     public PasswordField getPasswordField() {

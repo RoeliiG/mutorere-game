@@ -3,11 +3,15 @@ package be.kdg.integration2.mvpglobal.view.startscreen;
 import be.kdg.integration2.mvpglobal.MVPMain;
 import be.kdg.integration2.mvpglobal.model.*;
 import be.kdg.integration2.mvpglobal.view.*;
+import be.kdg.integration2.mvpglobal.view.LogIn.LogInScreenTransition;
 import be.kdg.integration2.mvpglobal.view.LogIn.LogInScreenView;
 import be.kdg.integration2.mvpglobal.view.LogIn.LoginPresenter;
+import be.kdg.integration2.mvpglobal.view.mainscreen.MainScreenPresenter;
+import be.kdg.integration2.mvpglobal.view.mainscreen.MainScreenView;
+import javafx.event.*;
 import javafx.scene.control.Alert;
 import javafx.stage.Stage;
-
+import javafx.stage.WindowEvent;
 import java.net.MalformedURLException;
 
 public class StartScreenPresenter {

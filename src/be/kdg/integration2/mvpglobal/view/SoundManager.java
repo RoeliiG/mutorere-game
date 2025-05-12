@@ -2,14 +2,13 @@ package be.kdg.integration2.mvpglobal.view;
 
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
-import javafx.util.Duration;
 
 public class SoundManager {
     private final UISettings uiSettings;
     private MediaPlayer backgroundPlayer;
     private MediaPlayer pieceClickPlayer;
     private MediaPlayer winningGameOverPlayer;
-    private MediaPlayer alertPlayer;
+    private MediaPlayer statsPlayer;
     private MediaPlayer losingGameOverPlayer;
     private boolean isBackgroundPlaying = false;
 
@@ -24,15 +23,10 @@ public class SoundManager {
             Media backgroundSound = new Media(uiSettings.getBackgroundMusicPath().toUri().toString());
             backgroundPlayer = new MediaPlayer(backgroundSound);
             backgroundPlayer.setCycleCount(MediaPlayer.INDEFINITE);
-            backgroundPlayer.setVolume(0.25);
 
             // Piece click sound
             Media pieceClickSound = new Media(uiSettings.getPieceClickSoundPath().toUri().toString());
             pieceClickPlayer = new MediaPlayer(pieceClickSound);
-            pieceClickPlayer.setVolume(1);
-
-            Media alertSound = new Media(uiSettings.getAlertPath().toUri().toString());
-            alertPlayer = new MediaPlayer(alertSound);
 
             // Game over sound for when you win
             Media gameOverSound = new Media(uiSettings.getWinningGameOverPath().toUri().toString());
@@ -48,13 +42,8 @@ public class SoundManager {
     }
 
     public void playPieceClick() {
-        pieceClickPlayer.seek(Duration.ZERO); // Rewind to start
+        pieceClickPlayer.stop();
         pieceClickPlayer.play();
-    }
-
-    public void playAlert() {
-        alertPlayer.seek(Duration.ZERO);
-        alertPlayer.play();
     }
 
     public void playBackgroundMusic() {
@@ -66,18 +55,18 @@ public class SoundManager {
     }
 
     public void playWinningGameOver() {
-        winningGameOverPlayer.seek(Duration.ZERO);
+        winningGameOverPlayer.stop();
         winningGameOverPlayer.play();
     }
 
-    public void playLosingGameOver() {
-        losingGameOverPlayer.seek(Duration.ZERO);
+    public void playlosingGameover() {
+        losingGameOverPlayer.stop();
         losingGameOverPlayer.play();
     }
 
 
     public void stopAllMusic() {
-        backgroundPlayer.seek(Duration.ZERO);
+        backgroundPlayer.stop();
     }
 
 
